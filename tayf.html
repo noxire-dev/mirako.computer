@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>tayf — the same story, different worlds | Mirako</title>
+<meta name="description" content="A Turkish news bias analyser. It ingests 144 outlets across the political spectrum, clusters the ones covering the same story, and shows how each side frames it.">
+<link rel="canonical" href="https://mirako.computer/tayf.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mirako">
+<meta property="og:url" content="https://mirako.computer/tayf.html">
+<meta property="og:title" content="tayf — the same story, different worlds">
+<meta property="og:description" content="A Turkish news bias analyser. It ingests 144 outlets across the political spectrum, clusters the ones covering the same story, and shows how each side frames it.">
+<meta property="og:image" content="https://mirako.computer/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="tayf — the same story, different worlds">
+<meta name="twitter:description" content="A Turkish news bias analyser. It ingests 144 outlets across the political spectrum, clusters the ones covering the same story, and shows how each side frames it.">
+<meta name="twitter:image" content="https://mirako.computer/og.png">
+<link rel="icon" href="mirako-mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="mirako-mark-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Martian+Mono:wght@300;400;500&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="mirako.css">
+<style>
+/* The spectrum. Coverage is graded neutrals; the accent is reserved for the
+   blindspot, because the gap is the product's actual finding. */
+.spectrum{border:1px solid var(--rule);background:var(--field);
+          margin-bottom:clamp(2.2rem,4.5vw,3rem)}
+.spectrum .cap{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;
+               padding:.65rem .95rem;border-bottom:1px solid var(--rule)}
+.bar{display:flex;height:3.4rem;margin:1.1rem .95rem 0}
+.bar span{position:relative;border-right:1px solid var(--stock)}
+.bar span:last-child{border-right:0}
+.bar .gap{background:repeating-linear-gradient(135deg,rgba(147,145,195,.34) 0 5px,transparent 5px 10px);
+          outline:1px solid var(--mach);outline-offset:-1px}
+.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5rem,1fr));gap:.55rem 1.1rem;
+      padding:.9rem .95rem 1.1rem}
+.key{display:flex;align-items:baseline;gap:.5rem;font-size:.78rem;color:var(--ink-2);min-width:0}
+.key i{width:9px;height:9px;flex:none;translate:0 -1px}
+.key b{font-family:var(--mono);font-size:.62rem;color:var(--ink-3);font-variant-numeric:tabular-nums;
+       margin-left:auto;flex:none}
+.key.blind{color:var(--mach)}
+.key.blind b{color:var(--mach)}
+.stack{display:flex;flex-wrap:wrap;gap:.4rem .5rem;margin-top:1.1rem}
+.stack span{font-family:var(--mono);font-size:.62rem;letter-spacing:.04em;color:var(--ink-2);
+            border:1px solid var(--rule);padding:.28rem .55rem}
+</style>
+</head>
+<body>
+
+<div class="head">
+  <div class="sheet">
+    <div class="topbar">
+      <a class="brand" href="index.html">
+        <svg class="mark" viewBox="-2 11 837 716" aria-hidden="true"><path d="M817.342 29.843 416.997 709.083V369.461Q208.383 542.273 16.652 709.083L216.826 339.85 16.652 709.083 416.997 539.272M817.342 29.843 416.997 369.461 16.652 310.235Z"/></svg>
+        Mirako
+      </a>
+      <nav class="navlinks">
+        <a href="#spectrum">The spectrum</a>
+        <a href="#how">How it works</a>
+        <a href="#what">What it isn&rsquo;t</a>
+      </nav>
+    </div>
+
+    <div class="masthead" id="top">
+      <div>
+        <h1>tayf</h1>
+        <p class="strap" lang="tr">Aynı haber, farklı dünyalar.</p>
+        <p class="blurb">The same story, different worlds. A Turkish news bias analyser that ingests 144 outlets across the political spectrum, clusters the ones covering the same event, and shows you how each side framed it.</p>
+      </div>
+      <div class="issued">
+        <div><span class="lbl">Current state</span>
+          <span class="stamp"><span class="pip"></span>Side project &middot; in dev</span></div>
+        <div><span class="lbl">Built with</span>
+          <span class="val">A friend, on the side. Two of us.</span></div>
+        <div><span class="lbl">Not an agent tool</span>
+          <span class="val">A different problem entirely &mdash; it is here because we are building it, not because it fits</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main>
+
+<section class="band">
+  <div class="sheet thesis thesis-grid">
+    <div class="thesis-rule"></div>
+    <div class="thesis-body">
+      <p>144 outlets. One event. <em>Seven incompatible accounts of it.</em></p>
+      <p>Turkish media splits cleanly along known lines, and everyone already knows which paper they trust. The interesting question is not who is biased — it is which stories a whole side of the spectrum simply did not run.</p>
+    </div>
+    <svg class="watermark" viewBox="-2 11 837 716" aria-hidden="true"><path d="M817.342 29.843 416.997 709.083V369.461Q208.383 542.273 16.652 709.083L216.826 339.85 16.652 709.083 416.997 539.272M817.342 29.843 416.997 369.461 16.652 310.235Z"/></svg>
+  </div>
+</section>
+
+<section class="band" id="spectrum">
+  <div class="sheet">
+    <div class="bandhead"><div>
+      <h2>A story, by who ran it</h2>
+      <p>Every card leads with this bar rather than a grid of mastheads. The width is how much of the coverage came from each bucket. The hatched slot is the finding.</p>
+    </div></div>
+
+    <div class="spectrum">
+      <div class="cap"><span class="lbl">Coverage distribution</span><span class="lbl">example</span></div>
+      <div class="bar" role="img" aria-label="Coverage: pro-government 31 percent, state media 18, nationalist 14, Islamist-conservative 12, international 15, opposition 10, Kurdish outlets none">
+        <span style="flex:31;background:#5A6373"></span>
+        <span style="flex:18;background:#4C5462"></span>
+        <span style="flex:14;background:#414956"></span>
+        <span style="flex:12;background:#39404C"></span>
+        <span style="flex:15;background:#323844"></span>
+        <span style="flex:10;background:#2A303B"></span>
+        <span style="flex:9" class="gap"></span>
+      </div>
+      <div class="keys">
+        <span class="key"><i style="background:#5A6373"></i>Pro-government<b>31%</b></span>
+        <span class="key"><i style="background:#4C5462"></i>State media<b>18%</b></span>
+        <span class="key"><i style="background:#414956"></i>Nationalist<b>14%</b></span>
+        <span class="key"><i style="background:#39404C"></i>Islamist-cons.<b>12%</b></span>
+        <span class="key"><i style="background:#323844"></i>International<b>15%</b></span>
+        <span class="key"><i style="background:#2A303B"></i>Opposition<b>10%</b></span>
+        <span class="key blind"><i style="background:rgba(147,145,195,.5);outline:1px solid var(--mach)"></i>Kurdish outlets<b>0%</b></span>
+      </div>
+      <p class="note" style="padding:.85rem .95rem;border-top:1px solid var(--rule);font-size:.87rem;color:var(--ink-2)"><b style="color:var(--ink)">That empty slot is a blindspot.</b> A story carried by six buckets and ignored by the seventh, surfaced on the card instead of buried in a filter nobody opens.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="how">
+  <div class="sheet">
+    <div class="bandhead"><div>
+      <h2>How it works</h2>
+      <p>RSS in, clusters out, continuously. Nothing here is a language model doing the clustering on vibes.</p>
+    </div></div>
+
+    <div class="rules">
+      <div class="rule">
+        <span class="lbl">Ingest</span>
+        <h3>144 feeds, always on</h3>
+        <p>RSS from outlets spanning the full spectrum, pulled on a schedule rather than on demand, so the archive is there before anyone asks a question of it.</p>
+      </div>
+      <div class="rule">
+        <span class="lbl">Cluster</span>
+        <h3>Three methods, not one</h3>
+        <p>An ensemble decides which articles are covering the same story. One method alone either splits a story into five or welds two unrelated ones together.</p>
+      </div>
+      <div class="rule">
+        <span class="lbl">Surface</span>
+        <h3>Blindspots and surprises</h3>
+        <p>Two flags: stories only one side ran, and the more interesting case &mdash; an outlet breaking ranks with the bucket it normally sits in.</p>
+      </div>
+    </div>
+
+    <span class="lbl">Built with</span>
+    <div class="stack">
+      <span>Next.js 16 App Router</span><span>React 19</span><span>TypeScript 5</span>
+      <span>Tailwind 4 · OkLCh tokens</span><span>shadcn/ui</span><span>Supabase Postgres</span>
+      <span>pgmq queues</span><span>Edge Functions · Deno 2</span><span>pg_cron</span><span>Vercel</span>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="what">
+  <div class="sheet">
+    <div class="bandhead"><div>
+      <h2>What it isn&rsquo;t</h2>
+      <p>Worth saying plainly, given what it touches.</p>
+    </div></div>
+
+    <div class="rules two">
+      <div class="rule">
+        <span class="lbl">Not a verdict</span>
+        <h3>It doesn&rsquo;t tell you who&rsquo;s right</h3>
+        <p>Bias buckets describe where an outlet sits, not whether a given article is true. The tool shows you the spread and the gaps; the reading is still yours.</p>
+      </div>
+      <div class="rule">
+        <span class="lbl">Not a Mirako tool</span>
+        <h3>A side project, with someone else</h3>
+        <p>It has nothing to do with coding agents and it is built with a friend rather than by the studio. It is listed here because it is real and we are building it, and leaving it off would be the tidier kind of dishonest.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sheet close">
+    <div>
+      <h2>Where it&rsquo;s at</h2>
+      <p>In development, on the side, at the pace two people manage around everything else. The ingest and clustering run; the reading experience is the part still moving.</p>
+      <p>Ground News exists and is good. This one is for a media landscape that one does not cover, in a language it does not read.</p>
+    </div>
+    <div class="mailbox">
+      <h3>Read Turkish news?</h3>
+      <p>If you follow this stuff and think a bucket is drawn wrong, that is genuinely useful and hard to get.</p>
+      <a class="mailto" href="mailto:hi@mirako.computer">hi@mirako.computer
+        <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12"/></svg></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="sheet frev">
+    <span class="lbl fbrand"><svg class="mark" viewBox="-2 11 837 716" aria-hidden="true"><path d="M817.342 29.843 416.997 709.083V369.461Q208.383 542.273 16.652 709.083L216.826 339.85 16.652 709.083 416.997 539.272M817.342 29.843 416.997 369.461 16.652 310.235Z"/></svg>Mirako &middot; 2026</span>
+    <span class="lbl"><a href="index.html">all tools</a> &middot; <a href="https://github.com/noxire-dev">github</a> &middot; <a href="mailto:hi@mirako.computer">hi@mirako.computer</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

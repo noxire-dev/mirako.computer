@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>hako — tools that didn't want their own domain | Mirako</title>
+<meta name="description" content="A shelf for the things too small to deserve a landing page of their own. Holds yomu, a markdown reader, and the Mirako design system these pages are built from.">
+<link rel="canonical" href="https://mirako.computer/hako.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mirako">
+<meta property="og:url" content="https://mirako.computer/hako.html">
+<meta property="og:title" content="hako — tools that didn’t want their own domain">
+<meta property="og:description" content="A shelf for the things too small to deserve a landing page of their own. Holds yomu, a markdown reader, and the Mirako design system these pages are built from.">
+<meta property="og:image" content="https://mirako.computer/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="hako — tools that didn’t want their own domain">
+<meta name="twitter:description" content="A shelf for the things too small to deserve a landing page of their own. Holds yomu, a markdown reader, and the Mirako design system these pages are built from.">
+<meta name="twitter:image" content="https://mirako.computer/og.png">
+<link rel="icon" href="mirako-mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="mirako-mark-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Martian+Mono:wght@300;400;500&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="mirako.css">
+<style>
+/* the swatch strip is the design system arguing for itself */
+.swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(7rem,1fr));gap:1px;
+          background:var(--rule);border:1px solid var(--rule);margin-top:1.1rem}
+.sw{background:var(--field);padding:.85rem .9rem}
+.sw i{display:block;height:2.4rem;margin-bottom:.6rem;border:1px solid rgba(227,231,236,.14)}
+.sw code{display:block;font-family:var(--mono);font-size:.6rem;letter-spacing:-.01em;color:var(--ink-2)}
+.sw .lbl{display:block;margin-bottom:.35rem}
+</style>
+</head>
+<body>
+
+<div class="head">
+  <div class="sheet">
+    <div class="topbar">
+      <a class="brand" href="index.html">
+        <svg class="mark" viewBox="-2 11 837 716" aria-hidden="true"><path d="M817.342 29.843 416.997 709.083V369.461Q208.383 542.273 16.652 709.083L216.826 339.85 16.652 709.083 416.997 539.272M817.342 29.843 416.997 369.461 16.652 310.235Z"/></svg>
+        Mirako
+      </a>
+      <nav class="navlinks">
+        <a href="#shelf">On the shelf</a>
+        <a href="design-system.html">The design system</a>
+        <a href="#publish">Publishing it</a>
+      </nav>
+    </div>
+
+    <div class="masthead" id="top">
+      <div>
+        <h1>hako</h1>
+        <p class="strap">Tools that didn&rsquo;t want their own domain.</p>
+        <p class="blurb">A shelf. Things too small to deserve a landing page, kept somewhere they can still be found instead of dying in a folder called <code style="font-family:var(--mono);font-size:.85em">scripts</code>.</p>
+      </div>
+      <div class="issued">
+        <div><span class="lbl">Current state</span>
+          <span class="stamp"><span class="pip"></span>Internal</span></div>
+        <div><span class="lbl">On the shelf</span>
+          <span class="val"><b>yomu</b>, and the Mirako design system</span></div>
+        <div><span class="lbl">Source</span>
+          <span class="val">No repo yet &mdash; publishing planned</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main>
+
+<section class="band">
+  <div class="sheet thesis thesis-grid">
+    <div class="thesis-rule"></div>
+    <div class="thesis-body">
+      <p>Not everything you build deserves <em>a name and a pricing page.</em></p>
+      <p>Most of what a small shop makes is a fifty-line thing that solved one afternoon. The usual fate is a folder nobody opens again. hako is the alternative: one box, everything in it findable, nothing in it pretending to be a product.</p>
+    </div>
+    <svg class="watermark" viewBox="-2 11 837 716" aria-hidden="true"><path d="M817.342 29.843 416.997 709.083V369.461Q208.383 542.273 16.652 709.083L216.826 339.85 16.652 709.083 416.997 539.272M817.342 29.843 416.997 369.461 16.652 310.235Z"/></svg>
+  </div>
+</section>
+
+<section class="band" id="shelf">
+  <div class="sheet">
+    <div class="bandhead"><div>
+      <h2>What&rsquo;s on the shelf</h2>
+      <p>Two things, honestly. The shelf is young.</p>
+    </div></div>
+
+    <div class="log">
+      <div class="row">
+        <div class="tick"><span class="nib internal"></span>Tool</div>
+        <div class="entry">
+          <span class="nm">yomu</span>
+          <p class="say">A markdown reader. Open a file, read it properly, close the tab. Built because every other option wanted to be an editor, a wiki, or a subscription.</p>
+          <span class="src">internal &mdash; html, css and one js file</span>
+        </div>
+      </div>
+      <a class="row live" href="design-system.html">
+        <div class="tick"><span class="nib live"></span>System</div>
+        <div class="entry">
+          <span class="nm">mirako design system</span>
+          <p class="say">The tokens, type scale and component specs every Mirako page is built from &mdash; including this one.</p>
+          <span class="src">the page you are reading is the proof
+            <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12"/></svg></span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="system">
+  <div class="sheet">
+    <div class="bandhead"><div>
+      <h2>The design system, since you&rsquo;re here</h2>
+      <p>It is the largest thing in the box and the only one with real reach. Everything on this site draws from it.</p>
+    </div></div>
+
+    <div class="rules">
+      <div class="rule">
+        <span class="lbl">Colour</span>
+        <h3>Accents with names</h3>
+        <p>Six accents named after what they are rather than <code>accent-4</code> &mdash; sakura, fuji, matcha and the rest. Mirako runs on <b style="color:var(--mach)">fuji</b>: wisteria, sampled straight off the mark it came from.</p>
+      </div>
+      <div class="rule">
+        <span class="lbl">Type</span>
+        <h3>Three roles, no more</h3>
+        <p>A display face, a text face, and a mono for anything that is data or measurement. Mono is never used as costume for &ldquo;technical&rdquo;.</p>
+      </div>
+      <div class="rule">
+        <span class="lbl">Rule</span>
+        <h3>Colour is reserved</h3>
+        <p>One accent, spent only on what is live or what a machine did. If everything is highlighted, the highlight has stopped meaning anything.</p>
+      </div>
+    </div>
+
+    <span class="lbl">The ledger palette, as used on this page</span>
+    <div class="swatches">
+      <div class="sw"><i style="background:#12151B"></i><span class="lbl">Ground</span><code>#12151B</code></div>
+      <div class="sw"><i style="background:#171B23"></i><span class="lbl">Field</span><code>#171B23</code></div>
+      <div class="sw"><i style="background:#2B3140"></i><span class="lbl">Rule</span><code>#2B3140</code></div>
+      <div class="sw"><i style="background:#3B3A63"></i><span class="lbl">Flat</span><code>#3B3A63</code></div>
+      <div class="sw"><i style="background:#9391C3"></i><span class="lbl">Fuji</span><code>#9391C3</code></div>
+      <div class="sw"><i style="background:#E3E7EC"></i><span class="lbl">Ink</span><code>#E3E7EC</code></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="publish">
+  <div class="sheet">
+    <div class="bandhead"><div>
+      <h2>Publishing it</h2>
+      <p>Planned. There is no repo yet and the box is currently internal.</p>
+    </div></div>
+
+    <div class="rules two">
+      <div class="rule">
+        <span class="lbl">Planned</span>
+        <h3>Each one goes out on its own terms</h3>
+        <p>Not a monorepo drop. Anything on the shelf goes public when it is worth someone else reading, which for most of these means a README and about an hour of tidying.</p>
+      </div>
+      <div class="rule">
+        <span class="lbl">Planned</span>
+        <h3>The system first</h3>
+        <p>The design system is the piece most likely to be useful to anybody else, so it is the one most likely to go first.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sheet close">
+    <div>
+      <h2>Why keep a box at all</h2>
+      <p>Because the alternative is inventing a name, a repo and a landing page for a markdown reader, and then feeling obliged to maintain all three.</p>
+      <p>A shelf costs nothing and keeps the small useful things findable. That is the whole idea.</p>
+    </div>
+    <div class="mailbox">
+      <h3>Want something off it early?</h3>
+      <p>If one of these would be useful to you before it is tidy, ask &mdash; it is faster to send it than to wait for us to write a README.</p>
+      <a class="mailto" href="mailto:hi@mirako.computer">hi@mirako.computer
+        <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12"/></svg></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="sheet frev">
+    <span class="lbl fbrand"><svg class="mark" viewBox="-2 11 837 716" aria-hidden="true"><path d="M817.342 29.843 416.997 709.083V369.461Q208.383 542.273 16.652 709.083L216.826 339.85 16.652 709.083 416.997 539.272M817.342 29.843 416.997 369.461 16.652 310.235Z"/></svg>Mirako &middot; 2026</span>
+    <span class="lbl"><a href="index.html">all tools</a> &middot; <a href="https://github.com/noxire-dev">github</a> &middot; <a href="mailto:hi@mirako.computer">hi@mirako.computer</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

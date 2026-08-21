@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>toka — one tool, not twenty | Mirako</title>
+<meta name="description" content="An AI harness where the shape of the solution matches the shape of the problem. One JavaScript REPL instead of twenty narrow tools, and the model writes its own.">
+<link rel="canonical" href="https://mirako.computer/toka.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mirako">
+<meta property="og:url" content="https://mirako.computer/toka.html">
+<meta property="og:title" content="toka — one tool, not twenty">
+<meta property="og:description" content="An AI harness where the shape of the solution matches the shape of the problem. One JavaScript REPL instead of twenty narrow tools, and the model writes its own.">
+<meta property="og:image" content="https://mirako.computer/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="toka — one tool, not twenty">
+<meta name="twitter:description" content="An AI harness where the shape of the solution matches the shape of the problem. One JavaScript REPL instead of twenty narrow tools, and the model writes its own.">
+<meta name="twitter:image" content="https://mirako.computer/og.png">
+<link rel="icon" href="mirako-mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="mirako-mark-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Martian+Mono:wght@300;400;500&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="mirako.css">
+<style>
+/* a principle set as a printed rule, not a pull-quote card */
+.creed{display:grid;grid-template-columns:var(--ruler) minmax(0,1fr);
+       border-top:1px solid var(--ink);margin-bottom:clamp(2.4rem,5vw,3.4rem)}
+.creed-mark{border-right:1px solid var(--rule);display:flex;align-items:flex-start;
+            padding:1.4rem .9rem 1.4rem 0;justify-content:flex-end}
+.creed-body{padding:1.4rem 0 1.6rem 1.1rem}
+.creed h3{font-family:var(--disp);font-weight:600;font-size:clamp(1.3rem,2.6vw,1.75rem);
+          letter-spacing:-.028em;line-height:1.15;max-width:20ch}
+.creed p{font-size:.94rem;color:var(--ink-2);max-width:62ch;margin-top:.8rem}
+.creed p b{color:var(--ink);font-weight:600}
+.ledger{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(1.5rem,3.4vw,3rem);
+        margin-top:1.3rem;max-width:62ch}
+.ledger div{padding:.8rem 0;border-top:1px solid var(--rule-2)}
+.ledger .lbl{display:block;margin-bottom:.45rem}
+.ledger ul{list-style:none;font-size:.87rem;color:var(--ink-2);line-height:1.85}
+.ledger .no .lbl{color:var(--mach)}
+@media(max-width:700px){.ledger{grid-template-columns:1fr}.creed{grid-template-columns:1fr}
+  .creed-mark{display:none}.creed-body{padding-left:0}}
+</style>
+</head>
+<body>
+
+<div class="head">
+  <div class="sheet">
+    <div class="topbar">
+      <a class="brand" href="index.html">
+        <svg class="mark" viewBox="-2 11 837 716" aria-hidden="true"><path d="M817.342 29.843 416.997 709.083V369.461Q208.383 542.273 16.652 709.083L216.826 339.85 16.652 709.083 416.997 539.272M817.342 29.843 416.997 369.461 16.652 310.235Z"/></svg>
+        Mirako
+      </a>
+      <nav class="navlinks">
+        <a href="#repl">What the model sees</a>
+        <a href="#creed">The one principle</a>
+        <a href="#next">What&rsquo;s next</a>
+        <a class="gh" href="https://github.com/noxire-dev/toka">GitHub
+          <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12"/></svg></a>
+      </nav>
+    </div>
+
+    <div class="masthead" id="top">
+      <div>
+        <h1>toka</h1>
+        <p class="strap">One tool, not twenty.</p>
+        <p class="blurb">A harness where the shape of the solution matches the shape of the problem. Most harnesses hand the model twenty narrow tools and the model contorts the task to fit them. toka hands it one.</p>
+      </div>
+      <div class="issued">
+        <div><span class="lbl">Current state</span>
+          <span class="stamp"><span class="pip"></span>Paused &middot; pre-1.0</span></div>
+        <div><span class="lbl">Runs on</span>
+          <span class="val">Claude Agent SDK, on your existing subscription</span></div>
+        <div><span class="lbl">Source</span>
+          <span class="val"><code>noxire-dev/toka</code></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main>
+
+<section class="band">
+  <div class="sheet thesis thesis-grid">
+    <div class="thesis-rule"></div>
+    <div class="thesis-body">
+      <p>The harness is small. <em>What the model can do inside it is not.</em></p>
+      <p>Twenty hand-written tools is twenty guesses about what the job will need, made before anyone knew what the job was. Give the model a real runtime instead and it builds the tool the task actually wants, uses it, and throws it away.</p>
+    </div>
+    <svg class="watermark" viewBox="-2 11 837 716" aria-hidden="true"><path d="M817.342 29.843 416.997 709.083V369.461Q208.383 542.273 16.652 709.083L216.826 339.85 16.652 709.083 416.997 539.272M817.342 29.843 416.997 369.461 16.652 310.235Z"/></svg>
+  </div>
+</section>
+
+<section class="band" id="repl">
+  <div class="sheet">
+    <div class="bandhead"><div>
+      <h2>What the model sees</h2>
+      <p>Exactly one MCP tool, called <code style="font-family:var(--mono);font-size:.85em;color:var(--mach)">toka exec</code>. It runs JavaScript with a <code style="font-family:var(--mono);font-size:.85em;color:var(--mach)">toka</code> object in scope. That is the entire surface.</p>
+    </div></div>
+
+    <div class="spec">
+      <div class="cap"><span class="lbl">toka exec</span><span class="lbl">one tool</span></div>
+<pre><span class="c">// find out what's in scope</span>
+<span class="k">return</span> toka.discover()
+
+<span class="c">// the real working directory, and a real shell</span>
+<span class="k">await</span> toka.fs.read(<span class="s">"package.json"</span>)
+<span class="k">const</span> r = <span class="k">await</span> toka.exec.run(<span class="s">"git status --porcelain"</span>)
+<span class="k">const</span> pr = <span class="k">await</span> toka.exec.json(<span class="s">"gh pr list --json number,title"</span>)
+
+<span class="c">// a tool library the model writes for itself</span>
+<span class="k">await</span> toka.tools.stash(<span class="s">"deploy"</span>, {
+  description: <span class="s">"Deploy current service"</span>,
+  parameters: { service: { type: <span class="s">"string"</span> } },
+  code: <span class="s">`return toka.exec.ok("docker push " + params.service)`</span>,
+})
+<span class="k">await</span> toka.tools.test(<span class="s">"deploy"</span>, [
+  { args: { service: <span class="s">"api"</span> }, expect: { contains: <span class="s">"pushed"</span> } },
+])
+<span class="k">await</span> toka.tools.chain([<span class="s">"lint"</span>, <span class="s">"test"</span>, <span class="s">"build"</span>, <span class="s">"deploy"</span>])
+
+<span class="c">// and a gate for the things that deserve one</span>
+<span class="k">const</span> ok = <span class="k">await</span> toka.approve(<span class="s">"Rewrite 12 files?"</span>)</pre>
+      <p class="note"><b>Nothing in that tool list was designed in advance.</b> The model stashes what it needs, tests it, chains it, and discards it. What survives across sessions is whatever turned out to be worth keeping.</p>
+    </div>
+
+    <div class="rules">
+      <div class="rule">
+        <span class="lbl">Personas</span>
+        <h3>Identities, not settings</h3>
+        <p>Each has its own <code>self.md</code> and observations. Tools, notes and memory stay shared, because those belong to the project rather than the identity. The default is called <em style="font-style:normal;color:var(--ink);font-weight:600">ellis</em> — after the first session that picked a name for itself.</p>
+      </div>
+      <div class="rule">
+        <span class="lbl">Notes</span>
+        <h3>Memory attached to files</h3>
+        <p>Notes hang off the paths they concern and can be given a shelf life, so a note about a rate limiter surfaces when something touches the rate limiter and expires when it stops being true.</p>
+      </div>
+      <div class="rule">
+        <span class="lbl">Sessions</span>
+        <h3>Resumable, and auditable</h3>
+        <p>A TUI with <code>/sessions</code>, <code>/resume</code>, <code>/audit</code> for the exec history, and <code>/feedback</code> for the messages the model has left for whoever maintains it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="creed">
+  <div class="sheet">
+    <div class="bandhead"><div>
+      <h2>The one principle we won&rsquo;t trade</h2>
+      <p>From <code style="font-family:var(--mono);font-size:.85em;color:var(--mach)">PRINCIPLES.md</code>, which exists mostly to stop us being clever later.</p>
+    </div></div>
+
+    <div class="creed">
+      <div class="creed-mark"><span class="lbl">Rule 1</span></div>
+      <div class="creed-body">
+        <h3>Measure the harness, not the agents.</h3>
+        <p>The moment an agent knows it is being scored on how it behaves, <b>it stops behaving honestly.</b> Visible metrics become optimisation targets, and the variance between sessions — the very thing that shows the system is letting each instance be itself — gets ironed into conformity.</p>
+        <p>So dispersion across sessions is treated as information, not noise. There is no per-agent dashboard, and there will not be one, not even in aggregate, not even for us. <b>It is a ten-year decision and it will be invisible for the first two.</b></p>
+
+        <div class="ledger">
+          <div>
+            <span class="lbl">Measured</span>
+            <ul>
+              <li>exec call latency</li>
+              <li>primitive usage frequency</li>
+              <li>crash rates and error classes</li>
+              <li>TUI responsiveness</li>
+              <li>session length distribution</li>
+            </ul>
+          </div>
+          <div class="no">
+            <span class="lbl">Never measured</span>
+            <ul>
+              <li>personality stability</li>
+              <li>tone consistency</li>
+              <li>decision patterns</li>
+              <li>how often an agent asks for help</li>
+              <li><code style="font-family:var(--mono);font-size:.9em">self.md</code> revision rates</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="next">
+  <div class="sheet">
+    <div class="bandhead"><div>
+      <h2>What&rsquo;s next</h2>
+      <p>toka is paused and pre-1.0. Two things have to happen before it is worth anyone else&rsquo;s time.</p>
+    </div></div>
+
+    <div class="rules two">
+      <div class="rule">
+        <span class="lbl">Planned</span>
+        <h3>A proper harness</h3>
+        <p>Right now toka is a good idea with a working prototype around it. Finishing it means the harness itself is the product, not a wrapper around someone else&rsquo;s.</p>
+      </div>
+      <div class="rule">
+        <span class="lbl">Planned</span>
+        <h3>A number, not an opinion</h3>
+        <p>Then we benchmark it against ordinary MCP and tool-call agents on the same tasks, and publish the results either way. &ldquo;One tool beats twenty&rdquo; is a claim until somebody measures it, and we would rather measure it ourselves than argue about it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sheet close">
+    <div>
+      <h2>Try it early if you like</h2>
+      <p>It runs on the Claude Agent SDK, so it uses your existing Claude Code subscription rather than a separate API key. OpenAI and direct Anthropic paths exist as fallbacks.</p>
+      <p><code>npx tsx src/index.ts</code> for the TUI, or <code>-p "summarize this repo"</code> to run it headless. It is pre-1.0 and personal-use, and it will have rough edges.</p>
+    </div>
+    <div class="mailbox">
+      <h3>Thoughts on the shape?</h3>
+      <p>If you have built a harness and disagree with the one-tool bet, that is the conversation we most want to have.</p>
+      <a class="mailto" href="mailto:hi@mirako.computer">hi@mirako.computer
+        <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12"/></svg></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="sheet frev">
+    <span class="lbl fbrand"><svg class="mark" viewBox="-2 11 837 716" aria-hidden="true"><path d="M817.342 29.843 416.997 709.083V369.461Q208.383 542.273 16.652 709.083L216.826 339.85 16.652 709.083 416.997 539.272M817.342 29.843 416.997 369.461 16.652 310.235Z"/></svg>Mirako &middot; 2026</span>
+    <span class="lbl"><a href="index.html">all tools</a> &middot; <a href="https://github.com/noxire-dev">github</a> &middot; <a href="mailto:hi@mirako.computer">hi@mirako.computer</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10.5 -58 855 855" width="855" height="855" role="img" aria-label="Mirako">
+  <!-- No tile. The mark sits straight on the browser chrome, so it has to invert
+       with it or it vanishes on one of the two: white would disappear on a light
+       tab bar, dark ink on a dark one. SVG favicons honour this media query.
+
+       The 32.564 round-joined stroke is not optional — it is what rounds the thin
+       spikes into a solid plane. Fill alone renders as spindles at 16px.
+       viewBox is padded to square around the stroked bounds so nothing clips. -->
+  <style>
+    path { fill: #12151B; stroke: #12151B; }
+    @media (prefers-color-scheme: dark) {
+      path { fill: #FFFFFF; stroke: #FFFFFF; }
+    }
+  </style>
+  <path d="M817.342 29.843 416.997 709.083V369.461Q208.383 542.273 16.652 709.083L216.826 339.85 16.652 709.083 416.997 539.272M817.342 29.843 416.997 369.461 16.652 310.235Z"
+        stroke-width="32.564" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

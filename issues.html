@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>issues — self-hosted tracking your agents can read | Mirako</title>
+<meta name="description" content="Bigger than a GitHub tab. Smaller than Jira. Self-hosted issue tracking at issues.yourdomain.com, with an MCP so the agent working your repo can read the backlog too.">
+<link rel="canonical" href="https://mirako.computer/issues.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mirako">
+<meta property="og:url" content="https://mirako.computer/issues.html">
+<meta property="og:title" content="issues — self-hosted tracking your agents can read">
+<meta property="og:description" content="Bigger than a GitHub tab. Smaller than Jira. Self-hosted issue tracking at issues.yourdomain.com, with an MCP so the agent working your repo can read the backlog too.">
+<meta property="og:image" content="https://mirako.computer/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="issues — self-hosted tracking your agents can read">
+<meta name="twitter:description" content="Bigger than a GitHub tab. Smaller than Jira. Self-hosted issue tracking at issues.yourdomain.com, with an MCP so the agent working your repo can read the backlog too.">
+<meta name="twitter:image" content="https://mirako.computer/og.png">
+<link rel="icon" href="mirako-mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="mirako-mark-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Martian+Mono:wght@300;400;500&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="mirako.css">
+<style>
+/* only what this page adds on top of the shared ledger */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+::selection{background:var(--mach);color:#12151B}
+:focus-visible{outline:2px solid var(--mach);outline-offset:3px}
+input,button{font:inherit;color:inherit}
+@media(max-width:660px){.navlinks a:not(.gh){display:none}
+}
+.addr{display:flex;align-items:baseline;font-family:var(--mono);font-size:clamp(.78rem,1.6vw,.92rem);
+      font-weight:400;border-bottom:1.5px solid rgba(239,237,247,.42);padding-bottom:.45rem}
+.addr .fixed{color:rgba(239,237,247,.7)}
+#dom{background:none;border:0;padding:0;width:100%;min-width:4ch;font-family:var(--mono);
+     font-size:inherit;color:#FFFFFF;caret-color:#FFFFFF;border-radius:0}
+#dom::placeholder{color:rgba(239,237,247,.45)}
+#dom:focus{outline:none}
+#dom:focus-visible{outline:none}
+.addr:focus-within{border-bottom-color:#FFFFFF}
+.keeper{display:block;font-size:.9rem;color:rgba(239,237,247,.8)}
+.hands{display:flex;gap:0;border:1px solid var(--rule);align-self:center}
+.hands button{background:none;border:0;cursor:pointer;font-family:var(--mono);font-size:.6rem;
+              letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);
+              padding:.5rem .8rem;display:flex;align-items:center;gap:.45rem;
+              border-right:1px solid var(--rule);transition:background .18s,color .18s}
+.hands button:last-child{border-right:0}
+.hands button:hover{color:var(--ink)}
+.hands button[aria-pressed="true"]{background:var(--ink);color:var(--stock)}
+.hands .swatch{width:7px;height:7px;flex:none}
+.hands .sw-h{background:currentColor}
+.hands .sw-m{background:currentColor;transform:rotate(45deg)}
+.nib-m{background:var(--mach);transform:rotate(45deg)}
+.row.m .entry .say code,.row.h .entry .say code{font-family:var(--mono);font-size:.82em;letter-spacing:-.02em}
+.row.m .entry .say code{color:var(--mach)}
+.logfoot{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:.9rem 0 0}
+/* ── states legend ─────────────────────────────────────────── */
+.states{display:flex;flex-wrap:wrap;align-items:center;gap:.1rem;padding:0 0 clamp(2.4rem,5vw,3.2rem)}
+.st{font-family:var(--mono);font-size:.63rem;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--ink-2);border:1px solid var(--rule);padding:.4rem .65rem;background:var(--field)}
+.st.live{border-color:var(--mach);color:var(--mach)}
+.arrowseg{width:1.6rem;height:1px;background:var(--rule);flex:none}
+/* ── fields ────────────────────────────────────────────────── */
+/* Six items on a fixed three-up, so no row ever ends in orphan cells. The rule
+   sits in the middle of the gap instead of hard against the next column's text. */
+.fields{--fgap:clamp(1.5rem,3.4vw,3rem);
+        display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--fgap);
+        border-top:1px solid var(--ink);margin-bottom:clamp(2.4rem,5vw,3.4rem)}
+.fld{position:relative;padding:1.15rem 0 1.4rem;border-bottom:1px solid var(--rule-2)}
+.fld::after{content:"";position:absolute;top:0;bottom:-1px;right:calc(var(--fgap) / -2);
+            width:1px;background:var(--rule-2)}
+.fld:nth-child(3n)::after{content:none}
+@media(max-width:900px){
+  .fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fld:nth-child(3n)::after{content:""}
+  .fld:nth-child(2n)::after{content:none}
+}
+@media(max-width:600px){
+  .fields{grid-template-columns:1fr}
+  .fld::after,.fld:nth-child(2n)::after,.fld:nth-child(3n)::after{content:none}
+}
+.fld h3{font-family:var(--disp);font-weight:600;font-size:1rem;letter-spacing:-.015em;margin:.4rem 0 .3rem}
+.fld p{font-size:.89rem;color:var(--ink-2);max-width:44ch}
+.fld .lbl{display:block}
+/* ── how you get it ────────────────────────────────────────── */
+.ways{--wgap:clamp(1.5rem,3.4vw,3rem);
+      display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--wgap);
+      border-top:1px solid var(--ink);margin-bottom:clamp(2.4rem,5vw,3.4rem)}
+.way{position:relative;padding:1.3rem 0 1.5rem}
+.way::after{content:"";position:absolute;top:0;bottom:0;right:calc(var(--wgap) / -2);
+            width:1px;background:var(--rule-2)}
+.way:last-child::after{content:none}
+.way h3{font-family:var(--disp);font-weight:600;font-size:1.15rem;letter-spacing:-.02em;margin:.45rem 0 .35rem}
+.way.paid h3{color:var(--mach)}
+.way p{font-size:.92rem;color:var(--ink-2);max-width:46ch}
+.way code{font-family:var(--mono);font-size:.85em;letter-spacing:-.02em;color:var(--mach)}
+.wayfoot{display:block;margin-top:.85rem;font-family:var(--mono);font-size:.6rem;
+         letter-spacing:.08em;color:var(--ink-3);max-width:44ch;line-height:1.7}
+@media(max-width:700px){
+  .ways{grid-template-columns:1fr;row-gap:0}
+  .way::after,.way:last-child::after{content:none}
+  .way{border-bottom:1px solid var(--rule-2)}
+  .way:last-child{border-bottom:0}
+}
+/* ── scale ─────────────────────────────────────────────────── */
+.scale{padding:0 0 clamp(2.6rem,5vw,3.6rem)}
+.axis{position:relative;margin:2.2rem 0 0;padding-top:2.4rem}
+.axis::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:var(--ink)}
+.stop{position:absolute;top:0;transform:translateX(-50%);text-align:center;width:11rem}
+.stop::before{content:"";display:block;width:1px;height:.7rem;background:var(--ink);margin:0 auto .5rem}
+.stop .nm{font-family:var(--disp);font-weight:600;font-size:.95rem;letter-spacing:-.01em}
+.stop .nt{font-size:.78rem;color:var(--ink-3);line-height:1.4;margin-top:.15rem}
+.stop.here .nm{color:var(--mach)}
+.stop.here::before{background:var(--mach);height:1.3rem}
+.stop.s1{left:9%}
+.stop.s2{left:50%}
+.stop.s3{left:91%}
+@media(max-width:720px){
+  .axis{padding-top:0;margin-top:1.4rem}
+  .axis::before{display:none}
+  .stop{position:static;transform:none;width:auto;text-align:left;
+        border-left:1px solid var(--rule);padding:.75rem 0 .75rem 1rem;margin-bottom:.2rem}
+  .stop::before{display:none}
+  .stop.here{border-left-color:var(--mach)}
+}
+/* ── workshop ──────────────────────────────────────────────── */
+.shop{border-top:1px solid var(--ink);margin-bottom:clamp(2.4rem,5vw,3.4rem)}
+.item{display:grid;grid-template-columns:var(--ruler) minmax(0,1fr) auto;gap:0 1.1rem;
+      align-items:baseline;padding:1rem 0;border-bottom:1px solid var(--rule-2);transition:background .18s}
+a.item:hover{background:rgba(227,231,236,.045)}
+.item .nm{font-family:var(--disp);font-weight:600;font-size:1.05rem;letter-spacing:-.015em;
+          padding-right:.9rem;border-right:1px solid var(--rule);align-self:stretch;display:flex;align-items:center}
+a.item:hover .nm{color:var(--mach)}
+.item .desc{font-size:.9rem;color:var(--ink-2);max-width:60ch;padding-left:1.1rem}
+.item .desc .src{display:flex;align-items:center;gap:.3rem;font-family:var(--mono);font-size:.6rem;
+                 letter-spacing:.08em;color:var(--ink-3);margin-top:.3rem}
+.item .state{font-family:var(--mono);font-size:.6rem;letter-spacing:.13em;text-transform:uppercase;
+             color:var(--ink-3);white-space:nowrap}
+.item.now .state{color:var(--mach)}
+@media(max-width:640px){
+  .item{grid-template-columns:minmax(0,1fr) auto;gap:.35rem .9rem}
+  .item .nm{border-right:0;padding-right:0}
+  .item .desc{grid-column:1/-1;padding-left:0}
+}
+@media(max-width:860px){
+  :root{--ruler:5.6rem}
+  .fields{grid-template-columns:1fr}
+  .fld{padding-right:0;border-right:0}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+
+<div class="head">
+  <div class="sheet">
+    <div class="topbar">
+      <a class="brand" href="#top">
+        <svg class="mark" viewBox="-2 11 837 716" aria-hidden="true"><path d="M817.342 29.843 416.997 709.083V369.461Q208.383 542.273 16.652 709.083L216.826 339.85 16.652 709.083 416.997 539.272M817.342 29.843 416.997 369.461 16.652 310.235Z"/></svg>
+        Mirako
+      </a>
+      <nav class="navlinks">
+        <a href="#log">The log</a>
+        <a href="#box">What it does</a>
+        <a href="#get">How you get it</a>
+        <a href="demo.html">Demo</a>
+        <a href="#shop">Everything else</a>
+        <a href="https://github.com/noxire-dev">GitHub
+          <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12"/></svg>
+        </a>
+      </nav>
+    </div>
+
+    <div class="masthead" id="top">
+      <div>
+        <h1>issues</h1>
+        <p class="strap">Bigger than a GitHub tab.<br><b>Smaller than Jira.</b></p>
+        <p class="blurb">Tracking for a team of four who want a backlog, not a ceremony. It runs on your box, at your domain, and it ships with an MCP, so the agent working that repo reads the same board you do.</p>
+      </div>
+      <div class="issued">
+        <div>
+          <span class="lbl">Deployed at</span>
+          <label class="addr">
+            <span class="fixed">issues.</span>
+            <input id="dom" value="yourdomain.com" spellcheck="false" autocomplete="off"
+                   aria-label="Your domain — type to see where issues would live">
+          </label>
+        </div>
+        <div>
+          <span class="lbl">Current state</span>
+          <span class="stamp"><span class="pip"></span>In development</span>
+        </div>
+        <div>
+          <span class="lbl">Made by</span>
+          <span class="keeper">Mirako, a DX studio</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main>
+
+<section class="band" id="log">
+  <div class="sheet">
+    <div class="bandhead">
+      <div>
+        <h2>Where this came from</h2>
+        <p>A price on the dashboard was wrong &mdash; the scraper had picked a junk first result. The CEO caught it and pinged the team on WhatsApp. An engineer read the thread, said it looked complicated and that they didn&rsquo;t have the context, and forwarded it on. By the time it reached the CTO it had crossed three people and picked up no detail at all.</p>
+        <p class="tighten">That company is PriceLantern, four people, and one of us is its CTO. Nowhere near needing Jira, well past the point where a tab full of issues is enough. They&rsquo;ll be the first team running this.</p>
+      </div>
+        <svg class="watermark" viewBox="-2 11 837 716" aria-hidden="true"><path d="M817.342 29.843 416.997 709.083V369.461Q208.383 542.273 16.652 709.083L216.826 339.85 16.652 709.083 416.997 539.272M817.342 29.843 416.997 369.461 16.652 310.235Z"/></svg>
+    </div>
+
+    <div class="logbar">
+      <span class="logcap">The same morning, if it had somewhere to live</span>
+      <div class="hands" role="group" aria-label="Filter the log by which hand wrote each entry">
+        <button type="button" data-hand="all" aria-pressed="true">Both hands</button>
+        <button type="button" data-hand="h" aria-pressed="false"><span class="swatch sw-h"></span>Person</button>
+        <button type="button" data-hand="m" aria-pressed="false"><span class="swatch sw-m"></span>Agent</button>
+      </div>
+    </div>
+
+    <div class="log" id="logrows">
+      <div class="row h">
+        <div class="tick"><span class="nib nib-h"></span>09:04</div>
+        <div class="entry">
+          <div class="who">CEO</div>
+          <p class="say">Opened <em>PL&#8209;7 — Scraper picks a junk first result</em> straight out of the WhatsApp thread, with the screenshot and the product URL already on it.</p>
+          <div class="chips">
+            <span class="chip"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M9.5 4.5 5.2 8.8a2 2 0 0 0 2.8 2.8l4.6-4.6a3.2 3.2 0 0 0-4.5-4.5L3.3 7.3a4.4 4.4 0 0 0 6.2 6.2l3.9-3.9"/></svg>bad-result.png</span>
+            <span class="chip">2 links</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="row m">
+        <div class="tick"><span class="nib nib-m"></span>09:04</div>
+        <div class="entry">
+          <div class="who">Agent &middot; over MCP</div>
+          <p class="say">Read PL&#8209;7, the attached URL, and the two scraper issues already open against that same store. <code>issues.<span class="d">yourdomain.com</span>/mcp</code></p>
+          <div class="chips"><span class="chip">3 issues read</span><span class="chip">1,180 tokens of context</span></div>
+        </div>
+      </div>
+
+      <div class="row h">
+        <div class="tick"><span class="nib nib-h"></span>09:06</div>
+        <div class="entry">
+          <div class="who">Engineer</div>
+          <p class="say">Hit <em>Open in harness</em>. The ranking bug came up already loaded as the prompt. Nobody had to say &ldquo;which product, which store, since when&rdquo; a second time.</p>
+        </div>
+      </div>
+
+      <div class="row m">
+        <div class="tick"><span class="nib nib-m"></span>09:31</div>
+        <div class="entry">
+          <div class="who">Agent</div>
+          <p class="say">Pushed <code>pl-7-rank-fallback</code>. Four commits, linked back to the issue on their own.</p>
+          <div class="chips">
+            <span class="chip"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3v10M5 3a2 2 0 1 0 0 .01M5 13a2 2 0 1 0 0 .01M11 8a2 2 0 1 0 0 .01M11 10V9a3 3 0 0 0-3-3H5"/></svg>4 commits</span>
+            <span class="chip">!41 opened</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="row m">
+        <div class="tick"><span class="nib nib-m"></span>09:33</div>
+        <div class="entry">
+          <div class="who">Agent &middot; WhatsApp</div>
+          <p class="say">Posted the fix back into the thread the whole thing started in, so the person who spotted it heard without being chased.</p>
+        </div>
+      </div>
+
+      <div class="row h">
+        <div class="tick"><span class="nib nib-h"></span>10:05</div>
+        <div class="entry">
+          <div class="who">Engineer</div>
+          <p class="say">Reviewed the diff, merged, moved PL&#8209;7 to <em>closed</em>. Three people, one thread, nothing explained twice.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="states" aria-label="The five states an issue moves through">
+      <span class="st">Open</span><span class="arrowseg"></span>
+      <span class="st">Planned</span><span class="arrowseg"></span>
+      <span class="st live">In progress</span><span class="arrowseg"></span>
+      <span class="st">In review</span><span class="arrowseg"></span>
+      <span class="st">Closed</span>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="box">
+  <div class="sheet">
+    <div class="bandhead">
+      <div><h2>What it does, all of it</h2>
+      <p>No tiers, no seats, no roadmap page. This is the list.</p></div>
+    </div>
+
+    <div class="fields">
+      <div class="fld"><span class="lbl">Where it lives</span>
+        <h3>Your domain, your database</h3>
+        <p>One container at <code>issues.<span class="d">yourdomain.com</span></code>. Nothing phones home, and there is no hosted plan to get upsold into.</p></div>
+      <div class="fld"><span class="lbl">The work</span>
+        <h3>Issues, files, people</h3>
+        <p>Write an issue, attach files to it, assign the people who are actually on it. Sort a backlog and plan what lands next.</p></div>
+      <div class="fld"><span class="lbl">The code</span>
+        <h3>Merge requests and commits</h3>
+        <p>Link an MR or a commit and it stays linked both ways, so the issue always shows the code that answered it.</p></div>
+      <div class="fld"><span class="lbl">The public side</span>
+        <h3>Two-way GitHub mirror</h3>
+        <p>An issue here can keep a GitHub issue in sync, for the contributors who live over there.</p></div>
+      <div class="fld"><span class="lbl">For agents</span>
+        <h3>MCP and an SDK</h3>
+        <p>The board is a context source. An agent can read the backlog, the thread and the links before it writes a line.</p></div>
+      <div class="fld"><span class="lbl">Handoff</span>
+        <h3>Open in your harness</h3>
+        <p>One click sends an issue to your harness as a loaded prompt. Also reachable from the GitHub and WhatsApp agents.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="sheet scale">
+    <div class="bandhead"><div><h2>Where it sits</h2>
+      <p>The gap is real and we keep falling into it: a tab full of issues with no plan, or an install that needs its own admin.</p></div></div>
+    <div class="axis">
+      <div class="stop s1"><div class="nm">GitHub Issues</div><div class="nt">Free and everywhere. No backlog, no plan, not yours.</div></div>
+      <div class="stop s2 here"><div class="nm">issues</div><div class="nt">A backlog, links and an MCP. One container you own.</div></div>
+      <div class="stop s3"><div class="nm">Jira</div><div class="nt">Every field you could want, and the meetings to fill them.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="get">
+  <div class="sheet">
+    <div class="bandhead"><div><h2>How you get it</h2>
+      <p>Open source, with a hosted option for teams who would rather not run another box. The open one is the whole product, not a crippled tier.</p></div></div>
+
+    <div class="ways">
+      <div class="way">
+        <span class="lbl">Self-hosted</span>
+        <h3>Free, and the real thing</h3>
+        <p>One container at <code>issues.<span class="d">yourdomain.com</span></code>. Your database, your data, every feature on this page. No seats, no usage ceiling, no phone-home.</p>
+        <span class="wayfoot">Open source &mdash; repo goes public when it runs</span>
+      </div>
+      <div class="way paid">
+        <span class="lbl">Hosted by Mirako</span>
+        <h3>We run it and answer the phone</h3>
+        <p>Same software, our instance, backups and upgrades handled. For four-person teams who have better things to do than babysit a container.</p>
+        <span class="wayfoot">Planned &mdash; not priced yet. Paying for this is what funds the open one.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="shop">
+  <div class="sheet">
+    <div class="bandhead"><div><h2>Everything else in the shop</h2>
+      <p>Labelled how they actually are. Mirako is a workshop, not a product line.</p></div></div>
+
+    <div class="shop">
+      <div class="item now">
+        <span class="nm">issues</span>
+        <span class="desc">Self&#8209;hosted tracking with an MCP. The one we&rsquo;re actually building.
+          <span class="src">no repo yet. It goes public when it runs</span></span>
+        <span class="state">In development</span>
+      </div>
+      <a class="item" href="https://github.com/mirako-studio/lumiko">
+        <span class="nm">lumiko</span>
+        <span class="desc">Generates documentation from a codebase with Claude, so what the agent reads is true.
+          <span class="src">mirako-studio/lumiko
+            <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12"/></svg></span></span>
+        <span class="state">Paused</span>
+      </a>
+      <a class="item" href="https://github.com/noxire-dev/toka">
+        <span class="nm">toka</span>
+        <span class="desc">A harness where the shape of the solution matches the shape of the problem.
+          <span class="src">noxire-dev/toka
+            <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12"/></svg></span></span>
+        <span class="state">Paused</span>
+      </a>
+      <a class="item" href="https://github.com/noxire-dev/kodo">
+        <span class="nm">kodo</span>
+        <span class="desc">A web GUI for driving coding agents. T3 built the same idea faster than we could, so we stopped.
+          <span class="src">noxire-dev/kodo
+            <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12"/></svg></span></span>
+        <span class="state">Stopped</span>
+      </a>
+      <div class="item">
+        <span class="nm">hako</span>
+        <span class="desc">Tools that didn&rsquo;t want their own domain. Also where the Mirako design system lives.
+          <span class="src">internal, no repo</span></span>
+        <span class="state">Internal</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sheet close">
+    <div>
+      <h2>Why we&rsquo;re building it</h2>
+      <p style="margin-top:.8rem">Every tracker on the market assumes a person is the only thing reading it. That assumption is now wrong, and bolting an MCP onto the side of one does not fix it.</p>
+      <p>So <b>issues</b> starts from the other end: one board, written and read by both hands, hosted where your code already lives.</p>
+    </div>
+    <div class="mailbox">
+      <h3>Working on something near this?</h3>
+      <p>Agent tooling, self&#8209;hosted things, or you just want to argue about what an MCP surface should look like. We answer.</p>
+      <a class="mailto" href="mailto:hi@mirako.computer">hi@mirako.computer
+        <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12"/></svg></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="sheet frev">
+    <span class="lbl fbrand"><svg class="mark" viewBox="-2 11 837 716" aria-hidden="true"><path d="M817.342 29.843 416.997 709.083V369.461Q208.383 542.273 16.652 709.083L216.826 339.85 16.652 709.083 416.997 539.272M817.342 29.843 416.997 369.461 16.652 310.235Z"/></svg>Mirako &middot; 2026</span>
+    <span class="lbl"><a href="https://github.com/noxire-dev">github</a> · <a href="mailto:hi@mirako.computer">hi@mirako.computer</a> · <a href="https://sinadilek.com">sinadilek.com</a></span>
+  </div>
+</footer>
+
+<script>
+// The domain field rewrites every address on the sheet.
+var dom = document.getElementById('dom');
+var slots = document.querySelectorAll('.d');
+function paint(){
+  var v = dom.value.trim() || 'yourdomain.com';
+  for (var i = 0; i < slots.length; i++) slots[i].textContent = v;
+}
+dom.addEventListener('input', paint);
+paint();
+
+// The authored moment: fade one hand out of the log.
+var btns = document.querySelectorAll('.hands button');
+var rows = document.querySelectorAll('#logrows .row');
+for (var b = 0; b < btns.length; b++) {
+  btns[b].addEventListener('click', function (e) {
+    var want = e.currentTarget.dataset.hand;
+    for (var i = 0; i < btns.length; i++)
+      btns[i].setAttribute('aria-pressed', btns[i].dataset.hand === want);
+    for (var j = 0; j < rows.length; j++)
+      rows[j].classList.toggle('mute', want !== 'all' && !rows[j].classList.contains(want));
+  });
+}
+</script>
+</body>
+</html>

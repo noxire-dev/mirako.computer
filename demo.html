@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>issues — demo instance</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="mirako-mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Martian+Mono:wght@300;400;500&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="mirako.css">
+<style>
+/* ─────────────────────────────────────────────────────────────
+   The ledger, at app density. Same tokens, tighter everything:
+   14px base instead of 16.5, 40px rows, no page gradient — an
+   instrument you look at all day shouldn't have weather in it.
+   ───────────────────────────────────────────────────────────── */
+body{font-size:14px;line-height:1.5;background:var(--stock);background-image:none;overflow:hidden}
+.app{display:grid;grid-template-columns:15rem minmax(0,1fr) 23rem;height:100vh}
+.pane{min-width:0;display:flex;flex-direction:column;overflow:hidden}
+.pane + .pane{border-left:1px solid var(--rule)}
+
+/* ── rail ───────────────────────────────────────────────────── */
+.rail{background:#10131A}
+.railtop{padding:.9rem .95rem;border-bottom:1px solid var(--rule)}
+.inst{display:flex;align-items:center;gap:.5rem;font-family:var(--disp);font-weight:700;font-size:.92rem}
+.inst .mark{width:13px}
+.host{display:block;font-family:var(--mono);font-size:.6rem;color:var(--ink-3);margin-top:.4rem;
+      letter-spacing:-.01em}
+.views{padding:.6rem .5rem;flex:1;overflow-y:auto}
+.vgroup{font-family:var(--mono);font-size:.55rem;letter-spacing:.16em;text-transform:uppercase;
+        color:var(--ink-3);padding:.7rem .45rem .35rem}
+.view{display:flex;align-items:center;gap:.55rem;width:100%;text-align:left;padding:.42rem .45rem;
+      color:var(--ink-2);font-size:.82rem;border-left:2px solid transparent;transition:background .15s,color .15s}
+.view:hover{background:var(--lift-soft);color:var(--ink)}
+.view[aria-current="true"]{background:var(--lift);border-left-color:var(--ink);color:var(--ink)}
+.view .n{margin-left:auto;font-family:var(--mono);font-size:.6rem;color:var(--ink-3);
+         font-variant-numeric:tabular-nums}
+.view[aria-current="true"] .n{color:var(--ink)}
+
+/* the differentiator, sitting in the chrome where you'd see it every day */
+.mcp{border-top:1px solid var(--rule);padding:.8rem .95rem;background:var(--lift-soft)}
+.mcp .line{display:flex;align-items:center;gap:.5rem;font-family:var(--mono);font-size:.62rem;
+           letter-spacing:.06em;color:var(--mach)}
+.mcp .dot{width:6px;height:6px;background:var(--mach);transform:rotate(45deg);flex:none}
+.mcp small{display:block;font-size:.68rem;color:var(--ink-3);margin-top:.4rem;line-height:1.5}
+
+/* ── toolbar ────────────────────────────────────────────────── */
+.bar{display:flex;align-items:center;gap:.7rem;padding:.65rem .9rem;border-bottom:1px solid var(--rule);
+     flex:none}
+.search{flex:1;min-width:0;display:flex;align-items:center;gap:.5rem;border:1px solid var(--rule);
+        padding:.4rem .6rem;background:var(--field)}
+.search input{flex:1;min-width:0;background:none;border:0;font-family:var(--mono);font-size:.72rem;
+              color:var(--ink);caret-color:var(--mach)}
+.search input:focus{outline:none}
+.search:focus-within{border-color:var(--mach)}
+.search .ico{color:var(--ink-3);width:.85rem;height:.85rem}
+.seg{display:flex;border:1px solid var(--rule);flex:none}
+.seg button{font-family:var(--mono);font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;
+            color:var(--ink-3);padding:.42rem .6rem;border-right:1px solid var(--rule);
+            display:flex;align-items:center;gap:.4rem;transition:background .15s,color .15s}
+.seg button:last-child{border-right:0}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--stock)}
+.seg .d{width:6px;height:6px;background:currentColor;transform:rotate(45deg);flex:none}
+.new{flex:none;display:inline-flex;align-items:center;gap:.4rem;background:var(--ink);color:var(--stock);
+     font-family:var(--mono);font-size:.6rem;letter-spacing:.08em;text-transform:uppercase;
+     padding:.45rem .7rem;transition:background .15s}
+.new:hover{background:#FFFFFF}
+
+/* ── the list: the log grammar, at 40px ─────────────────────── */
+.list{flex:1;overflow-y:auto}
+.irow{display:grid;grid-template-columns:5.4rem minmax(0,1fr) auto;align-items:center;gap:0 .9rem;
+      width:100%;text-align:left;padding:.55rem .9rem;border-bottom:1px solid var(--rule-2);
+      transition:background .15s}
+.irow:hover{background:var(--lift-soft)}
+.irow[aria-current="true"]{background:var(--lift);box-shadow:inset 2px 0 0 var(--ink)}
+.irow .gut{display:flex;align-items:center;gap:.5rem;font-family:var(--mono);font-size:.63rem;
+           color:var(--ink-3);font-variant-numeric:tabular-nums}
+.irow[aria-current="true"] .gut{color:var(--ink)}
+.irow .ttl{font-size:.86rem;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* --ink-3 drops under 4.5:1 once the selected row's lift raises the background
+   behind it, so row meta sits one step brighter than the page's small text. */
+.irow .meta{display:flex;align-items:center;gap:.75rem;font-family:var(--mono);font-size:.6rem;
+            color:#8B94A3;white-space:nowrap}
+.irow .meta .agent{color:var(--mach);display:inline-flex;align-items:center;gap:.3rem}
+.irow .meta .agent i{width:6px;height:6px;background:var(--mach);transform:rotate(45deg);flex:none}
+.irow.hidden{display:none}
+.empty{padding:2.5rem .9rem;text-align:center;color:var(--ink-3);font-size:.82rem}
+
+/* ── detail ─────────────────────────────────────────────────── */
+.detail{overflow-y:auto}
+.dtop{padding:1rem .95rem;border-bottom:1px solid var(--rule)}
+.did{display:flex;align-items:center;justify-content:space-between;gap:.8rem}
+.did span{font-family:var(--mono);font-size:.63rem;color:var(--ink-3)}
+.dstate{font-family:var(--mono);font-size:.55rem;letter-spacing:.13em;text-transform:uppercase;
+        border:1px solid var(--rule);color:var(--ink-2);padding:.22rem .42rem}
+.dstate.live{border-color:var(--mach);color:var(--mach)}
+.dtitle{font-family:var(--disp);font-weight:600;font-size:1.12rem;line-height:1.25;
+        letter-spacing:-.02em;margin-top:.6rem}
+.dfields{padding:.3rem .95rem .6rem}
+.drow{display:grid;grid-template-columns:4.4rem minmax(0,1fr);gap:.6rem;padding:.42rem 0;
+      border-bottom:1px solid var(--rule-2);align-items:baseline}
+.drow dt{font-family:var(--mono);font-size:.55rem;letter-spacing:.13em;text-transform:uppercase;
+         color:var(--ink-3)}
+.drow dd{font-family:var(--mono);font-size:.7rem;color:var(--ink-2);letter-spacing:-.01em;
+         overflow-wrap:anywhere}
+.dact{padding:.85rem .95rem}
+.dact .lbl{display:block;margin-bottom:.65rem}
+.act{display:grid;grid-template-columns:2.9rem minmax(0,1fr);gap:0 .6rem;padding:.5rem 0;
+     border-top:1px solid var(--rule-2)}
+.act .at{font-family:var(--mono);font-size:.58rem;color:var(--ink-3);display:flex;align-items:center;
+         gap:.35rem;font-variant-numeric:tabular-nums}
+.act .an{width:7px;height:7px;flex:none}
+.act.h .an{background:var(--ink)}
+.act.m .an{background:var(--mach);transform:rotate(45deg)}
+.act .ab{font-size:.78rem;line-height:1.5;color:var(--ink-2);min-width:0}
+.act.h .ab{color:var(--ink)}
+.act .ab code{font-family:var(--mono);font-size:.9em;color:var(--mach);letter-spacing:-.02em}
+.act .aw{font-family:var(--mono);font-size:.55rem;letter-spacing:.1em;text-transform:uppercase;
+         color:var(--ink-3);display:block;margin-bottom:.2rem}
+.act.m .aw{color:var(--mach)}
+.dfoot{padding:.85rem .95rem;border-top:1px solid var(--rule);display:flex;flex-direction:column;gap:.5rem}
+.harness{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;
+         border:1px solid var(--ink);color:var(--ink);font-family:var(--mono);font-size:.6rem;
+         letter-spacing:.08em;text-transform:uppercase;padding:.55rem .7rem;transition:background .15s,color .15s}
+.harness:hover{background:var(--ink);color:var(--stock)}
+.dfoot small{font-family:var(--mono);font-size:.55rem;color:var(--ink-3);line-height:1.6}
+
+/* an honest banner — this is a mock, not an instance */
+.mock{position:fixed;left:50%;bottom:.85rem;transform:translateX(-50%);z-index:5;
+      background:var(--field);border:1px solid var(--mach);padding:.45rem .8rem;
+      font-family:var(--mono);font-size:.58rem;letter-spacing:.09em;text-transform:uppercase;
+      color:var(--mach);display:flex;align-items:center;gap:.6rem}
+.mock a{color:var(--ink-2);border-left:1px solid var(--rule);padding-left:.65rem}
+.mock a:hover{color:var(--mach);border-bottom-color:var(--mach)}
+
+@media(max-width:1100px){
+  .app{grid-template-columns:13rem minmax(0,1fr)}
+  .detail{display:none}
+}
+@media(max-width:760px){
+  body{overflow:auto}
+  .app{grid-template-columns:1fr;height:auto}
+  .rail{border-bottom:1px solid var(--rule)}
+  .pane + .pane{border-left:0}
+  .irow{grid-template-columns:4.6rem minmax(0,1fr)}
+  .irow .meta{display:none}
+}
+</style>
+</head>
+<body class="chrome-neutral">
+
+<div class="app">
+
+  <!-- ── rail ─────────────────────────────────────────────── -->
+  <div class="pane rail">
+    <div class="railtop">
+      <span class="inst">
+        <svg class="mark" viewBox="-2 11 837 716" aria-hidden="true"><path d="M817.342 29.843 416.997 709.083V369.461Q208.383 542.273 16.652 709.083L216.826 339.85 16.652 709.083 416.997 539.272M817.342 29.843 416.997 369.461 16.652 310.235Z"/></svg>
+        issues
+      </span>
+      <span class="host">issues.pricelantern.com</span>
+    </div>
+
+    <nav class="views">
+      <div class="vgroup">Board</div>
+      <button class="view" type="button" data-view="all" aria-current="true">All open<span class="n">5</span></button>
+      <button class="view" type="button" data-view="progress">In progress<span class="n">2</span></button>
+      <button class="view" type="button" data-view="review">In review<span class="n">1</span></button>
+      <button class="view" type="button" data-view="backlog">Backlog<span class="n">2</span></button>
+      <button class="view" type="button" data-view="closed">Closed<span class="n">1</span></button>
+      <div class="vgroup">People</div>
+      <button class="view" type="button" data-view="mine">Assigned to me<span class="n">3</span></button>
+      <button class="view" type="button" data-view="agent">Agent touched<span class="n">3</span></button>
+    </nav>
+
+    <div class="mcp">
+      <span class="line"><span class="dot"></span>MCP connected</span>
+      <small>4 reads today. The agent working this repo sees the same board you do.</small>
+    </div>
+  </div>
+
+  <!-- ── list ─────────────────────────────────────────────── -->
+  <div class="pane">
+    <div class="bar">
+      <label class="search">
+        <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg>
+        <input id="q" type="search" placeholder="Search issues, links, files…" aria-label="Search issues">
+      </label>
+      <div class="seg" role="group" aria-label="Filter by who touched it">
+        <button type="button" data-hand="all" aria-pressed="true">Both hands</button>
+        <button type="button" data-hand="agent" aria-pressed="false"><span class="d"></span>Agent</button>
+      </div>
+      <button class="new" type="button">
+        <svg class="ico" viewBox="0 0 16 16" aria-hidden="true" style="width:.8rem;height:.8rem"><path d="M8 3v10M3 8h10"/></svg>
+        New
+      </button>
+    </div>
+
+    <div class="list" id="list" role="list"></div>
+  </div>
+
+  <!-- ── detail ───────────────────────────────────────────── -->
+  <div class="pane detail" id="detail"></div>
+
+</div>
+
+<div class="mock">
+  <span>Mock &middot; nothing here is real</span>
+  <a href="issues.html">What issues is &#8599;</a>
+</div>
+
+<script>
+var ISSUES = [
+  { id:'PL-7', title:'Scraper picks a junk first result', state:'In progress', live:true, agent:true,
+    owner:'rae', opened:'today 09:04', links:'!41 · 4 commits', files:'bad-result.png', blocks:'PL-9',
+    act:[
+      {h:'h', t:'09:04', w:'CEO', b:'Opened from the WhatsApp thread. Screenshot and the product URL on it.'},
+      {h:'m', t:'09:04', w:'Agent · over MCP', b:'Read this issue, the URL, and two open issues on the same store. <code>/mcp</code>'},
+      {h:'h', t:'09:06', w:'Rae', b:'Opened in harness. Came up with the ranking bug already loaded.'},
+      {h:'m', t:'09:31', w:'Agent', b:'Pushed <code>pl-7-rank-fallback</code>, opened !41.'},
+      {h:'m', t:'09:33', w:'Agent · WhatsApp', b:'Posted the fix back to the thread it started in.'}
+    ]},
+  { id:'PL-2', title:'Nightly job silently skips three stores', state:'In progress', live:true, agent:true,
+    owner:'rae', opened:'2 days ago', links:'!38 · 9 commits', files:'—', blocks:'—',
+    act:[
+      {h:'h', t:'Mon', w:'Rae', b:'Noticed three stores missing from the nightly diff. No error anywhere.'},
+      {h:'m', t:'Mon', w:'Agent · over MCP', b:'Read the job config and the last 14 runs before touching anything.'},
+      {h:'m', t:'Tue', w:'Agent', b:'Found a swallowed timeout in the adapter pool. Pushed a fix behind a flag.'}
+    ]},
+  { id:'PL-11', title:'Price history chart is a day off in +03', state:'In review', live:false, agent:true,
+    owner:'dt', opened:'3 days ago', links:'!39 · 2 commits', files:'chart-tz.png', blocks:'—',
+    act:[
+      {h:'h', t:'Fri', w:'Dt', b:'Chart buckets by UTC day, everyone here reads it in +03.'},
+      {h:'m', t:'Fri', w:'Agent', b:'Patched the bucket boundary and added a test at the DST edge.'},
+      {h:'h', t:'Mon', w:'Rae', b:'Reviewing. Want the test to cover the southern-hemisphere case too.'}
+    ]},
+  { id:'PL-9', title:'Rate limit on the Trendyol adapter', state:'Open', live:false, agent:false,
+    owner:'unassigned', opened:'4 days ago', links:'—', files:'—', blocks:'blocked by PL-7',
+    act:[{h:'h', t:'Thu', w:'Rae', b:'429s under load. Needs a backoff, but PL-7 lands first.'}]},
+  { id:'PL-4', title:'Add a Hepsiburada adapter', state:'Backlog', live:false, agent:false,
+    owner:'unassigned', opened:'2 weeks ago', links:'—', files:'spec.md', blocks:'—',
+    act:[{h:'h', t:'Aug 5', w:'CEO', b:'Third biggest by volume. Worth doing once the pool is stable.'}]},
+  { id:'PL-1', title:'Dashboard shows stale prices after deploy', state:'Closed', live:false, agent:true,
+    owner:'rae', opened:'3 weeks ago', links:'!12 · 1 commit', files:'—', blocks:'—',
+    act:[
+      {h:'h', t:'Jul 28', w:'Rae', b:'Cache survived the deploy. Prices an hour behind.'},
+      {h:'m', t:'Jul 28', w:'Agent', b:'Added a build-id key to the cache. Closed by !12.'}
+    ]}
+];
+
+var VIEWS = {
+  all:      function(i){ return i.state !== 'Closed'; },
+  progress: function(i){ return i.state === 'In progress'; },
+  review:   function(i){ return i.state === 'In review'; },
+  backlog:  function(i){ return i.state === 'Backlog' || i.state === 'Open'; },
+  closed:   function(i){ return i.state === 'Closed'; },
+  mine:     function(i){ return i.owner === 'rae'; },
+  agent:    function(i){ return i.agent; }
+};
+
+var state = { view:'all', hand:'all', q:'', sel:'PL-7' };
+var list = document.getElementById('list');
+var detail = document.getElementById('detail');
+
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+
+function visible(){
+  var q = state.q.toLowerCase();
+  return ISSUES.filter(function(i){
+    if (!VIEWS[state.view](i)) return false;
+    if (state.hand === 'agent' && !i.agent) return false;
+    if (q && (i.id + ' ' + i.title + ' ' + i.files + ' ' + i.links).toLowerCase().indexOf(q) === -1) return false;
+    return true;
+  });
+}
+
+function renderList(){
+  var rows = visible();
+  if (!rows.length){
+    list.innerHTML = '<p class="empty">Nothing matches. Clear the search or pick another view.</p>';
+    return;
+  }
+  list.innerHTML = rows.map(function(i){
+    return '<button class="irow" type="button" role="listitem" data-id="' + i.id + '"' +
+      ' aria-current="' + (i.id === state.sel) + '">' +
+      '<span class="gut"><span class="nib ' + (i.live ? 'live' : i.state === 'Closed' ? 'stopped' : 'paused') + '"></span>' + i.id + '</span>' +
+      '<span class="ttl">' + esc(i.title) + '</span>' +
+      '<span class="meta">' +
+        (i.agent ? '<span class="agent"><i></i>agent</span>' : '') +
+        '<span>' + esc(i.state) + '</span>' +
+        '<span>' + esc(i.owner) + '</span>' +
+      '</span></button>';
+  }).join('');
+}
+
+function renderDetail(){
+  var i = ISSUES.filter(function(x){ return x.id === state.sel; })[0];
+  if (!i){ detail.innerHTML = '<p class="empty">Pick an issue.</p>'; return; }
+  detail.innerHTML =
+    '<div class="dtop">' +
+      '<div class="did"><span>' + i.id + '</span>' +
+      '<span class="dstate' + (i.live ? ' live' : '') + '">' + esc(i.state) + '</span></div>' +
+      '<h1 class="dtitle">' + esc(i.title) + '</h1>' +
+    '</div>' +
+    '<dl class="dfields">' +
+      '<div class="drow"><dt>Owner</dt><dd>' + esc(i.owner) + '</dd></div>' +
+      '<div class="drow"><dt>Opened</dt><dd>' + esc(i.opened) + '</dd></div>' +
+      '<div class="drow"><dt>Linked</dt><dd>' + esc(i.links) + '</dd></div>' +
+      '<div class="drow"><dt>Files</dt><dd>' + esc(i.files) + '</dd></div>' +
+      '<div class="drow"><dt>Blocks</dt><dd>' + esc(i.blocks) + '</dd></div>' +
+    '</dl>' +
+    '<div class="dact"><span class="lbl">Activity &mdash; both hands</span>' +
+      i.act.map(function(a){
+        return '<div class="act ' + a.h + '"><span class="at"><span class="an"></span>' + a.t + '</span>' +
+          '<span class="ab"><span class="aw">' + a.w + '</span>' + a.b + '</span></div>';
+      }).join('') +
+    '</div>' +
+    '<div class="dfoot">' +
+      '<a class="harness" href="#" onclick="return false">Open in harness' +
+        '<svg class="ico" viewBox="0 0 16 16" aria-hidden="true" style="width:.8rem;height:.8rem"><path d="M6 3h7v7M13 3 4 12"/></svg></a>' +
+      '<small>Sends this issue to your harness as a loaded prompt.</small>' +
+    '</div>';
+}
+
+function render(){ renderList(); renderDetail(); }
+
+list.addEventListener('click', function(e){
+  var row = e.target.closest('.irow');
+  if (!row) return;
+  state.sel = row.dataset.id;
+  render();
+});
+
+document.querySelectorAll('.view').forEach(function(b){
+  b.addEventListener('click', function(){
+    state.view = b.dataset.view;
+    document.querySelectorAll('.view').forEach(function(x){ x.setAttribute('aria-current', x === b); });
+    var rows = visible();
+    if (rows.length && !rows.some(function(i){ return i.id === state.sel; })) state.sel = rows[0].id;
+    render();
+  });
+});
+
+document.querySelectorAll('.seg button').forEach(function(b){
+  b.addEventListener('click', function(){
+    state.hand = b.dataset.hand;
+    document.querySelectorAll('.seg button').forEach(function(x){ x.setAttribute('aria-pressed', x === b); });
+    render();
+  });
+});
+
+document.getElementById('q').addEventListener('input', function(e){
+  state.q = e.target.value; render();
+});
+
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mirako — a DX studio for the agentic era</title>
+<meta name="description" content="Mirako is a DX studio for the agentic era. We build the tooling around coding agents: the backlog they read, the docs they can trust, the surface they act through.">
+<link rel="canonical" href="https://mirako.computer/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mirako">
+<meta property="og:url" content="https://mirako.computer/">
+<meta property="og:title" content="Mirako — a DX studio for the agentic era">
+<meta property="og:description" content="Mirako is a DX studio for the agentic era. We build the tooling around coding agents: the backlog they read, the docs they can trust, the surface they act through.">
+<meta property="og:image" content="https://mirako.computer/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mirako — a DX studio for the agentic era">
+<meta name="twitter:description" content="Mirako is a DX studio for the agentic era. We build the tooling around coding agents: the backlog they read, the docs they can trust, the surface they act through.">
+<meta name="twitter:image" content="https://mirako.computer/og.png">
+<link rel="icon" href="mirako-mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="mirako-mark-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Martian+Mono:wght@300;400;500&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="mirako.css">
+<style>
+/* only what this page adds on top of the shared ledger */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+::selection{background:var(--mach);color:#12151B}
+:focus-visible{outline:2px solid var(--mach);outline-offset:3px}
+@media(max-width:660px){.navlinks a:not(.gh){display:none}
+}
+.nib.live{background:var(--mach);transform:rotate(45deg)}
+a.nm{border-bottom:1px solid transparent;transition:border-color .18s}
+.row.live a.nm:hover{border-bottom-color:var(--mach)}
+/* the live entry shows the thing instead of describing it */
+.peek{margin-top:1.05rem;border:1px solid var(--rule);background:var(--field)}
+.peek .cap{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;
+           padding:.6rem .9rem;border-bottom:1px solid var(--rule)}
+.peekrow{display:grid;grid-template-columns:5.4rem minmax(0,1fr);gap:0;
+         border-bottom:1px solid var(--rule-2)}
+.peekrow:last-child{border-bottom:0}
+.peekrow .pt{display:flex;align-items:center;gap:.45rem;padding:.7rem .7rem .7rem .9rem;
+             font-family:var(--mono);font-size:.58rem;color:var(--ink-3);
+             font-variant-numeric:tabular-nums;border-right:1px solid var(--rule)}
+.pnib{width:7px;height:7px;flex:none}
+.pnib.h{background:var(--ink)}
+.pnib.m{background:var(--mach);transform:rotate(45deg)}
+.peekrow .pe{padding:.7rem .9rem .7rem .8rem;font-size:.86rem;line-height:1.45;min-width:0}
+.peekrow .pe b{font-weight:600;color:var(--ink)}
+.peekrow.m .pe{color:var(--ink-2)}
+.peekrow .pe code{font-family:var(--mono);font-size:.85em;letter-spacing:-.02em;color:var(--mach)}
+.peek .more{display:inline-flex;align-items:center;gap:.4rem;font-family:var(--mono);font-size:.6rem;
+            letter-spacing:.1em;text-transform:uppercase;color:var(--mach);
+            border-bottom:1px solid var(--mach);padding-bottom:1px}
+@media(max-width:680px){
+  .peekrow{grid-template-columns:1fr}
+  .peekrow .pt{border-right:0;border-bottom:1px solid var(--rule-2);padding-bottom:.4rem}
+  .peekrow .pe{padding-left:.9rem}
+}
+@media(max-width:820px){
+  .rule::after,.rule:nth-child(3n)::after{content:none}
+}
+@media(max-width:860px){
+  :root{--ruler:5.6rem}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+
+<div class="head">
+  <div class="sheet">
+    <div class="topbar">
+      <a class="brand" href="#top">
+        <svg class="mark" viewBox="-2 11 837 716" aria-hidden="true"><path d="M817.342 29.843 416.997 709.083V369.461Q208.383 542.273 16.652 709.083L216.826 339.85 16.652 709.083 416.997 539.272M817.342 29.843 416.997 369.461 16.652 310.235Z"/></svg>
+        Mirako
+      </a>
+      <nav class="navlinks">
+        <a href="#work">What we work on</a>
+        <a href="#shop">The shop</a>
+        <a href="issues.html">issues</a>
+        <a class="gh" href="https://github.com/noxire-dev">GitHub
+          <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12"/></svg>
+        </a>
+      </nav>
+    </div>
+
+    <div class="masthead" id="top">
+      <div>
+        <h1>Mirako</h1>
+        <p class="strap">A DX studio for the agentic era.</p>
+        <p class="blurb">We build the tooling that sits around coding agents &mdash; the backlog they read, the docs they can trust, the surface they act through.</p>
+      </div>
+      <div class="issued">
+        <div>
+          <span class="lbl">Currently</span>
+          <span class="val"><b>issues</b>, self-hosted tracking with an MCP</span>
+        </div>
+        <div>
+          <span class="lbl">Focus</span>
+          <span class="val">Context, surfaces, handoff</span>
+        </div>
+        <div>
+          <span class="lbl">Contact</span>
+          <span class="val">hi@mirako.computer</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main>
+
+<section class="band">
+  <div class="sheet thesis thesis-grid">
+    <div class="thesis-rule"></div>
+    <div class="thesis-body">
+      <p>Agents can write the code now. <em>Everything around the code is still missing.</em></p>
+      <p>They start every job blind to the backlog, read docs that stopped being true two refactors ago, and act through whatever surface happened to be lying around. So does the next person on the team &mdash; we watched a bug cross three people on WhatsApp and arrive with less detail than it started with. That gap is the brief.</p>
+    </div>
+        <svg class="watermark" viewBox="-2 11 837 716" aria-hidden="true"><path d="M817.342 29.843 416.997 709.083V369.461Q208.383 542.273 16.652 709.083L216.826 339.85 16.652 709.083 416.997 539.272M817.342 29.843 416.997 369.461 16.652 310.235Z"/></svg>
+  </div>
+</section>
+
+<section class="band" id="work">
+  <div class="sheet">
+    <div class="bandhead"><div>
+      <h2>What we work on</h2>
+      <p>Three problems. Everything in the shop is aimed at one of them.</p>
+    </div></div>
+
+    <div class="rules">
+      <div class="rule">
+        <span class="lbl">Context</span>
+        <h3>What it knows before it starts</h3>
+        <p>A readable backlog, and docs that match the code. An agent that starts blind writes the wrong thing confidently, and you find out in review.</p>
+      </div>
+      <div class="rule">
+        <span class="lbl">Surfaces</span>
+        <h3>What it acts through</h3>
+        <p>Issues, links and state that a person and an agent can both read. One surface, no translation layer bolted to the side of it.</p>
+      </div>
+      <div class="rule">
+        <span class="lbl">Handoff</span>
+        <h3>Where a person takes it back</h3>
+        <p>One click into your harness with the issue already loaded. Work should move between hands without being explained twice.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="shop">
+  <div class="sheet">
+    <div class="bandhead">
+      <div>
+        <h2>What&rsquo;s in the shop</h2>
+        <p>Six things, labelled how they actually are. One is moving, three have stopped, and one isn&rsquo;t even ours &mdash; which is more useful to say than to hide.</p>
+      </div>
+      <div class="filters" role="group" aria-label="Filter the shop by what is moving">
+        <button type="button" data-show="all" aria-pressed="true">Everything</button>
+        <button type="button" data-show="live" aria-pressed="false">Only what&rsquo;s moving</button>
+      </div>
+    </div>
+
+    <div class="log" id="shoprows">
+      <div class="row live">
+        <div class="tick"><span class="nib live"></span>In dev</div>
+        <div class="entry">
+          <a class="nm" href="issues.html">issues</a>
+          <p class="say">Self-hosted issue tracking, deployed at your own domain, with an MCP so an agent can read the backlog it&rsquo;s working from. A step up from a GitHub tab, a step down from Jira.</p>
+
+          <div class="peek">
+            <div class="cap">
+              <span class="lbl">A real morning, with somewhere to put it</span>
+              <a class="more" href="issues.html">See the whole thing
+                <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12"/></svg></a>
+            </div>
+            <div class="peekrow h">
+              <div class="pt"><span class="pnib h"></span>09:04</div>
+              <div class="pe">The CEO opens <b>PL&#8209;7</b> from the WhatsApp thread: bad scraper result, screenshot, product URL.</div>
+            </div>
+            <div class="peekrow m">
+              <div class="pt"><span class="pnib m"></span>09:04</div>
+              <div class="pe">The agent reads it over <code>/mcp</code> &mdash; the thread, the URL, two open issues on that same store.</div>
+            </div>
+            <div class="peekrow m">
+              <div class="pt"><span class="pnib m"></span>09:31</div>
+              <div class="pe">Pushes <code>pl-7-rank-fallback</code>, opens !41, posts the fix back to WhatsApp.</div>
+            </div>
+          </div>
+
+          <p class="say">Open source and self-hosted. A hosted instance, run by us for teams who would rather not manage another box, is planned and is what will fund the open one.</p>
+          <span class="src">in development &middot; first team is PriceLantern, four people</span>
+        </div>
+      </div>
+
+      <a class="row paused" href="toka.html">
+        <div class="tick"><span class="nib paused"></span>Paused</div>
+        <div class="entry">
+          <span class="nm">toka</span>
+          <p class="say">A harness that hands the model one JavaScript REPL instead of twenty narrow tools, and lets it write its own. Next: finish it, then benchmark against ordinary tool-call agents and publish the numbers.</p>
+          <span class="src">noxire-dev/toka
+            <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12"/></svg></span>
+        </div>
+      </a>
+
+      <a class="row stopped" href="lumiko.html">
+        <div class="tick"><span class="nib stopped"></span>Stopped</div>
+        <div class="entry">
+          <span class="nm">lumiko</span>
+          <p class="say">Generates docs from a codebase with Claude, including a <code>context.json</code> written for agents rather than people. Unfinished, and published in that state on purpose.</p>
+          <span class="src">mirako-studio/lumiko
+            <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12"/></svg></span>
+        </div>
+      </a>
+
+      <a class="row stopped" href="kodo.html">
+        <div class="tick"><span class="nib stopped"></span>Stopped</div>
+        <div class="entry">
+          <span class="nm">kodo</span>
+          <p class="say">A web GUI for driving coding agents, built on T3 Code. They shipped the same idea faster, so we stopped. One idea would restart it: first-class pi and toka integration.</p>
+          <span class="src">noxire-dev/kodo
+            <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12"/></svg></span>
+        </div>
+      </a>
+
+      <a class="row internal" href="hako.html">
+        <div class="tick"><span class="nib internal"></span>Internal</div>
+        <div class="entry">
+          <span class="nm">hako</span>
+          <p class="say">The shelf for tools that didn&rsquo;t want their own domain. Holds yomu and the design system this site is built from. Publishing planned.</p>
+          <span class="src">no repo yet
+            <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12"/></svg></span>
+        </div>
+      </a>
+
+      <a class="row internal" href="tayf.html">
+        <div class="tick"><span class="nib internal"></span>Side</div>
+        <div class="entry">
+          <span class="nm">tayf</span>
+          <p class="say">A Turkish news bias analyser across 144 outlets, built with a friend. Nothing to do with coding agents &mdash; listed because it&rsquo;s real and we&rsquo;re building it.</p>
+          <span class="src">side project, two of us
+            <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12"/></svg></span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sheet close">
+    <div>
+      <h2>Where it&rsquo;s going</h2>
+      <p><b>issues</b> is the one in active development: self-hosted tracking with an MCP, so the agent working your repo reads the same board you do.</p>
+      <p>Everything else in the shop feeds that idea. Each tool does one thing and stops. When one starts growing a plugin system, that&rsquo;s usually a sign it should have been two.</p>
+    </div>
+    <div class="mailbox">
+      <h3>Working on something near this?</h3>
+      <p>Agent tooling, self-hosted things, or you just want to argue about what an MCP surface should look like. We answer.</p>
+      <a class="mailto" href="mailto:hi@mirako.computer">hi@mirako.computer
+        <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12"/></svg></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="sheet frev">
+    <span class="lbl fbrand"><svg class="mark" viewBox="-2 11 837 716" aria-hidden="true"><path d="M817.342 29.843 416.997 709.083V369.461Q208.383 542.273 16.652 709.083L216.826 339.85 16.652 709.083 416.997 539.272M817.342 29.843 416.997 369.461 16.652 310.235Z"/></svg>Mirako &middot; 2026</span>
+    <span class="lbl"><a href="https://github.com/noxire-dev">github</a> &middot; <a href="mailto:hi@mirako.computer">hi@mirako.computer</a> &middot; <a href="https://sinadilek.com">sinadilek.com</a></span>
+  </div>
+</footer>
+
+<script>
+var btns = document.querySelectorAll('.filters button');
+var rows = document.querySelectorAll('#shoprows .row');
+for (var b = 0; b < btns.length; b++) {
+  btns[b].addEventListener('click', function (e) {
+    var want = e.currentTarget.dataset.show;
+    for (var i = 0; i < btns.length; i++)
+      btns[i].setAttribute('aria-pressed', btns[i].dataset.show === want);
+    for (var j = 0; j < rows.length; j++)
+      rows[j].classList.toggle('mute', want === 'live' && !rows[j].classList.contains('live'));
+  });
+}
+</script>
+</body>
+</html>

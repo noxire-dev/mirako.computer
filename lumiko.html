@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>lumiko — docs an agent can actually use | Mirako</title>
+<meta name="description" content="Generates documentation from your codebase with Claude — README, architecture, API reference, and a context.json built for agents rather than people.">
+<link rel="canonical" href="https://mirako.computer/lumiko.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mirako">
+<meta property="og:url" content="https://mirako.computer/lumiko.html">
+<meta property="og:title" content="lumiko — docs an agent can actually use">
+<meta property="og:description" content="Generates documentation from your codebase with Claude — README, architecture, API reference, and a context.json built for agents rather than people.">
+<meta property="og:image" content="https://mirako.computer/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="lumiko — docs an agent can actually use">
+<meta name="twitter:description" content="Generates documentation from your codebase with Claude — README, architecture, API reference, and a context.json built for agents rather than people.">
+<meta name="twitter:image" content="https://mirako.computer/og.png">
+<link rel="icon" href="mirako-mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="mirako-mark-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Martian+Mono:wght@300;400;500&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="mirako.css">
+<style>
+.flow{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;padding:0 0 clamp(2.2rem,4.5vw,3rem);
+      font-family:var(--mono);font-size:.63rem;letter-spacing:.1em;text-transform:uppercase;
+      color:var(--ink-2)}
+.flow span{border:1px solid var(--rule);padding:.42rem .7rem;background:var(--field)}
+.flow span.out{border-color:var(--mach);color:var(--mach)}
+.flow i{width:1.5rem;height:1px;background:var(--rule);flex:none}
+</style>
+</head>
+<body>
+
+<div class="head">
+  <div class="sheet">
+    <div class="topbar">
+      <a class="brand" href="index.html">
+        <svg class="mark" viewBox="-2 11 837 716" aria-hidden="true"><path d="M817.342 29.843 416.997 709.083V369.461Q208.383 542.273 16.652 709.083L216.826 339.85 16.652 709.083 416.997 539.272M817.342 29.843 416.997 369.461 16.652 310.235Z"/></svg>
+        Mirako
+      </a>
+      <nav class="navlinks">
+        <a href="#out">What it writes</a>
+        <a href="#context">The one that matters</a>
+        <a href="#stopped">Where it stopped</a>
+        <a class="gh" href="https://github.com/mirako-studio/lumiko">GitHub
+          <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12"/></svg></a>
+      </nav>
+    </div>
+
+    <div class="masthead" id="top">
+      <div>
+        <h1>lumiko</h1>
+        <p class="strap">Docs an agent can actually use.</p>
+        <p class="blurb">It scans the codebase, sends the source to Claude, and writes structured docs back. No custom parsers, no AST walking &mdash; Claude reads the code and writes what it found.</p>
+      </div>
+      <div class="issued">
+        <div><span class="lbl">Current state</span>
+          <span class="stamp"><span class="pip"></span>Stopped &middot; unfinished</span></div>
+        <div><span class="lbl">Runs on</span>
+          <span class="val">Claude Code, your existing subscription. No API key.</span></div>
+        <div><span class="lbl">Source</span>
+          <span class="val"><code>mirako-studio/lumiko</code></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main>
+
+<section class="band">
+  <div class="sheet thesis thesis-grid">
+    <div class="thesis-rule"></div>
+    <div class="thesis-body">
+      <p>Every agent starts by reading docs that <em>stopped being true two refactors ago.</em></p>
+      <p>Nobody updates the architecture doc. The README describes an install path that changed last spring. Then an agent reads all of it as gospel and writes something confidently wrong, and you catch it in review if you catch it at all.</p>
+    </div>
+    <svg class="watermark" viewBox="-2 11 837 716" aria-hidden="true"><path d="M817.342 29.843 416.997 709.083V369.461Q208.383 542.273 16.652 709.083L216.826 339.85 16.652 709.083 416.997 539.272M817.342 29.843 416.997 369.461 16.652 310.235Z"/></svg>
+  </div>
+</section>
+
+<section class="band" id="out">
+  <div class="sheet">
+    <div class="bandhead"><div>
+      <h2>What lands in <code style="font-family:var(--mono);font-size:.8em;color:var(--mach)">docs/</code></h2>
+      <p>Four files. Three of them are for you.</p>
+    </div></div>
+
+    <div class="flow">
+      <span>your codebase</span><i></i>
+      <span>lumiko scans</span><i></i>
+      <span>Claude reads it</span><i></i>
+      <span class="out">docs/ written</span>
+    </div>
+
+    <div class="log">
+      <div class="row">
+        <div class="tick"><span class="nib paused"></span>For people</div>
+        <div class="entry">
+          <span class="nm">README.md</span>
+          <p class="say">Project overview, install instructions, usage. The one that normally rots first.</p>
+        </div>
+      </div>
+      <div class="row">
+        <div class="tick"><span class="nib paused"></span>For people</div>
+        <div class="entry">
+          <span class="nm">architecture.md</span>
+          <p class="say">System design, module breakdown, Mermaid diagrams generated from what the code actually does rather than what someone drew in a meeting.</p>
+        </div>
+      </div>
+      <div class="row">
+        <div class="tick"><span class="nib paused"></span>For people</div>
+        <div class="entry">
+          <span class="nm">api.md</span>
+          <p class="say">Exported functions, types, signatures, examples.</p>
+        </div>
+      </div>
+      <div class="row live">
+        <div class="tick"><span class="nib live"></span>For agents</div>
+        <div class="entry">
+          <span class="nm">context.json</span>
+          <p class="say">The whole reason this tool exists. Not prose &mdash; a map.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="context">
+  <div class="sheet">
+    <div class="bandhead"><div>
+      <h2>The one that matters</h2>
+      <p>Markdown makes an agent read three files and guess. This makes it look one thing up.</p>
+    </div></div>
+
+    <div class="spec">
+      <div class="cap"><span class="lbl">docs/context.json</span><span class="lbl">written for machines</span></div>
+<pre>{
+  <span class="k">"project"</span>: {
+    <span class="k">"name"</span>: <span class="s">"pricelantern-api"</span>,
+    <span class="k">"summary"</span>: <span class="s">"Scrapes and ranks retailer prices"</span>,
+    <span class="k">"language"</span>: <span class="s">"TypeScript"</span>
+  },
+  <span class="k">"files"</span>: {
+    <span class="k">"src/api/rate-limit.ts"</span>: {
+      <span class="k">"purpose"</span>: <span class="s">"Token bucket limiter for the public API"</span>,
+      <span class="k">"exports"</span>: [<span class="s">"consume"</span>, <span class="s">"reset"</span>, <span class="s">"RateLimitError"</span>],
+      <span class="k">"signatures"</span>: [
+        <span class="s">"consume(key: string, cost?: number): Promise&lt;boolean&gt;"</span>,
+        <span class="s">"reset(key: string): void"</span>
+      ]
+    }
+  }
+}</pre>
+      <p class="note"><b>Every file mapped to its purpose, exports and signatures.</b> An agent that has this skips the search step entirely &mdash; it already knows which file owns the thing it was asked to change.</p>
+    </div>
+
+    <div class="spec">
+      <div class="cap"><span class="lbl">Getting it</span></div>
+<pre><span class="c"># installs globally, uses the Claude Code CLI you already have</span>
+npm install -g lumiko
+
+cd your-project
+lumiko init       <span class="c"># writes .lumiko/config.yaml</span>
+lumiko generate   <span class="c"># writes docs/</span></pre>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="stopped">
+  <div class="sheet">
+    <div class="bandhead"><div>
+      <h2>Where it stopped</h2>
+      <p>Being straight about this, because the install line above works and that can mislead.</p>
+    </div></div>
+
+    <div class="rules two">
+      <div class="rule">
+        <span class="lbl">What works</span>
+        <h3>Small and medium repos</h3>
+        <p>It runs end to end and the output is genuinely useful. The <code>context.json</code> is the part that earned its keep &mdash; it is what pointed at this whole idea of giving agents a surface to read.</p>
+      </div>
+      <div class="rule">
+        <span class="lbl">Why it stopped</span>
+        <h3>Not finished, and not pretending</h3>
+        <p>Work moved to <a href="issues.html" style="border-bottom:1px solid var(--mach);color:var(--mach)">issues</a>, which is the same idea aimed at a surface people update daily rather than one they regenerate. lumiko is stopped rather than done, and it is published in that state on purpose.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sheet close">
+    <div>
+      <h2>Still worth a look</h2>
+      <p>If you want a <code>context.json</code> for your own repo, it will probably give you one. If it falls over on a large codebase, that is the known edge and not a surprise.</p>
+      <p>It is open, it is stopped, and it is not going to quietly become a product with a pricing page.</p>
+    </div>
+    <div class="mailbox">
+      <h3>Picked it up?</h3>
+      <p>If you have run it on something big and it held, we would genuinely like to know &mdash; that would change whether it stays stopped.</p>
+      <a class="mailto" href="mailto:hi@mirako.computer">hi@mirako.computer
+        <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12"/></svg></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="sheet frev">
+    <span class="lbl fbrand"><svg class="mark" viewBox="-2 11 837 716" aria-hidden="true"><path d="M817.342 29.843 416.997 709.083V369.461Q208.383 542.273 16.652 709.083L216.826 339.85 16.652 709.083 416.997 539.272M817.342 29.843 416.997 369.461 16.652 310.235Z"/></svg>Mirako &middot; 2026</span>
+    <span class="lbl"><a href="index.html">all tools</a> &middot; <a href="https://github.com/noxire-dev">github</a> &middot; <a href="mailto:hi@mirako.computer">hi@mirako.computer</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

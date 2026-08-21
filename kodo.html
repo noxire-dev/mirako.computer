@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>kodo — the one we stopped | Mirako</title>
+<meta name="description" content="A web GUI for driving coding agents, built on T3 Code. They shipped the same idea faster, so we stopped. What's left is the part they aren't building.">
+<link rel="canonical" href="https://mirako.computer/kodo.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mirako">
+<meta property="og:url" content="https://mirako.computer/kodo.html">
+<meta property="og:title" content="kodo — the one we stopped">
+<meta property="og:description" content="A web GUI for driving coding agents, built on T3 Code. They shipped the same idea faster, so we stopped. What's left is the part they aren't building.">
+<meta property="og:image" content="https://mirako.computer/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="kodo — the one we stopped">
+<meta name="twitter:description" content="A web GUI for driving coding agents, built on T3 Code. They shipped the same idea faster, so we stopped. What's left is the part they aren't building.">
+<meta name="twitter:image" content="https://mirako.computer/og.png">
+<link rel="icon" href="mirako-mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="mirako-mark-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Martian+Mono:wght@300;400;500&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="mirako.css">
+<style>
+/* a dead project gets a struck masthead, not a hopeful one */
+.head.dead{background:#22242E}
+.head.dead .lbl{color:rgba(227,231,236,.62)}
+.head.dead .blurb{color:rgba(227,231,236,.74)}
+.head.dead .val{color:rgba(227,231,236,.78)}
+.head.dead .val b{color:var(--ink)}
+.head.dead .stamp{color:rgba(227,231,236,.72)}
+.head.dead .topbar{border-bottom-color:rgba(227,231,236,.16)}
+.head.dead::after{background:rgba(227,231,236,.2)}
+.head.dead .issued{border-top-color:rgba(227,231,236,.2)}
+.head.dead .issued > div{border-bottom-color:rgba(227,231,236,.2)}
+.head.dead .navlinks a{color:rgba(227,231,236,.72)}
+.head.dead h1{text-decoration:line-through;text-decoration-thickness:3px;
+              text-decoration-color:rgba(227,231,236,.5)}
+.credit{border:1px solid var(--rule);background:var(--field);padding:1.3rem 1.4rem;
+        margin-bottom:clamp(2.2rem,4.5vw,3rem);display:grid;
+        grid-template-columns:minmax(0,1fr) auto;gap:1rem 1.6rem;align-items:center}
+.credit p{font-size:.94rem;color:var(--ink-2);max-width:62ch}
+.credit p b{color:var(--ink);font-weight:600}
+.credit .go{display:inline-flex;align-items:center;gap:.5rem;white-space:nowrap;
+            font-family:var(--mono);font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;
+            border:1px solid var(--ink-3);padding:.6rem .85rem;transition:border-color .18s,color .18s}
+.credit .go:hover{border-color:var(--mach);color:var(--mach)}
+@media(max-width:640px){.credit{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="head dead">
+  <div class="sheet">
+    <div class="topbar">
+      <a class="brand" href="index.html">
+        <svg class="mark" viewBox="-2 11 837 716" aria-hidden="true"><path d="M817.342 29.843 416.997 709.083V369.461Q208.383 542.273 16.652 709.083L216.826 339.85 16.652 709.083 416.997 539.272M817.342 29.843 416.997 369.461 16.652 310.235Z"/></svg>
+        Mirako
+      </a>
+      <nav class="navlinks">
+        <a href="#why">Why we stopped</a>
+        <a href="#back">The way back</a>
+        <a class="gh" href="https://github.com/noxire-dev/kodo">GitHub
+          <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12"/></svg></a>
+      </nav>
+    </div>
+
+    <div class="masthead" id="top">
+      <div>
+        <h1>kodo</h1>
+        <p class="strap">The one we stopped.</p>
+        <p class="blurb">A minimal web GUI for driving coding agents, built on top of T3 Code. Somebody else shipped the same idea faster and better, so we put it down instead of racing them.</p>
+      </div>
+      <div class="issued">
+        <div><span class="lbl">Current state</span>
+          <span class="stamp"><span class="pip"></span>Stopped</span></div>
+        <div><span class="lbl">Built on</span>
+          <span class="val"><b>T3 Code</b> &mdash; <code>pingdotgg/t3code</code></span></div>
+        <div><span class="lbl">Our fork</span>
+          <span class="val"><code>noxire-dev/kodo</code></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main>
+
+<section class="band">
+  <div class="sheet thesis thesis-grid">
+    <div class="thesis-rule"></div>
+    <div class="thesis-body">
+      <p>Racing somebody to their own idea is <em>a bad use of a small team.</em></p>
+      <p>This page exists because a shop that only shows its wins is not telling you anything. kodo is here, struck through, with the reason attached.</p>
+    </div>
+    <svg class="watermark" viewBox="-2 11 837 716" aria-hidden="true"><path d="M817.342 29.843 416.997 709.083V369.461Q208.383 542.273 16.652 709.083L216.826 339.85 16.652 709.083 416.997 539.272M817.342 29.843 416.997 369.461 16.652 310.235Z"/></svg>
+  </div>
+</section>
+
+<section class="band" id="why">
+  <div class="sheet">
+    <div class="bandhead"><div>
+      <h2>Why we stopped</h2>
+      <p>We were building a GUI on top of T3 Code. T3 kept shipping, and the gap between what we could add and what they were already adding kept closing from the wrong direction.</p>
+    </div></div>
+
+    <div class="credit">
+      <p><b>Use T3 Code instead.</b> It is the same idea, further along: a minimal web GUI for Codex and Claude, running as <code style="font-family:var(--mono);font-size:.85em;color:var(--mach)">npx t3</code> or as a desktop app on winget, Homebrew and the AUR. There is no version of this page where we pretend otherwise.</p>
+      <a class="go" href="https://github.com/pingdotgg/t3code">T3 Code
+        <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12"/></svg></a>
+    </div>
+
+    <div class="rules two">
+      <div class="rule">
+        <span class="lbl">What we had</span>
+        <h3>A working fork</h3>
+        <p>Codex and Claude both driving, the web GUI running locally, keybindings, an observability pass. Nothing exotic, and nothing that justified a second one of these existing.</p>
+      </div>
+      <div class="rule">
+        <span class="lbl">What we learned</span>
+        <h3>The GUI was never the hard part</h3>
+        <p>Driving an agent is the easy half. Giving it something true to read before it starts is the half nobody had done, and that is where everything else in this shop went.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="back">
+  <div class="sheet">
+    <div class="bandhead"><div>
+      <h2>The one way back</h2>
+      <p>Not planned, and not on a roadmap. Written down because it is the only version of kodo that would be worth restarting.</p>
+    </div></div>
+
+    <div class="rules two">
+      <div class="rule">
+        <span class="lbl">Idea</span>
+        <h3>A GUI for our own harness</h3>
+        <p>A build with first-class <b style="color:var(--ink)">pi</b> and <a href="toka.html" style="border-bottom:1px solid var(--mach);color:var(--mach)">toka</a> integration rather than another generic front end. A general GUI has to treat every harness the same; one that only has to drive two can expose what makes them different &mdash; toka&rsquo;s REPL and stashed tools, live, instead of flattened into a chat log.</p>
+      </div>
+      <div class="rule">
+        <span class="lbl">Condition</span>
+        <h3>Only after toka is real</h3>
+        <p>There is no point building a window onto a harness that is still pre-1.0. If toka gets finished and benchmarks well, this becomes worth doing. If it does not, kodo stays exactly where it is.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sheet close">
+    <div>
+      <h2>Left up on purpose</h2>
+      <p>The repo stays public and the label stays <b>stopped</b>. Dead projects with the reason written on them are more useful to read than a shop window with the failures quietly removed.</p>
+      <p>If you want the thing kodo was trying to be, the link above is the honest answer.</p>
+    </div>
+    <div class="mailbox">
+      <h3>Want to take it somewhere?</h3>
+      <p>It is open. If the pi and toka angle is interesting to you and you would rather not wait for us, say so.</p>
+      <a class="mailto" href="mailto:hi@mirako.computer">hi@mirako.computer
+        <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12"/></svg></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="sheet frev">
+    <span class="lbl fbrand"><svg class="mark" viewBox="-2 11 837 716" aria-hidden="true"><path d="M817.342 29.843 416.997 709.083V369.461Q208.383 542.273 16.652 709.083L216.826 339.85 16.652 709.083 416.997 539.272M817.342 29.843 416.997 369.461 16.652 310.235Z"/></svg>Mirako &middot; 2026</span>
+    <span class="lbl"><a href="index.html">all tools</a> &middot; <a href="https://github.com/noxire-dev">github</a> &middot; <a href="mailto:hi@mirako.computer">hi@mirako.computer</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
