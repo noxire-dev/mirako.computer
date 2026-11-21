@@ -9,6 +9,7 @@ and it works.
 |---|---|
 | `index.html` | Homepage. The thesis, what we work on, the shop. |
 | `issues.html` | **issues** — self-hosted tracking with an MCP. The lead product. |
+| `yap.html` | **yap** — agent sessions on one machine that see each other. In development. |
 | `toka.html` | **toka** — one tool instead of twenty. |
 | `lumiko.html` | **lumiko** — docs an agent can use. Stopped. |
 | `kodo.html` | **kodo** — the one we stopped, and why. |
