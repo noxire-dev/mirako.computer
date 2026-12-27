@@ -36,9 +36,11 @@
 .thing{background:var(--k);color:var(--stock);display:grid;grid-template-columns:minmax(0,34%) minmax(0,1fr) auto clamp(26px,2.6vw,42px);gap:0 3vw;align-items:center;
   padding:clamp(10px,1.25vh,22px) var(--side);text-decoration:none}
 .thing b{font-stretch:112%;font-weight:720;font-size:clamp(40px,min(5vw,8vh),92px);letter-spacing:-.05em;line-height:1.04;margin-left:-.04em}
-.thing .what{font-size:clamp(20px,1.65vw,28px);line-height:1.25;font-weight:550;text-wrap:balance}
+.thing .what{font-size:clamp(20px,1.6vw,26px);line-height:1.25;font-weight:550;text-wrap:balance}
 .thing .where{font-size:17px;font-weight:480;line-height:1.4;width:14.5rem}
 .thing .where i{font-style:normal}
+/* every marker sits in the same 22px slot, so words and shapes line up */
+.thing .nib.out{margin:0 7px} .thing .nib.live{margin:0 6px}
 .thing .s{display:flex;align-items:center;gap:9px;font-weight:650}
 .go{width:100%;height:auto;stroke-width:1.9;transition:transform var(--snap)}
 .thing:hover .go,.thing:focus-visible .go{transform:translate(5px,-5px)}
