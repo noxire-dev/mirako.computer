@@ -1,17 +1,18 @@
 /* Mirako. One stylesheet for every page; what one page adds stays in that page.
-   The rule of the look: a page or a section belongs to one thing, and that thing's
-   colour fills it edge to edge. Colour = you can use it or we are building it.
-   Paused and stopped things sit on graphite. */
+   The rule of the look: black page, white on top. A product's colour marks one thing at a time. */
 
 @font-face{font-family:Archivo;src:url(archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+/* The mark as a one-glyph font ("m"), traced from mirako-mark.svg. Chrome draws svg edges with
+   five shades on ordinary screens, which leaves every diagonal jagged; text gets the smooth path. */
+@font-face{font-family:Mark;src:url(mirako-mark.woff2) format("woff2")}
 
 :root{
   --iris:#9391C3;       /* Mirako. Sampled from the mark; it does not get nudged. */
   --rinai:#5FDB8E; --yap:#FF9CC8; --slate:#FFD43B; --freeseries:#FF6A3D; --tayf:#6FC6FF;
 
-  --stock:#0D0E11;      /* the page, and the ink on every colour */
-  --field:#17181C; --rule:#33363D; --rule-2:#26282E;
-  --ink:#EEEEF1; --ink-2:#B7B9C1; --ink-3:#9698A1;
+  --stock:#0A0A0B;      /* the page, and the ink on every colour */
+  --field:#151517; --rule:#353539; --rule-2:#252528;
+  --ink:#F5F5F6; --ink-2:#BCBCC2; --ink-3:#A3A3AA;
   --c:var(--iris);      /* the page's colour. body.p-<name> sets it */
   --mach:var(--c);
 
@@ -24,7 +25,7 @@
 .p-yap{--c:var(--yap)}
 
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth;background:var(--stock);scrollbar-color:#4A4D55 var(--stock);-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;background:var(--stock);scrollbar-color:#4C4C52 var(--stock);-webkit-text-size-adjust:100%}
 body{background:var(--stock);color:var(--ink);font:400 18px/1.5 var(--sans);overflow-x:hidden;-webkit-font-smoothing:antialiased}
 ::selection{background:var(--ink);color:var(--stock)}
 a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
@@ -41,14 +42,12 @@ code{font-family:var(--mono);font-size:.82em;letter-spacing:-.03em}
 /* ── bar ────────────────────────────────────────────────────── */
 .topbar{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px 0}
 .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-stretch:112%;font-size:21px;letter-spacing:-.02em;text-decoration:none}
-.mark{width:26px;height:auto}
-.mark path{fill:currentColor;stroke:currentColor;stroke-width:32.564;stroke-linecap:round;stroke-linejoin:round}
+.mark{font:400 31px/.716 Mark;letter-spacing:0;font-stretch:100%;display:block;flex:none;will-change:transform;user-select:none}
 .navlinks{display:flex;gap:28px;align-items:center;font-size:17px}
 .navlinks a{text-decoration:none;padding:8px 0;display:flex;align-items:center;gap:6px;font-weight:500}
 .navlinks a:hover{text-decoration:underline;text-decoration-thickness:2px}
 
-/* ── the top of a product's page: its colour, its name, huge ── */
-.head{background:var(--c);color:var(--stock)}
+/* ── the top of a page: its name, huge ── */
 .masthead{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:40px 5vw;align-items:end;
           padding:clamp(32px,7vh,90px) 0 clamp(44px,6vw,88px)}
 h1,h2,h3,.strap{font-stretch:112%;font-weight:650;letter-spacing:-.03em;line-height:1;text-wrap:balance}
@@ -61,16 +60,14 @@ h1{font-size:clamp(68px,13.5vw,232px);font-weight:720;letter-spacing:-.05em;line
 .val,.stamp,.keeper,.port{display:block;font-weight:680;font-size:19px}
 .val b,.val a{font-weight:inherit}
 .val code,h2 code{font-family:inherit;font-size:inherit;letter-spacing:inherit}
-.head.quiet{background:var(--field);color:var(--ink)}
 
 /* ── actions ────────────────────────────────────────────────── */
 .acts{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;margin-top:28px}
-.act,.mailto{display:inline-flex;align-items:center;gap:10px;background:var(--stock);color:var(--ink);font-weight:650;font-size:19px;
+.act,.mailto{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:var(--stock);font-weight:650;font-size:19px;
      line-height:1.2;text-decoration:none;padding:18px 26px;border-radius:8px;transition:background var(--snap),transform var(--snap)}
-.act:hover,.mailto:hover{background:#2B2D34}
+.act:hover,.mailto:hover{background:#fff}
 .act:active,.mailto:active{transform:scale(.98)}
 .more{font-weight:600;font-size:19px;padding:10px 0}
-.quiet .act{background:var(--ink);color:var(--stock)} .quiet .act:hover{background:#fff}
 
 /* ── sections ───────────────────────────────────────────────── */
 .band{padding-top:clamp(72px,9vw,140px)}
@@ -110,7 +107,7 @@ h2{font-size:clamp(38px,5vw,76px)}
 .filters button{display:flex;align-items:center;gap:9px;height:42px;padding:0 18px;border-radius:6px;font-weight:600;font-size:17px;
       transition:background var(--snap),color var(--snap)}
 .filters button:hover{color:var(--ink)}
-.filters button[aria-pressed=true]{background:#33363D;color:var(--ink)}
+.filters button[aria-pressed=true]{background:#353539;color:var(--ink)}
 .swatch,.nib{width:10px;height:10px;flex:none;display:inline-block}
 .sw-h,.nib-h{background:currentColor} .sw-m,.nib-m,.nib.live{background:currentColor;transform:rotate(45deg)}
 .nib.out{width:8px;height:8px;margin:0 2px 0 1px;background:currentColor;transform:rotate(45deg);outline:2px solid currentColor;outline-offset:2px}
@@ -145,11 +142,10 @@ a.row:hover .nm{text-decoration:underline;text-underline-offset:.16em;text-decor
 .mailbox{align-self:end}
 .mailbox h3{font-size:25px;line-height:1.15;letter-spacing:-.02em}
 .mailbox p{font-size:19px;margin:8px 0 22px}
-.mailto{background:var(--ink);color:var(--stock)} .mailto:hover{background:#fff}
 .frev{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px 30px;padding-block:22px 34px;position:relative}
 .frev::before{content:"";position:absolute;inset:0 var(--side) auto;height:1px;background:var(--rule-2)}
 .frev .lbl{color:var(--ink-2)}
-.fbrand{display:inline-flex;align-items:center;gap:10px} .fbrand .mark{width:18px}
+.fbrand{display:inline-flex;align-items:center;gap:10px} .fbrand .mark{font-size:22px}
 
 @media(max-width:1000px){.navlinks a:not(.gh){display:none}}
 @media(max-width:860px){
@@ -163,6 +159,6 @@ a.row:hover .nm{text-decoration:underline;text-underline-offset:.16em;text-decor
   .log .row{grid-template-columns:minmax(0,1fr);gap:4px}
   .bandhead p,.close p{font-size:19px}
   .spec pre{font-size:14px}
-  .spec pre.code{white-space:pre;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#4A4D55 transparent}   /* code keeps its lines and scrolls */
+  .spec pre.code{white-space:pre;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#4C4C52 transparent}   /* code keeps its lines and scrolls */
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}

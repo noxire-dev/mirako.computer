@@ -4,21 +4,21 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mirako design system</title>
-<meta name="description" content="How the Mirako site is built: one colour per product, filling the page edge to edge, one typeface, and status markers that work without colour.">
+<meta name="description" content="How the Mirako site is built: black and white, one colour per product used sparingly, one typeface, and status markers that work without colour.">
 <link rel="canonical" href="https://mirako.computer/design-system">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Mirako">
 <meta property="og:url" content="https://mirako.computer/design-system">
 <meta property="og:title" content="Mirako design system">
-<meta property="og:description" content="How the Mirako site is built: one colour per product, filling the page edge to edge, one typeface, and status markers that work without colour.">
+<meta property="og:description" content="How the Mirako site is built: black and white, one colour per product used sparingly, one typeface, and status markers that work without colour.">
 <meta property="og:image" content="https://mirako.computer/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Mirako design system">
-<meta name="twitter:description" content="How the Mirako site is built: one colour per product, filling the page edge to edge, one typeface, and status markers that work without colour.">
+<meta name="twitter:description" content="How the Mirako site is built: black and white, one colour per product used sparingly, one typeface, and status markers that work without colour.">
 <meta name="twitter:image" content="https://mirako.computer/og.png">
-<meta name="theme-color" content="#0D0E11">
+<meta name="theme-color" content="#0A0A0B">
 <link rel="icon" href="mirako-mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="mirako-mark-180.png">
 <link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin>
@@ -48,7 +48,7 @@ h1{font-size:clamp(64px,13vw,220px)}
 <div class="head">
   <div class="sheet">
     <div class="topbar">
-      <a class="brand" href="index.html"><svg class="mark" viewBox="-2 11 837 716" aria-hidden="true"><path d="M817.342 29.843 416.997 709.083V369.461Q208.383 542.273 16.652 709.083L216.826 339.85 16.652 709.083 416.997 539.272M817.342 29.843 416.997 369.461 16.652 310.235Z"/></svg>Mirako</a>
+      <a class="brand" href="index.html"><span class="mark" aria-hidden="true">m</span>Mirako</a>
       <nav class="navlinks">
         <a href="#colour">Colour</a>
         <a href="#type">Type</a>
@@ -59,13 +59,13 @@ h1{font-size:clamp(64px,13vw,220px)}
     <div class="masthead" id="top">
       <div>
         <h1>Design</h1>
-        <p class="strap">One thing, one colour, edge to edge.</p>
+        <p class="strap">Black page, white on top.</p>
         <p class="blurb">How this site is put together. The page links the same stylesheet as every other page here, so the samples are the real thing.</p>
       </div>
       <div class="issued">
         <div><span class="lbl">Stylesheet</span><span class="val"><a href="mirako.css">mirako.css</a></span></div>
         <div><span class="lbl">Typeface</span><span class="val">Archivo</span></div>
-        <div><span class="lbl">Mirako&rsquo;s own colour</span><span class="val">Iris, taken from the logo</span></div>
+        <div><span class="lbl">Mirako&rsquo;s own colour</span><span class="val">Black and white; iris in the icon</span></div>
       </div>
     </div>
   </div>
@@ -74,28 +74,28 @@ h1{font-size:clamp(64px,13vw,220px)}
 <main>
 
 <section class="band" id="colour">
-  <div class="sheet"><div class="bandhead"><div><h2>Every product owns a colour</h2><p>It fills the product&rsquo;s row on the front page. Text on it is always black.</p></div></div></div>
+  <div class="sheet"><div class="bandhead"><div><h2>Every product owns a colour</h2><p>It marks one thing at a time, like an agent&rsquo;s entries in a log. On the front page a softer version of it colours the paper plane when you point at the product. Text on a colour is always black.</p></div></div></div>
   <div class="paints">
-    <div class="paint" style="background:var(--iris)"><b>Mirako</b><span>#9391C3<br>6.5:1 under ink</span></div>
-    <div class="paint" style="background:var(--rinai)"><b>Rinai</b><span>#5FDB8E<br>11:1 under ink</span></div>
-    <div class="paint" style="background:var(--yap)"><b>yap</b><span>#FF9CC8<br>9.9:1 under ink</span></div>
-    <div class="paint" style="background:var(--slate)"><b>slate</b><span>#FFD43B<br>13.5:1 under ink</span></div>
-    <div class="paint" style="background:var(--freeseries)"><b>FreeSeries</b><span>#FF6A3D<br>6.7:1 under ink</span></div>
-    <div class="paint" style="background:var(--tayf)"><b>tayf</b><span>#6FC6FF<br>10.2:1 under ink</span></div>
+    <div class="paint" style="background:var(--iris)"><b>Mirako</b><span>#9391C3<br>6.7:1 under ink</span></div>
+    <div class="paint" style="background:var(--rinai)"><b>Rinai</b><span>#5FDB8E<br>11.3:1 under ink</span></div>
+    <div class="paint" style="background:var(--yap)"><b>yap</b><span>#FF9CC8<br>10.2:1 under ink</span></div>
+    <div class="paint" style="background:var(--slate)"><b>slate</b><span>#FFD43B<br>13.9:1 under ink</span></div>
+    <div class="paint" style="background:var(--freeseries)"><b>FreeSeries</b><span>#FF6A3D<br>7.0:1 under ink</span></div>
+    <div class="paint" style="background:var(--tayf)"><b>tayf</b><span>#6FC6FF<br>10.6:1 under ink</span></div>
   </div>
 </section>
 
 <section class="band">
   <div class="sheet">
-    <div class="bandhead"><div><h2>Everything else is graphite</h2><p>Colour means you can use it or we&rsquo;re building it. Paused, stopped and internal projects don&rsquo;t get one.</p></div></div>
+    <div class="bandhead"><div><h2>Everything else is black and white</h2><p>With a few greys between them for lines and quiet text.</p></div></div>
     <div class="table">
-      <div class="item"><span class="nm sw"><i style="background:var(--stock)"></i>--stock</span><span class="desc">The page, and the text on every colour.</span><span class="state">#0D0E11</span></div>
-      <div class="item"><span class="nm sw"><i style="background:var(--field)"></i>--field</span><span class="desc">Panels, and the top of a paused or stopped project.</span><span class="state">#17181C</span></div>
-      <div class="item"><span class="nm sw"><i style="background:var(--rule)"></i>--rule</span><span class="desc">The line that opens a list.</span><span class="state">#33363D</span></div>
-      <div class="item"><span class="nm sw"><i style="background:var(--rule-2)"></i>--rule-2</span><span class="desc">The lines inside it.</span><span class="state">#26282E</span></div>
-      <div class="item"><span class="nm sw"><i style="background:var(--ink)"></i>--ink</span><span class="desc">Headings and names. 16.6:1 on the page.</span><span class="state">#EEEEF1</span></div>
-      <div class="item"><span class="nm sw"><i style="background:var(--ink-2)"></i>--ink-2</span><span class="desc">Reading text. 9.8:1.</span><span class="state">#B7B9C1</span></div>
-      <div class="item"><span class="nm sw"><i style="background:var(--ink-3)"></i>--ink-3</span><span class="desc">Dates and captions. 6.7:1.</span><span class="state">#9698A1</span></div>
+      <div class="item"><span class="nm sw"><i style="background:var(--stock)"></i>--stock</span><span class="desc">The page, and the text on every colour.</span><span class="state">#0A0A0B</span></div>
+      <div class="item"><span class="nm sw"><i style="background:var(--field)"></i>--field</span><span class="desc">Panels that hold text a machine reads.</span><span class="state">#151517</span></div>
+      <div class="item"><span class="nm sw"><i style="background:var(--rule)"></i>--rule</span><span class="desc">The line that opens a list.</span><span class="state">#353539</span></div>
+      <div class="item"><span class="nm sw"><i style="background:var(--rule-2)"></i>--rule-2</span><span class="desc">The lines inside it.</span><span class="state">#252528</span></div>
+      <div class="item"><span class="nm sw"><i style="background:var(--ink)"></i>--ink</span><span class="desc">Headings and names. 18.2:1 on the page.</span><span class="state">#F5F5F6</span></div>
+      <div class="item"><span class="nm sw"><i style="background:var(--ink-2)"></i>--ink-2</span><span class="desc">Reading text. 10.5:1.</span><span class="state">#BCBCC2</span></div>
+      <div class="item"><span class="nm sw"><i style="background:var(--ink-3)"></i>--ink-3</span><span class="desc">Dates and captions. 7.9:1.</span><span class="state">#A3A3AA</span></div>
     </div>
   </div>
 </section>
@@ -126,8 +126,8 @@ h1{font-size:clamp(64px,13vw,220px)}
   <div class="sheet">
     <div class="bandhead"><div><h2>Using it</h2><p>Four rules cover most pages.</p></div></div>
     <div class="rules two">
-      <div class="rule"><h3>Fill it or leave it</h3><p>A colour covers a whole section. Inside a dark section it marks one thing, like an agent&rsquo;s entry in a log.</p></div>
-      <div class="rule"><h3>Send people on</h3><p>A product&rsquo;s own site tells its story. Here it gets one row: its name, one sentence, its status.</p></div>
+      <div class="rule"><h3>Colour is a pointer</h3><p>The page is black and white until you point at something, or until one thing needs picking out.</p></div>
+      <div class="rule"><h3>Send people on</h3><p>A product&rsquo;s own site tells its story. Here it gets one sentence.</p></div>
       <div class="rule"><h3>Lines, not cards</h3><p>Lists are rows with a line between them. The only panels hold text a machine reads.</p></div>
       <div class="rule"><h3>Nothing moves by itself</h3><p>Things move when you point at them or press them.</p></div>
     </div>
@@ -145,7 +145,7 @@ h1{font-size:clamp(64px,13vw,220px)}
 
 <footer>
   <div class="sheet frev">
-    <span class="lbl fbrand"><svg class="mark" viewBox="-2 11 837 716" aria-hidden="true"><path d="M817.342 29.843 416.997 709.083V369.461Q208.383 542.273 16.652 709.083L216.826 339.85 16.652 709.083 416.997 539.272M817.342 29.843 416.997 369.461 16.652 310.235Z"/></svg>Mirako &middot; 2026</span>
+    <span class="lbl fbrand"><span class="mark" aria-hidden="true">m</span>Mirako &middot; 2026</span>
     <span class="lbl"><a href="index.html">all tools</a> &middot; <a href="https://github.com/noxire-dev">github</a> &middot; <a href="mailto:hi@mirako.computer">hi@mirako.computer</a> &middot; <a href="https://sinadilek.com">sinadilek.com</a></span>
   </div>
 </footer>

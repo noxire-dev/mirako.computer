@@ -7,7 +7,7 @@ and it works.
 
 | File | What it is |
 |---|---|
-| `index.html` | The index. FreeSeries, slate, Rinai, tayf and yap, each linking to its own site, then the rest. |
+| `index.html` | The index: one sentence each for FreeSeries, slate, Rinai, tayf and yap, linking to their own sites, and the logo folded out of paper (a small WebGL shader). |
 | `yap.html` | **yap** — agent sessions on one machine that see each other. In development. |
 | `toka.html` | **toka** — one tool instead of twenty. |
 | `lumiko.html` | **lumiko** — docs an agent can use. Stopped. |
@@ -26,8 +26,10 @@ The system is documented, and demonstrated, at `design-system.html`.
 
 Rules worth knowing before editing:
 
-- **A colour fills a whole section.** Each product owns one, and it covers its row on the front page
-  and the top of its page, if it has one here. Paused, stopped and internal projects sit on graphite.
+- **Black page, white on top.** Each product owns a colour, but it marks one thing at a time. On the front page a
+  softer version (`data-k` in `index.html`) colours the plane while you point at that product.
+- **The logo in a page is a font.** `mirako-mark.woff2` has one glyph, `m`, traced from `mirako-mark.svg`: Chrome leaves
+  svg diagonals jagged on ordinary screens and smooths text properly. Use `<span class="mark" aria-hidden="true">m</span>`.
 - **Every state is a shape before it is a colour.** Look at a new marker in greyscale; if you can still tell it
   apart, it is a real marker.
 - **Iris, `#9391C3`, is Mirako's.** It is the flat fill of the X in the mark. It does not get nudged.
@@ -38,7 +40,7 @@ Archivo is served from here (`archivo.woff2`, licence in `archivo-OFL.txt`). Mar
 
 Point any static host at the repo root. There is nothing to build.
 
-`robots.txt` disallows `demo.html`; `sitemap.xml` lists the seven real pages.
+`robots.txt` disallows `demo.html`; `sitemap.xml` lists the front page and yap. toka, lumiko, kodo, hako and the design page still work by address, but nothing on the front page links to them.
 
 `vercel.json` turns on clean URLs: `yap.html` is served at `/yap`, and `/yap.html` redirects there. Links between
 pages keep the `.html`, so they also work from disk. `canonical`, `og:url` and `sitemap.xml` use the clean form. It also sends `/freeseries`, `/slate`,

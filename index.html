@@ -4,141 +4,107 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mirako: better software for everyone</title>
-<meta name="description" content="Mirako is a small software studio. FreeSeries gives every app on Windows its own sound, slate is a notepad you can just close, Rinai is a board where agents do the work.">
+<meta name="description" content="Mirako makes better software for everyone. FreeSeries gives your game, music and chat their own sound, slate is a notepad you can close without saving, Rinai is a board where AI agents pick up the tasks.">
 <link rel="canonical" href="https://mirako.computer/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Mirako">
 <meta property="og:url" content="https://mirako.computer/">
 <meta property="og:title" content="Mirako: better software for everyone">
-<meta property="og:description" content="Mirako is a small software studio. FreeSeries gives every app on Windows its own sound, slate is a notepad you can just close, Rinai is a board where agents do the work.">
+<meta property="og:description" content="Mirako makes better software for everyone. FreeSeries gives your game, music and chat their own sound, slate is a notepad you can close without saving, Rinai is a board where AI agents pick up the tasks.">
 <meta property="og:image" content="https://mirako.computer/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Mirako: better software for everyone">
-<meta name="twitter:description" content="Mirako is a small software studio. FreeSeries gives every app on Windows its own sound, slate is a notepad you can just close, Rinai is a board where agents do the work.">
+<meta name="twitter:description" content="Mirako makes better software for everyone. FreeSeries gives your game, music and chat their own sound, slate is a notepad you can close without saving, Rinai is a board where AI agents pick up the tasks.">
 <meta name="twitter:image" content="https://mirako.computer/og.png">
-<meta name="theme-color" content="#0D0E11">
+<meta name="theme-color" content="#0A0A0B">
 <link rel="icon" href="mirako-mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="mirako-mark-180.png">
 <link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="mirako-mark.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="mirako.css">
 <style>
 /* only what this page adds */
-/* the whole index is one screen */
-.first{min-height:100svh;display:grid;grid-template-rows:1fr auto}
-.hero{background:var(--iris);color:var(--stock);display:grid;grid-template-rows:auto 1fr}
-.hero-main{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 4vw;align-items:center;padding-block:0 clamp(24px,4vh,48px)}
-.hero h1{font-size:clamp(52px,min(8.2vw,15vh),134px);line-height:.88;font-weight:720;letter-spacing:-.05em;margin-left:-.035em;padding:0;white-space:nowrap}
-.hero h1 span{display:block}
-.hero .plane{justify-self:end;width:100%;max-width:32vh;height:auto}
-.things{list-style:none}
-.thing{background:var(--k);color:var(--stock);display:grid;grid-template-columns:minmax(0,34%) minmax(0,1fr) auto clamp(26px,2.6vw,42px);gap:0 3vw;align-items:center;
-  padding:clamp(10px,1.25vh,22px) var(--side);text-decoration:none}
-.thing b{font-stretch:112%;font-weight:720;font-size:clamp(40px,min(5vw,8vh),92px);letter-spacing:-.05em;line-height:1.04;margin-left:-.04em}
-.thing .what{font-size:clamp(20px,1.6vw,26px);line-height:1.25;font-weight:550;text-wrap:balance}
-.thing .where{font-size:17px;font-weight:480;line-height:1.4;width:14.5rem}
-.thing .where i{font-style:normal}
-/* every marker sits in the same 22px slot, so words and shapes line up */
-.thing .nib.out{margin:0 7px} .thing .nib.live{margin:0 6px}
-.thing .s{display:flex;align-items:center;gap:9px;font-weight:650}
-.go{width:100%;height:auto;stroke-width:1.9;transition:transform var(--snap)}
-.thing:hover .go,.thing:focus-visible .go{transform:translate(5px,-5px)}
-.thing:hover .what{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.2em}
-.thing:focus-visible{outline-offset:-7px;border-radius:0}
-.rest{padding-block:clamp(56px,7vw,100px) clamp(48px,6vw,84px)}
-.rest h2{font-size:clamp(28px,2.6vw,40px)}
-.rest ul{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 3vw;margin-top:30px}
-.rest a{display:block;text-decoration:none}
-.rest a:hover b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.16em}
-.rest b{font-stretch:112%;font-weight:650;font-size:26px;letter-spacing:-.03em}
-.rest .st{display:flex;align-items:center;gap:10px;font-size:17px;color:var(--ink-3);margin:4px 0 10px}
-.rest .d{display:block;color:var(--ink-2);max-width:30ch}
-@media(max-width:1000px){.rest ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:860px){
-  .first{min-height:0}
-  .hero h1{font-size:min(11.6vw,120px)}
-  .hero-main{grid-template-columns:minmax(0,1fr)} .hero .plane{max-width:none;width:min(62vw,30svh);margin-top:26px}
-  .thing{grid-template-columns:minmax(0,1fr) 26px;gap:4px 20px;padding-block:20px 22px}
-  .thing b{font-size:clamp(46px,13vw,84px);line-height:.96} .thing .go{grid-row:1;grid-column:2}
-  .thing .what,.thing .where{grid-column:1/-1;width:auto} .thing .what{margin-top:4px}
-  .thing .where{display:flex;flex-wrap:wrap;gap:0 12px;margin-top:6px}
-}
-@media(max-width:480px){.rest ul{grid-template-columns:minmax(0,1fr)}}
-.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* the page's black sits on html, so the canvas can lie under the text */
+body{background:none;position:relative;font:480 clamp(19px,1.5vw,26px)/1.35 var(--sans);letter-spacing:-.01em;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;
+  gap:40px;padding:clamp(26px,5.4vh,60px) clamp(22px,6vw,120px)}
+canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.home{display:flex;align-items:center;gap:.5em;width:max-content;font-weight:680;font-size:clamp(23px,1.75vw,31px);letter-spacing:-.03em}
+.home .mark{font-size:clamp(50px,3.9vw,70px)}
+h1{font-weight:660;font-stretch:100%;font-size:clamp(38px,3.9vw,72px);line-height:1;letter-spacing:-.042em;margin:0 0 .62em;padding:0}
+main ul{list-style:none;width:max-content;max-width:100%}
+main li{position:relative;padding:.3em 0;text-wrap:pretty}
+main li a{font-weight:680} main li a::after{content:"";position:absolute;inset:0 -.5em;border-radius:6px}
+main i{font-style:normal;color:var(--ink-3)}
+main a,footer a{text-decoration-thickness:.07em;text-decoration-color:#F5F5F670;transition:text-decoration-color .16s ease-out}
+footer a:hover,main li:hover a{text-decoration-color:currentColor;text-decoration-thickness:.07em}
+main li a:focus-visible{outline:0} main li a:focus-visible::after{outline:2px solid var(--ink)}
+footer{display:flex;flex-wrap:wrap;gap:.3em 1.5em;font-size:max(17px,.82em)}
+@media(max-width:960px){body{justify-content:flex-start;gap:30px}main{margin-top:min(44vw,27svh)}footer{margin-top:auto}}
 </style>
 </head>
 <body>
-
-<main>
-<div class="first" id="top">
-<div class="hero">
-  <header class="sheet"><div class="topbar">
-    <a class="brand" href="#top"><svg class="mark" viewBox="-2 11 837 716" aria-hidden="true"><path d="M817.342 29.843 416.997 709.083V369.461Q208.383 542.273 16.652 709.083L216.826 339.85 16.652 709.083 416.997 539.272M817.342 29.843 416.997 369.461 16.652 310.235Z"/></svg>Mirako</a>
-    <nav class="navlinks" aria-label="Page">
-      <a class="gh" href="mailto:hi@mirako.computer">Contact</a>
-      <a class="gh" href="https://github.com/noxire-dev">GitHub</a>
-    </nav>
-  </div></header>
-  <div class="sheet hero-main">
-    <h1><span>Better software</span> <span>for everyone.</span></h1>
-    <svg class="mark plane" viewBox="-2 11 837 716" aria-hidden="true"><path d="M817.342 29.843 416.997 709.083V369.461Q208.383 542.273 16.652 709.083L216.826 339.85 16.652 709.083 416.997 539.272M817.342 29.843 416.997 369.461 16.652 310.235Z"/></svg>
-  </div>
-</div>
-
-  <div>
-  <h2 class="vh">What we make</h2>
-  <ul class="things">
-    <li><a class="thing" href="https://freeseries.mirako.computer" style="--k:var(--freeseries)">
-      <b>FreeSeries</b>
-      <span class="what">Every app on Windows gets its own sound.</span>
-      <span class="where"><span class="s"><span class="nib out"></span>Beta</span><i>freeseries.mirako.computer</i></span>
-      <svg class="ico go" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3h8v8M13 3 3 13"/></svg>
-    </a></li>
-    <li><a class="thing" href="https://slate.mirako.computer" style="--k:var(--slate)">
-      <b>slate</b>
-      <span class="what">A notepad you can just close.</span>
-      <span class="where"><span class="s"><span class="nib live"></span>In development</span><i>slate.mirako.computer</i></span>
-      <svg class="ico go" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3h8v8M13 3 3 13"/></svg>
-    </a></li>
-    <li><a class="thing" href="https://rinai.dev" style="--k:var(--rinai)">
-      <b>Rinai</b>
-      <span class="what">A board where your agents do the work.</span>
-      <span class="where"><span class="s"><span class="nib out"></span>Live</span><i>rinai.dev</i></span>
-      <svg class="ico go" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3h8v8M13 3 3 13"/></svg>
-    </a></li>
-    <li><a class="thing" href="https://tayfhaber.com" style="--k:var(--tayf)">
-      <b>tayf</b>
-      <span class="what">Turkish news, and who left it out.</span>
-      <span class="where"><span class="s"><span class="nib out"></span>Live</span><i>tayfhaber.com</i></span>
-      <svg class="ico go" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3h8v8M13 3 3 13"/></svg>
-    </a></li>
-    <li><a class="thing" href="yap.html" style="--k:var(--yap)">
-      <b>yap</b>
-      <span class="what">Your agents finally talk to each other.</span>
-      <span class="where"><span class="s"><span class="nib live"></span>In development</span><i>mirako.computer/yap</i></span>
-      <svg class="ico go" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3h8v8M13 3 3 13"/></svg>
-    </a></li>
-  </ul>
-  </div>
-</div>
-  <section class="sheet rest">
-    <h2>Paused, stopped, or just for us</h2>
-    <ul>
-      <li><a href="toka.html"><b>toka</b><span class="st"><span class="nib paused"></span>Paused</span><span class="d">An agent harness with one tool instead of twenty.</span></a></li>
-      <li><a href="hako.html"><b>hako</b><span class="st"><span class="nib internal"></span>Internal</span><span class="d">A shelf for small tools, and this site&rsquo;s design system.</span></a></li>
-      <li><a href="kodo.html"><b>kodo and Kodr</b><span class="st"><span class="nib stopped"></span>Stopped</span><span class="d">A window for driving coding agents, tried twice.</span></a></li>
-      <li><a href="lumiko.html"><b>lumiko</b><span class="st"><span class="nib stopped"></span>Stopped</span><span class="d">Docs written from your code, for agents.</span></a></li>
-    </ul>
-  </section>
-</main>
-
-<footer>
-  <div class="sheet frev">
-    <span class="lbl fbrand"><svg class="mark" viewBox="-2 11 837 716" aria-hidden="true"><path d="M817.342 29.843 416.997 709.083V369.461Q208.383 542.273 16.652 709.083L216.826 339.85 16.652 709.083 416.997 539.272M817.342 29.843 416.997 369.461 16.652 310.235Z"/></svg>Mirako &middot; 2026</span>
-    <span class="lbl"><a href="https://github.com/noxire-dev">github</a> &middot; <a href="mailto:hi@mirako.computer">hi@mirako.computer</a> &middot; <a href="https://sinadilek.com">sinadilek.com</a></span>
-  </div>
-</footer>
-
+<canvas aria-hidden="true"></canvas>
+<header class="home"><span class="mark" aria-hidden="true">m</span>Mirako</header>
+<main><h1>Better software<br>for everyone.</h1><ul>
+  <li><a href="https://freeseries.mirako.computer" data-k="#FFD1BD">FreeSeries</a> gives your game, music and chat their own sound. <i>(beta)</i></li>
+  <li><a href="https://slate.mirako.computer" data-k="#FDF2B0">slate</a> is a notepad you can close without saving. <i>(in&nbsp;development)</i></li>
+  <li><a href="https://rinai.dev" data-k="#BCEECC">Rinai</a> is a board where AI agents pick up the tasks.</li>
+  <li><a href="https://tayfhaber.com" data-k="#B6E7FF">tayf</a> shows Turkish news, and which outlets left it out.</li>
+  <li><a href="yap.html" data-k="#FFCDE4">yap</a> lets AI agents talk to each other. <i>(in&nbsp;development)</i></li>
+</ul></main>
+<footer><a href="mailto:hi@mirako.computer">hi@mirako.computer</a><a href="https://github.com/noxire-dev">GitHub</a></footer>
+<script>
+/* The mark, folded out of paper. Same corners as mirako-mark.svg. The pointer is the lamp; nothing is drawn while it rests. */
+(function(){
+var c=document.querySelector('canvas'),g=c.getContext('webgl',{antialias:false,preserveDrawingBuffer:true});if(!g)return;
+var FS=`precision highp float;uniform vec2 R,O,L;uniform vec3 K;uniform float S;
+const vec2 N=vec2(817.,30.),B=vec2(417.,709.),C=vec2(417.,369.5),T=vec2(16.6,709.),W=vec2(16.6,310.),M=vec2(417.,539.),Q=vec2(217.,340.);
+float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float X(vec2 a,vec2 b){return a.x*b.y-a.y*b.x;}
+float tri(vec2 p,vec2 a,vec2 b,vec2 c){vec2 e0=b-a,e1=c-b,e2=a-c,v0=p-a,v1=p-b,v2=p-c;
+ vec2 q0=v0-e0*clamp(dot(v0,e0)/dot(e0,e0),0.,1.),q1=v1-e1*clamp(dot(v1,e1)/dot(e1,e1),0.,1.),q2=v2-e2*clamp(dot(v2,e2)/dot(e2,e2),0.,1.);
+ float s=sign(X(e0,e2));vec2 d=min(min(vec2(dot(q0,q0),s*X(v0,e0)),vec2(dot(q1,q1),s*X(v1,e1))),vec2(dot(q2,q2),s*X(v2,e2)));return -sqrt(d.x)*sign(d.y);}
+float ln(vec2 p,vec2 a,vec2 b){vec2 e=normalize(b-a);return X(e,p-a);}
+float body(vec2 p){return min(min(tri(p,N,W,C),tri(p,N,C,B)),tri(p,C,T,M));}
+float aa(float d){return clamp(.5-d*S,0.,1.);}
+/* a face: its own tone, tilted by n towards or away from the lamp, bending a little next to the fold it hangs from */
+float face(vec2 p,vec2 l,float t,vec2 n,float fold){vec2 v=(l-p)/420.;return t-.085*dot(n,v)/sqrt(1.+dot(v,v))+.06*exp(-abs(fold)/46.);}
+/* a crease running on through the sheet */
+float crease(vec2 p,vec2 a,vec2 b,vec2 l){float x=ln(p,a,b);vec2 e=normalize(b-a),v=l-p;float side=X(e,v)/(length(v)+200.);
+ return max(0.,side*clamp(x*S,-1.,1.))*exp(-abs(x)/230.)*.075+.05*exp(-abs(x)*S*.9)*(.35+.65*exp(-length(v)/700.));}
+void main(){vec2 f=vec2(gl_FragCoord.x,R.y-gl_FragCoord.y),p=(f-O)/S,l=(L-O)/S;
+ float s=crease(p,W,N,l)+crease(p,C,N,l)+crease(p,B,N,l)+crease(p,T,C,l);
+ vec2 away=normalize(vec2(330.,300.)-l+vec2(.01))*22.+vec2(-6.,20.);float sd=body(p-away);
+ float shade=.75*smoothstep(46.,-30.,sd)+.25*smoothstep(170.,-60.,sd);
+ vec3 col=vec3(.039,.039,.043)+(s+.03*exp(-length(p-l)/520.))*(1.-shade);
+ float a,m=0.,t=0.,dk=0.;
+ a=aa(tri(p,Q,T,C));t=mix(t,face(p,l,.10,vec2(-.5,.6),ln(p,T,C)),a);dk=mix(dk,.8,a);m=max(m,a);
+ a=aa(tri(p,C,T,M));t=mix(t,face(p,l,.20,vec2(.2,1.),ln(p,T,C)),a);dk=mix(dk,0.,a);m=max(m,a);
+ a=aa(tri(p,N,C,M));t=mix(t,face(p,l,.08,vec2(-.7,.3),ln(p,N,M)),a);dk=mix(dk,.76,a);m=max(m,a);
+ a=aa(tri(p,N,M,B));t=mix(t,face(p,l,.26,vec2(1.,.4),ln(p,N,M)),a);dk=mix(dk,0.,a);m=max(m,a);
+ a=aa(tri(p,N,W,C));t=mix(t,face(p,l,.08,vec2(-.2,-1.),ln(p,N,C)),a);dk=mix(dk,0.,a);m=max(m,a);
+ float c0=max(max(K.r,K.g),K.b)-min(min(K.r,K.g),K.b);
+ float hue=smoothstep(0.,.12,c0);vec3 P=pow(K,vec3(1.+1.7*t))*(1.-t*mix(1.,.42,hue));
+ P*=1.-dk;col=mix(col,P,m);col+=(h(f)-.5)*.012;gl_FragColor=vec4(col,1.);}`;
+function sh(t,s){var o=g.createShader(t);g.shaderSource(o,s);g.compileShader(o);if(!g.getShaderParameter(o,g.COMPILE_STATUS))console.error(g.getShaderInfoLog(o));return o}
+var p=g.createProgram();g.attachShader(p,sh(g.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0,1);}'));g.attachShader(p,sh(g.FRAGMENT_SHADER,FS));g.linkProgram(p);g.useProgram(p);
+g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);var al=g.getAttribLocation(p,'a');g.enableVertexAttribArray(al);g.vertexAttribPointer(al,2,g.FLOAT,false,0,0);
+var U={};['R','O','L','K','S'].forEach(function(n){U[n]=g.getUniformLocation(p,n)});
+var still=matchMedia('(prefers-reduced-motion:reduce)').matches,hex=function(s){return [1,3,5].map(function(i){return parseInt(s.substr(i,2),16)/255})},white=hex('#FCFCFC');
+var at=[.66,.12],to=at.slice(),k=white.slice(),kt=white,raf=0,last=0;
+function draw(){var W=document.body.clientWidth,H=document.body.offsetHeight,d=Math.min(devicePixelRatio||1,2),w=Math.round(W*d),h=Math.round(H*d),s,x,y;
+ if(c.width!==w||c.height!==h){c.width=w;c.height=h;g.viewport(0,0,w,h)}
+ if(W<=960){var room=document.querySelector('main').offsetTop;s=Math.min(W*.8/837,(room-26)/716);x=W*.97-s*837;y=14-11*s}else{var t=document.querySelector('ul').getBoundingClientRect().right+W*.012;s=Math.min(W*.5/837,(W*.988-t)/837,H*.9/740);x=W-s*837-W*.012;y=(H-s*740)*.46}
+ g.uniform2f(U.R,w,h);g.uniform2f(U.O,x*d,y*d);g.uniform1f(U.S,s*d);g.uniform2f(U.L,at[0]*w,at[1]*h);g.uniform3fv(U.K,k);g.drawArrays(g.TRIANGLES,0,3)}
+function tick(now){var dt=Math.min(now-last,40),far=0;last=now;function ease(v,t,ms){return v.map(function(x,i){var n=still?t[i]:x+(t[i]-x)*(1-Math.exp(-dt/ms));far=Math.max(far,Math.abs(t[i]-n));return n})}
+ at=ease(at,to,110);k=ease(k,kt,85);if(far<.0012){at=to.slice();k=kt.slice();raf=0}else raf=requestAnimationFrame(tick);draw()}
+function go(){if(!raf){last=performance.now();raf=requestAnimationFrame(tick)}}
+if(!still)addEventListener('pointermove',function(e){if(e.pointerType==='touch')return;to=[e.pageX/document.body.clientWidth,e.pageY/document.body.offsetHeight];go()});
+document.querySelectorAll('[data-k]').forEach(function(a){var r=a.parentNode,on=function(){kt=hex(a.dataset.k);go()},off=function(){kt=white;go()};
+ r.addEventListener('pointerenter',function(e){if(e.pointerType!=='touch')on()});r.addEventListener('pointerleave',off);a.addEventListener('focus',function(){if(a.matches(':focus-visible'))on()});a.addEventListener('blur',off)});
+new ResizeObserver(draw).observe(document.body);document.fonts.ready.then(draw);draw()})();
+</script>
 </body>
 </html>
