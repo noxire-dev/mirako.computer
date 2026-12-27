@@ -38,10 +38,6 @@ Rules worth knowing before editing:
 
 Archivo is served from here (`archivo.woff2`, licence in `archivo-OFL.txt`). Martian Mono, for code, comes from Google.
 
-### The plane
-
-`plane.js` runs the paper plane on the front page: drag it or press Throw it, and it glides onto one of the products.
-
 ### Screenshots
 
 `rinai-*`, `slate-*` and `freeseries-*.webp` are the real apps. Each has a `-small` one for phones. Rinai's come from the

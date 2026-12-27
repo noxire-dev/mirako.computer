@@ -9,6 +9,8 @@ status. Readers are the public; the editor is the user. Open any `.html` file in
 - **the look**: a page or section belongs to one thing, and that thing's colour fills it edge to edge. Shown in
   `design-system.html`. It replaced "the Ledger" (hairlines, one accent) in December 2026.
 - **iris**: `--iris: #9391C3`, Mirako's own colour, sampled from the X in the mark. It does not get nudged.
+- **the mark**: the path in `mirako-mark.svg`, filled and stroked, at every size. The front fold and the tail are solid.
+  Never redraw it, outline it or fill its parts separately.
 - **a product's colour**: `--rinai`, `--yap`, `--slate`, `--freeseries`, `--tayf`. `body.p-<name>` sets `--c` to it.
 - **status**: `live` (usable today), `in development`, `paused`, `stopped` (plus `internal`). Each is a marker shape
   before it is a colour: `.nib out` is live, `.nib live` is in development, then `.nib paused` and `.nib stopped`.
@@ -26,7 +28,7 @@ status. Readers are the public; the editor is the user. Open any `.html` file in
 
 ## Hit every surface
 
-- Tokens and shared components: `mirako.css` only. The screenshot switcher is `shots.js`, the plane on the front page `plane.js`. A page's own `<style>` block holds what that page adds.
+- Tokens and shared components: `mirako.css` only. The screenshot switcher is `shots.js`. A page's own `<style>` block holds what that page adds.
   Never copy the token block into a page.
 - A new marker or token: `mirako.css` and its entry in `design-system.html`.
 - A new or renamed public page: its `<head>` (title, description, `canonical`, `og:url`, `og:image`), its section
@@ -41,7 +43,6 @@ status. Readers are the public; the editor is the user. Open any `.html` file in
 - There are no automated checks: no tests, no linter, no build.
 - Check in a real browser instead: every changed page at phone and desktop width, contrast on text, and the
   page desaturated (each state still tells apart by shape).
-- After touching `plane.js`: throw it a dozen times at both widths. It should reach all four products.
 
 ## Finishing a change
 

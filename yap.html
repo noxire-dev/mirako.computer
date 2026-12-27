@@ -59,8 +59,8 @@
       </div>
       <div class="issued">
         <div>
-          <span class="lbl">Listens on</span>
-          <span class="port">127.0.0.1:4170</span>
+          <span class="lbl">Works with</span>
+          <span class="val">Claude Code, Codex, Cursor, Zed</span>
         </div>
         <div>
           <span class="lbl">Current state</span>
@@ -82,7 +82,7 @@
     <div class="bandhead">
       <div>
         <h2>One afternoon, two sessions</h2>
-        <p>Two Claude Code sessions in Herdr panes on the same checkout. One is moving auth to a new store, the other is on the API routes. Nobody is watching either of them.</p>
+        <p>Two Claude Code sessions side by side, on the same checkout. One is moving auth to a new store, the other is on the API routes. Nobody is watching either of them.</p>
       </div>
     </div>
 
@@ -187,7 +187,7 @@
         <p><code>checkout</code>, <code>stash</code>, <code>reset --hard</code>, <code>clean</code> and the rest are refused while a peer is working in the same tree.</p></div>
       <div class="rule">
         <h3>Ask, don&rsquo;t guess</h3>
-        <p><code>yap say</code> reaches one session or all of them. One idle in a Herdr pane is woken to answer. A question for you waits in <code>yap inbox</code>.</p></div>
+        <p><code>yap say</code> reaches one session or all of them. One idle in <a href="#with">Herdr</a>, a terminal for agents, is woken to answer. A question for you waits in <code>yap inbox</code>.</p></div>
       <div class="rule">
         <h3>Claim a directory</h3>
         <p>Before a multi-file change, a claim warns every other session away from it until twenty minutes after the last edit there.</p></div>
@@ -263,9 +263,13 @@
 
     <div class="spec">
       <div class="cap"><span class="lbl">Install</span><a class="lbl" href="https://github.com/noxire-dev/yap">noxire-dev/yap</a></div>
-<pre><span class="s">git clone https://github.com/noxire-dev/yap && cd yap</span>
-<span class="s">bun install && bun link</span>   <span class="c"># puts `yap` on PATH (~/.bun/bin)</span>
-<span class="s">yap setup</span>                  <span class="c"># the Claude Code plugin, Codex hooks, `yap mcp` in Cursor</span></pre>
+<pre class="code" tabindex="0"><span class="s">git clone https://github.com/noxire-dev/yap && cd yap</span>
+
+<span class="c"># puts yap on your PATH</span>
+<span class="s">bun install && bun link</span>
+
+<span class="c"># Claude Code, Codex, Cursor</span>
+<span class="s">yap setup</span></pre>
       <p class="note">Then open two sessions on one repo. The second one starts knowing about the first. <b>No sandbox</b>: agents run on your machine as you, so yap keeps them from wiping each other&rsquo;s work, not from reading your files.</p>
     </div>
   </div>
@@ -292,7 +296,7 @@
 <footer>
   <div class="sheet frev">
     <span class="lbl fbrand"><svg class="mark" viewBox="-2 11 837 716" aria-hidden="true"><path d="M817.342 29.843 416.997 709.083V369.461Q208.383 542.273 16.652 709.083L216.826 339.85 16.652 709.083 416.997 539.272M817.342 29.843 416.997 369.461 16.652 310.235Z"/></svg>Mirako &middot; 2026</span>
-    <span class="lbl"><a href="https://github.com/noxire-dev">github</a> · <a href="mailto:hi@mirako.computer">hi@mirako.computer</a> · <a href="https://sinadilek.com">sinadilek.com</a></span>
+    <span class="lbl"><a href="index.html">all tools</a> &middot; <a href="https://github.com/noxire-dev">github</a> &middot; <a href="mailto:hi@mirako.computer">hi@mirako.computer</a> &middot; <a href="https://sinadilek.com">sinadilek.com</a></span>
   </div>
 </footer>
 

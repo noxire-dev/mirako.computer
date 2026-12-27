@@ -33,6 +33,7 @@ a:hover{text-decoration-thickness:2px}
 :focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:4px}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 svg{display:block}
+p,.say,.desc{text-wrap:pretty}
 code{font-family:var(--mono);font-size:.82em;letter-spacing:-.03em}
 .ico{width:.8em;height:.8em;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .sheet{padding-inline:var(--side)}
@@ -142,7 +143,7 @@ a.row:hover .nm{text-decoration:underline;text-underline-offset:.16em;text-decor
 /* the app itself, on the product's colour, switched by shots.js */
 .show-band{background:linear-gradient(var(--c) 62%,var(--stock) 62%);color:var(--stock)}
 .show .logcap{color:inherit;font-weight:500}
-.window{display:grid;background:var(--stock);aspect-ratio:1040/720;border-radius:12px;overflow:hidden;box-shadow:0 40px 70px -24px #0009}
+.window{display:grid;background:var(--stock);aspect-ratio:1040/720;border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px #ffffff26,0 40px 70px -24px #0009}
 .window picture{grid-area:1/1;min-height:0}
 .window img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;visibility:hidden;transition:opacity var(--snap),visibility var(--snap)}
 .window img.on{opacity:1;visibility:visible}
@@ -176,5 +177,6 @@ a.row:hover .nm{text-decoration:underline;text-underline-offset:.16em;text-decor
   .log .row{grid-template-columns:minmax(0,1fr);gap:4px}
   .bandhead p,.close p{font-size:19px}
   .spec pre{font-size:14px}
+  .spec pre.code{white-space:pre;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#4A4D55 transparent}   /* code keeps its lines and scrolls */
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}

@@ -28,27 +28,18 @@
 <link rel="stylesheet" href="mirako.css">
 <style>
 /* only what this page adds */
-.hero{overflow:hidden;position:relative;background:var(--iris);color:var(--stock);min-height:100svh;display:grid;grid-template-rows:auto auto minmax(250px,1fr) auto}
-.hero-words{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:28px 3vw;align-items:end;padding-top:clamp(20px,5vh,64px)}
+.hero{background:var(--iris);color:var(--stock);min-height:100svh;display:grid;grid-template-rows:auto 1fr auto}
+.hero-main{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 4vw;align-items:center;padding-block:clamp(12px,2vh,28px) clamp(28px,5vh,60px)}
+.hero h1{font-size:clamp(52px,min(8.6vw,14.2vh),190px);line-height:.88;font-weight:720;letter-spacing:-.05em;margin-left:-.035em;padding:0;white-space:nowrap}
 .hero h1 span{display:block}
-.hero h1{font-size:clamp(44px,5.75vw,118px);line-height:.93;font-weight:700;letter-spacing:-.045em;margin-left:-.03em;padding:0}
-.hero-side{font-size:20px;line-height:1.4;font-weight:480}
-.toy{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:clamp(22px,3.4vh,40px)}
-.toy .act{margin:0;padding:15px 24px}
-#says{font-size:20px;font-weight:550;min-height:1.5em}
-#sky{position:relative;z-index:1;pointer-events:none}
-#sky svg.path{overflow:visible;position:absolute;inset:0;width:100%;height:100%}
-#trail{fill:none;stroke:var(--stock);stroke-width:3;stroke-dasharray:2 11;stroke-linecap:round}
-#plane{pointer-events:auto;position:absolute;left:0;top:0;width:132px;height:112px;margin:-56px 0 0 -66px;display:grid;place-items:center;cursor:grab;touch-action:none;visibility:hidden;will-change:transform}
-.ready #plane{visibility:visible}
-#plane.held{cursor:grabbing}
-#plane svg{width:100px;overflow:visible} #plane .wing{fill:var(--ink)}
-#plane path{stroke:var(--stock);stroke-width:26;stroke-linejoin:round;stroke-linecap:round}
+.hero-side{font-size:clamp(19px,1.5vw,24px);line-height:1.4;font-weight:480;max-width:36em;margin-top:clamp(20px,3.4vh,40px)}
+.hero .plane{justify-self:end;width:100%;max-width:66vh;height:auto;overflow:visible}
+.pad:focus-visible{outline-offset:-7px;border-radius:0}
 .pads{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
 .pad{background:var(--k);padding:clamp(18px,2vw,30px) clamp(12px,2vw,30px) clamp(20px,2.4vw,34px);text-decoration:none;position:relative;font-size:18px;line-height:1.35;font-weight:480}
 .pad:first-child{padding-left:var(--side)}
 .pad::before{content:"";position:absolute;inset:auto 0 100%;height:14px;background:inherit;transform:scaleY(0);transform-origin:bottom;transition:transform .35s cubic-bezier(.16,1,.3,1)}
-.pad:hover::before,.pad.hit::before,.pad:focus-visible::before{transform:none}
+.pad:hover::before,.pad:focus-visible::before{transform:none}
 .pad b{display:block;font-stretch:112%;font-weight:700;font-size:clamp(17px,2.9vw,50px);letter-spacing:-.04em;line-height:1.05;margin-bottom:6px}
 
 .field{background:var(--k);color:var(--stock);padding:clamp(64px,8vw,130px) var(--side);display:grid;gap:44px 5vw;align-items:center;overflow:hidden}
@@ -58,7 +49,7 @@
 .field .text{font-size:20px;line-height:1.45;font-weight:480;max-width:42ch;margin-top:16px}
 .field .state{font-weight:550}
 .app{display:block}
-.app img{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 40px 70px -24px #0009}
+.app img{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 0 0 1px #ffffff26,0 40px 70px -24px #0009}
 .f-rinai{--k:var(--rinai);grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
 .f-rinai .app{width:calc(100% + var(--side) + 12vw)}
 .f-yap{--k:var(--yap);grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
@@ -70,34 +61,33 @@
 .f-slate{--k:var(--slate);padding-bottom:0}
 .f-slate .words{display:grid;grid-template-columns:1.2fr 1fr;gap:0 5vw;align-items:end}
 .f-slate .lead{margin-top:0} .f-slate h2{padding-bottom:.02em}
-.f-slate .app{width:min(100%,1240px);margin:0 auto -9%}
+.f-slate .app{width:100%;margin:0 auto -14%}
 .f-freeseries{--k:var(--freeseries);grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
-.f-freeseries .app{width:calc(100% + var(--side) + 9vw);justify-self:end}
-.f-freeseries .words{order:2}
-.f-freeseries h2{font-size:clamp(58px,7.3vw,126px);line-height:.86}
-.rest .row{grid-template-columns:minmax(0,21rem) minmax(0,1fr) 9rem;gap:4px 5vw;align-items:baseline;padding:26px 0}
+.f-freeseries h2{grid-column:1/-1;justify-self:end;margin-left:0}
+.f-freeseries .app{width:calc(100% + var(--side) + 5vw);justify-self:end}
+.f-freeseries .lead{margin-top:0}
+.rest .row{grid-template-columns:minmax(0,21rem) minmax(0,1fr) 6.4rem;gap:4px 5vw;align-items:baseline;padding:26px 0}
 .rest .nm{font-weight:650;font-stretch:112%;font-size:clamp(26px,2.4vw,36px);letter-spacing:-.03em;line-height:1.1}
 .rest .say{font-size:20px;line-height:1.4;color:var(--ink-2);max-width:48ch}
-.rest .st{display:flex;align-items:center;gap:12px;color:var(--ink-2)}
+.rest .st .nib{align-self:center}
+.rest .st{display:flex;align-items:baseline;gap:12px;color:var(--ink-2)}
 .rest .live .nm,.rest .live .st{color:var(--tayf)}
 .end{padding:clamp(100px,13vw,210px) var(--side) clamp(70px,8vw,130px)}
 .end h2{font-size:clamp(46px,8.8vw,160px);letter-spacing:-.045em;line-height:.9;font-weight:700;margin:0 0 44px -.03em}
 .end .mailto{font-size:21px}
 @media(max-width:960px){
-  .hero-words,.f-rinai,.f-yap,.f-freeseries,.f-slate .words{grid-template-columns:minmax(0,1fr)}
-  .hero h1{font-size:clamp(40px,11.4vw,96px)}
-  .f-freeseries .words{order:0} .f-slate .lead{margin-top:28px}
-  .f-freeseries h2{font-size:clamp(50px,15.4vw,130px)}
+  .hero-main,.f-rinai,.f-yap,.f-freeseries,.f-slate .words{grid-template-columns:minmax(0,1fr)}
+  .hero h1{font-size:min(13.9vw,120px)}
+  .hero .plane{width:min(76vw,36svh);max-width:none;margin:28px 0 0}
+  .f-freeseries .app{order:2;width:100%} .f-freeseries h2{justify-self:start;margin-left:-.045em} .f-slate .lead{margin-top:28px}
+  .f-freeseries h2{font-size:15.4vw}
   .rest .row{grid-template-columns:minmax(0,1fr)}
   .rest .st{margin-top:8px}
 }
 @media(max-width:640px){
-  .hero{grid-template-rows:auto auto minmax(190px,1fr) auto}
   .hero-side{font-size:18px}
   .pad{padding:14px 0 18px;text-align:center} .pad:first-child{padding-left:0}
   .pad small{display:none} .pad b{font-size:min(3.9vw,19px);letter-spacing:-.03em;margin:0}
-  #plane svg{width:78px}
-  #says{font-size:18px;flex-basis:100%;min-height:3em}
   .f-rinai .app,.f-freeseries .app{width:calc(100% + var(--side));justify-self:start}
   .f-freeseries .app{width:100%}
   .f-rinai .app img{border-radius:12px 0 0 12px}
@@ -111,29 +101,24 @@
     <a class="brand" href="#top"><svg class="mark" viewBox="-2 11 837 716" aria-hidden="true"><path d="M817.342 29.843 416.997 709.083V369.461Q208.383 542.273 16.652 709.083L216.826 339.85 16.652 709.083 416.997 539.272M817.342 29.843 416.997 369.461 16.652 310.235Z"/></svg>Mirako</a>
     <nav class="navlinks" aria-label="Page">
       <a href="#rest">Everything else</a>
-      <a href="mailto:hi@mirako.computer">Contact</a>
+      <a class="gh" href="mailto:hi@mirako.computer">Contact</a>
       <a class="gh" href="https://github.com/noxire-dev">GitHub</a>
     </nav>
   </div></header>
   <div class="sheet">
-    <div class="hero-words">
-      <h1><span>Agents write the code.</span> <span>We make the rest.</span></h1>
-      <p class="hero-side">Mirako is a DX studio for the agentic era. We make tools for people who work with coding agents, and one for your headphones.</p>
+    <div class="hero-main">
+      <div>
+        <h1><span>Agents write</span> <span>the code.</span> <span>We make</span> <span>the rest.</span></h1>
+        <p class="hero-side">Mirako is a DX studio for the agentic era. We make tools for people who work with coding agents, and one for your headphones.</p>
+      </div>
+      <svg class="mark plane" viewBox="-2 11 837 716" aria-hidden="true"><path d="M817.342 29.843 416.997 709.083V369.461Q208.383 542.273 16.652 709.083L216.826 339.85 16.652 709.083 416.997 539.272M817.342 29.843 416.997 369.461 16.652 310.235Z"/></svg>
     </div>
-    <div class="toy">
-      <button class="act" type="button" id="throw">Throw it</button>
-      <p id="says" role="status">Or drag the plane back and let go.</p>
-    </div>
-  </div>
-  <div id="sky">
-    <svg class="path" aria-hidden="true"><path id="trail"/></svg>
-    <div id="plane" aria-hidden="true"><svg viewBox="-2 11 837 716"><path class="wing" d="M817.342 29.843 416.997 709.083 416.997 369.461 16.652 310.235Z"/><path fill="none" d="M817.342 29.843 416.997 709.083V369.461Q208.383 542.273 16.652 709.083L216.826 339.85 16.652 709.083 416.997 539.272M817.342 29.843 416.997 369.461 16.652 310.235Z"/></svg></div>
   </div>
   <nav class="pads" aria-label="Products">
-    <a class="pad" href="#rinai" style="--k:var(--rinai)" data-says="Rinai it is: a board your agents can work from."><b>Rinai</b><small>GitHub issues, as a board for agents</small></a>
-    <a class="pad" href="#yap" style="--k:var(--yap)" data-says="Landed on yap, where your agents talk to each other."><b>yap</b><small>Agents that talk to each other</small></a>
-    <a class="pad" href="#slate" style="--k:var(--slate)" data-says="Slate. A notepad you can just close."><b>slate</b><small>A notepad you can just close</small></a>
-    <a class="pad" href="#freeseries" style="--k:var(--freeseries)" data-says="FreeSeries. Nothing to do with agents, still good."><b>FreeSeries</b><small>A mixer for your headphones</small></a>
+    <a class="pad" href="#rinai" style="--k:var(--rinai)"><b>Rinai</b><small>A task board for agents</small></a>
+    <a class="pad" href="#yap" style="--k:var(--yap)"><b>yap</b><small>Agents that talk to each other</small></a>
+    <a class="pad" href="#slate" style="--k:var(--slate)"><b>slate</b><small>A notepad you can just close</small></a>
+    <a class="pad" href="#freeseries" style="--k:var(--freeseries)"><b>FreeSeries</b><small>A mixer for your headphones</small></a>
   </nav>
 </div>
 
@@ -142,9 +127,9 @@
   <div class="words">
     <h2><a href="rinai.html">Rinai</a></h2>
     <p class="lead">Close the issue. The card moves itself.</p>
-    <p class="text">A board over your GitHub issues. Every task is also a brief that tells Claude Code or Codex how to do the work.</p>
-    <div class="acts"><a class="act" href="https://rinai.dev">Open Rinai</a><a class="more" href="rinai.html">How it works</a></div>
-    <p class="text state">Live, and free to use.</p>
+    <p class="text">A board over your GitHub issues. Every task is also a brief that any coding agent can read and work from.</p>
+    <div class="acts"><a class="act" href="https://rinai.dev">Open Rinai <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12"/></svg></a><a class="more" href="rinai.html">How it works</a></div>
+    <p class="text state">Free. Try the sample board before you sign in.</p>
   </div>
   <a class="app" href="rinai.html"><picture><source media="(max-width:640px)" srcset="rinai-board-small.webp" width="840" height="1480"><img loading="lazy" src="rinai-board.webp" width="2380" height="1640" alt="The Rinai board: tasks in Todo, Ongoing, In review and Blocked, with tags showing which agent is on which card."></picture></a>
 </section>
@@ -153,7 +138,7 @@
   <div class="words">
     <h2><a href="yap.html">yap</a></h2>
     <p class="lead">Your agents share a repo. Now they know it.</p>
-    <p class="text">Claude Code and Codex sessions on one machine see each other, leave notes, and ask before they collide.</p>
+    <p class="text">Claude Code, Codex and Cursor on one machine see each other, leave notes, and ask before they collide.</p>
     <div class="acts"><a class="act" href="yap.html">See an afternoon of it</a></div>
     <p class="text state">In development. Open source, runs from the repo.</p>
   </div>
@@ -179,14 +164,14 @@
 </section>
 
 <section class="field f-freeseries" id="freeseries">
+  <h2><a href="freeseries.html">FreeSeries</a></h2>
+  <a class="app" href="freeseries.html"><picture><source media="(max-width:640px)" srcset="freeseries-mixer-small.webp" width="776" height="1104"><img loading="lazy" src="freeseries-mixer.webp" width="2080" height="1400" alt="The FreeSeries mixer: Game, Media and Chat side by side, each with its EQ curve, its apps and a fader."></picture></a>
   <div class="words">
-    <h2><a href="freeseries.html">Free&shy;Series</a></h2>
     <p class="lead">Game, music, friends. Each with its own sound.</p>
-    <p class="text">An open-source alternative to SteelSeries Sonar. Any headphones, no account.</p>
+    <p class="text">An open-source alternative to SteelSeries Sonar. Any headset, no account.</p>
     <div class="acts"><a class="act" href="https://github.com/noxire-dev/freeseries/releases/latest/download/FreeSeries-setup.exe">Download for Windows</a><a class="more" href="freeseries.html">What it does</a></div>
     <p class="text state">Free beta, 3 MB, Windows 11.</p>
   </div>
-  <a class="app" href="freeseries.html"><picture><source media="(max-width:640px)" srcset="freeseries-mixer-small.webp" width="776" height="1104"><img loading="lazy" src="freeseries-mixer.webp" width="2080" height="1400" alt="The FreeSeries mixer: Game, Media and Chat side by side, each with its EQ curve, its apps and a fader."></picture></a>
 </section>
 
 <section class="band rest" id="rest">
@@ -225,7 +210,7 @@
 
 <section class="end">
   <h2>What&rsquo;s still missing around your agents?</h2>
-  <a class="mailto" href="mailto:hi@mirako.computer">hi@mirako.computer</a>
+  <a class="mailto" href="mailto:hi@mirako.computer">hi@mirako.computer <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12"/></svg></a>
 </section>
 
 </main>
@@ -236,8 +221,6 @@
     <span class="lbl"><a href="https://github.com/noxire-dev">github</a> &middot; <a href="mailto:hi@mirako.computer">hi@mirako.computer</a> &middot; <a href="https://sinadilek.com">sinadilek.com</a></span>
   </div>
 </footer>
-
-<script src="plane.js"></script>
 
 </body>
 </html>

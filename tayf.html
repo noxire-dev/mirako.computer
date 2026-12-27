@@ -32,7 +32,7 @@
 .spectrum .cap{display:flex;justify-content:space-between;gap:20px;padding:20px clamp(18px,2.4vw,34px) 0;color:var(--ink-2)}
 .bar{display:flex;height:clamp(72px,9vw,132px);margin:18px clamp(18px,2.4vw,34px) 0}
 .bar span{border-right:2px solid var(--field)}
-.bar .gap{border:0;background:repeating-linear-gradient(135deg,var(--c) 0 4px,transparent 4px 12px);outline:2px solid var(--c);outline-offset:-2px}
+.bar .gap{flex:0 0 clamp(18px,2vw,30px);margin-left:14px;border:0;background:repeating-linear-gradient(135deg,var(--c) 0 4px,transparent 4px 12px);outline:2px solid var(--c);outline-offset:-2px}
 .keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(12.5rem,1fr));gap:10px 32px;padding:24px clamp(18px,2.4vw,34px) 28px}
 .key{display:flex;align-items:center;gap:10px;font-size:17px;color:var(--ink-2)}
 .key i{width:12px;height:12px;flex:none}
@@ -96,27 +96,27 @@
   <div class="sheet">
     <div class="bandhead"><div>
       <h2>A story, by who ran it</h2>
-      <p>Every card leads with this bar rather than a grid of mastheads. The width is how much of the coverage came from each bucket. The hatched slot is the finding.</p>
+      <p>Every card leads with this bar rather than a grid of mastheads. The width is how much of the coverage came from each bucket. The hatched slot, set apart, is who said nothing.</p>
     </div></div>
 
     <div class="spectrum">
       <div class="cap"><span class="lbl">Coverage distribution</span><span class="lbl">example</span></div>
       <div class="bar" role="img" aria-label="Coverage: pro-government 31 percent, state media 18, nationalist 14, Islamist-conservative 12, international 15, opposition 10, Kurdish outlets none">
-        <span style="flex:31;background:#5A6373"></span>
-        <span style="flex:18;background:#4C5462"></span>
-        <span style="flex:14;background:#414956"></span>
-        <span style="flex:12;background:#39404C"></span>
-        <span style="flex:15;background:#323844"></span>
-        <span style="flex:10;background:#2A303B"></span>
-        <span style="flex:9" class="gap"></span>
+        <span style="flex:31;background:#8D97A8"></span>
+        <span style="flex:18;background:#737D8E"></span>
+        <span style="flex:14;background:#5C6575"></span>
+        <span style="flex:12;background:#48505E"></span>
+        <span style="flex:15;background:#363D49"></span>
+        <span style="flex:10;background:#262C36"></span>
+        <span class="gap"></span>
       </div>
       <div class="keys">
-        <span class="key"><i style="background:#5A6373"></i>Pro-government<b>31%</b></span>
-        <span class="key"><i style="background:#4C5462"></i>State media<b>18%</b></span>
-        <span class="key"><i style="background:#414956"></i>Nationalist<b>14%</b></span>
-        <span class="key"><i style="background:#39404C"></i>Islamist-cons.<b>12%</b></span>
-        <span class="key"><i style="background:#323844"></i>International<b>15%</b></span>
-        <span class="key"><i style="background:#2A303B"></i>Opposition<b>10%</b></span>
+        <span class="key"><i style="background:#8D97A8"></i>Pro-government<b>31%</b></span>
+        <span class="key"><i style="background:#737D8E"></i>State media<b>18%</b></span>
+        <span class="key"><i style="background:#5C6575"></i>Nationalist<b>14%</b></span>
+        <span class="key"><i style="background:#48505E"></i>Islamist-cons.<b>12%</b></span>
+        <span class="key"><i style="background:#363D49"></i>International<b>15%</b></span>
+        <span class="key"><i style="background:#262C36"></i>Opposition<b>10%</b></span>
         <span class="key blind"><i style="background:var(--c)"></i>Kurdish outlets<b>0%</b></span>
       </div>
       <p class="note"><b>That empty slot is a blindspot.</b> A story carried by six buckets and ignored by the seventh, surfaced on the card instead of buried in a filter nobody opens.</p>
@@ -196,7 +196,7 @@
 <footer>
   <div class="sheet frev">
     <span class="lbl fbrand"><svg class="mark" viewBox="-2 11 837 716" aria-hidden="true"><path d="M817.342 29.843 416.997 709.083V369.461Q208.383 542.273 16.652 709.083L216.826 339.85 16.652 709.083 416.997 539.272M817.342 29.843 416.997 369.461 16.652 310.235Z"/></svg>Mirako &middot; 2026</span>
-    <span class="lbl"><a href="index.html">all tools</a> &middot; <a href="https://github.com/noxire-dev">github</a> &middot; <a href="mailto:hi@mirako.computer">hi@mirako.computer</a></span>
+    <span class="lbl"><a href="index.html">all tools</a> &middot; <a href="https://github.com/noxire-dev">github</a> &middot; <a href="mailto:hi@mirako.computer">hi@mirako.computer</a> &middot; <a href="https://sinadilek.com">sinadilek.com</a></span>
   </div>
 </footer>
 
