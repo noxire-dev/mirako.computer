@@ -2,7 +2,9 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
-    { "source": "/issues", "destination": "/rinai", "permanent": true },
-    { "source": "/issues.html", "destination": "/rinai", "permanent": true }
+    { "source": "/:old(issues|rinai)", "destination": "https://rinai.dev", "permanent": false },
+    { "source": "/freeseries", "destination": "https://freeseries.mirako.computer", "permanent": false },
+    { "source": "/slate", "destination": "https://slate.mirako.computer", "permanent": false },
+    { "source": "/tayf", "destination": "https://tayfhaber.com", "permanent": false }
   ]
 }

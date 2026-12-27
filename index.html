@@ -3,216 +3,132 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mirako — a DX studio for the agentic era</title>
-<meta name="description" content="Mirako is a DX studio for the agentic era. We make Rinai, yap and slate for people who work with coding agents, and FreeSeries, a free audio mixer for Windows.">
+<title>Mirako: better software for everyone</title>
+<meta name="description" content="Mirako is a small software studio. FreeSeries gives every app on Windows its own sound, slate is a notepad you can just close, Rinai is a board where agents do the work.">
 <link rel="canonical" href="https://mirako.computer/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Mirako">
 <meta property="og:url" content="https://mirako.computer/">
-<meta property="og:title" content="Mirako — a DX studio for the agentic era">
-<meta property="og:description" content="Mirako is a DX studio for the agentic era. We make Rinai, yap and slate for people who work with coding agents, and FreeSeries, a free audio mixer for Windows.">
+<meta property="og:title" content="Mirako: better software for everyone">
+<meta property="og:description" content="Mirako is a small software studio. FreeSeries gives every app on Windows its own sound, slate is a notepad you can just close, Rinai is a board where agents do the work.">
 <meta property="og:image" content="https://mirako.computer/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Mirako — a DX studio for the agentic era">
-<meta name="twitter:description" content="Mirako is a DX studio for the agentic era. We make Rinai, yap and slate for people who work with coding agents, and FreeSeries, a free audio mixer for Windows.">
+<meta name="twitter:title" content="Mirako: better software for everyone">
+<meta name="twitter:description" content="Mirako is a small software studio. FreeSeries gives every app on Windows its own sound, slate is a notepad you can just close, Rinai is a board where agents do the work.">
 <meta name="twitter:image" content="https://mirako.computer/og.png">
 <meta name="theme-color" content="#0D0E11">
 <link rel="icon" href="mirako-mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="mirako-mark-180.png">
 <link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Martian+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="mirako.css">
 <style>
 /* only what this page adds */
-.hero{background:var(--iris);color:var(--stock);min-height:100svh;display:grid;grid-template-rows:auto 1fr auto}
-.hero-main{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 4vw;align-items:center;padding-block:clamp(12px,2vh,28px) clamp(28px,5vh,60px)}
-.hero h1{font-size:clamp(52px,min(8.6vw,14.2vh),190px);line-height:.88;font-weight:720;letter-spacing:-.05em;margin-left:-.035em;padding:0;white-space:nowrap}
+/* the whole index is one screen */
+.first{min-height:100svh;display:grid;grid-template-rows:1fr auto}
+.hero{background:var(--iris);color:var(--stock);display:grid;grid-template-rows:auto 1fr}
+.hero-main{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 4vw;align-items:center;padding-block:0 clamp(24px,4vh,48px)}
+.hero h1{font-size:clamp(52px,min(8.2vw,15vh),134px);line-height:.88;font-weight:720;letter-spacing:-.05em;margin-left:-.035em;padding:0;white-space:nowrap}
 .hero h1 span{display:block}
-.hero-side{font-size:clamp(19px,1.5vw,24px);line-height:1.4;font-weight:480;max-width:36em;margin-top:clamp(20px,3.4vh,40px)}
-.hero .plane{justify-self:end;width:100%;max-width:66vh;height:auto;overflow:visible}
-.pad:focus-visible{outline-offset:-7px;border-radius:0}
-.pads{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
-.pad{background:var(--k);padding:clamp(18px,2vw,30px) clamp(12px,2vw,30px) clamp(20px,2.4vw,34px);text-decoration:none;position:relative;font-size:18px;line-height:1.35;font-weight:480}
-.pad:first-child{padding-left:var(--side)}
-.pad::before{content:"";position:absolute;inset:auto 0 100%;height:14px;background:inherit;transform:scaleY(0);transform-origin:bottom;transition:transform .35s cubic-bezier(.16,1,.3,1)}
-.pad:hover::before,.pad:focus-visible::before{transform:none}
-.pad b{display:block;font-stretch:112%;font-weight:700;font-size:clamp(17px,2.9vw,50px);letter-spacing:-.04em;line-height:1.05;margin-bottom:6px}
-
-.field{background:var(--k);color:var(--stock);padding:clamp(64px,8vw,130px) var(--side);display:grid;gap:44px 5vw;align-items:center;overflow:hidden}
-.field h2{font-size:clamp(76px,12.4vw,216px);font-weight:720;letter-spacing:-.05em;line-height:.8;margin-left:-.045em;padding-bottom:.08em}
-.field h2 a{text-decoration:none}
-.field .lead{font-stretch:112%;font-weight:650;font-size:clamp(27px,2.8vw,44px);line-height:1.06;letter-spacing:-.025em;text-wrap:balance;margin-top:clamp(22px,2.6vw,40px)}
-.field .text{font-size:20px;line-height:1.45;font-weight:480;max-width:42ch;margin-top:16px}
-.field .state{font-weight:550}
-.app{display:block}
-.app img{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 0 0 1px #ffffff26,0 40px 70px -24px #0009}
-.f-rinai{--k:var(--rinai);grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
-.f-rinai .app{width:calc(100% + var(--side) + 12vw)}
-.f-yap{--k:var(--yap);grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
-.talk{display:grid;gap:14px;font-size:clamp(19px,1.75vw,27px);line-height:1.3;font-weight:550}
-.talk p{background:var(--stock);color:var(--ink);border-radius:14px;padding:18px 24px 20px;width:fit-content;max-width:86%}
-.talk p:nth-child(even){justify-self:end}
-.talk span{display:block;color:var(--yap);font-size:17px;font-weight:600;margin-bottom:4px}
-.talk .no{background:none;color:var(--stock);border:3px solid var(--stock)} .talk .no span{color:inherit}
-.f-slate{--k:var(--slate);padding-bottom:0}
-.f-slate .words{display:grid;grid-template-columns:1.2fr 1fr;gap:0 5vw;align-items:end}
-.f-slate .lead{margin-top:0} .f-slate h2{padding-bottom:.02em}
-.f-slate .app{width:100%;margin:0 auto -14%}
-.f-freeseries{--k:var(--freeseries);grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
-.f-freeseries h2{grid-column:1/-1;justify-self:end;margin-left:0}
-.f-freeseries .app{width:calc(100% + var(--side) + 5vw);justify-self:end}
-.f-freeseries .lead{margin-top:0}
-.rest .row{grid-template-columns:minmax(0,21rem) minmax(0,1fr) 6.4rem;gap:4px 5vw;align-items:baseline;padding:26px 0}
-.rest .nm{font-weight:650;font-stretch:112%;font-size:clamp(26px,2.4vw,36px);letter-spacing:-.03em;line-height:1.1}
-.rest .say{font-size:20px;line-height:1.4;color:var(--ink-2);max-width:48ch}
-.rest .st .nib{align-self:center}
-.rest .st{display:flex;align-items:baseline;gap:12px;color:var(--ink-2)}
-.rest .live .nm,.rest .live .st{color:var(--tayf)}
-.end{padding:clamp(100px,13vw,210px) var(--side) clamp(70px,8vw,130px)}
-.end h2{font-size:clamp(46px,8.8vw,160px);letter-spacing:-.045em;line-height:.9;font-weight:700;margin:0 0 44px -.03em}
-.end .mailto{font-size:21px}
-@media(max-width:960px){
-  .hero-main,.f-rinai,.f-yap,.f-freeseries,.f-slate .words{grid-template-columns:minmax(0,1fr)}
-  .hero h1{font-size:min(13.9vw,120px)}
-  .hero .plane{width:min(76vw,36svh);max-width:none;margin:28px 0 0}
-  .f-freeseries .app{order:2;width:100%} .f-freeseries h2{justify-self:start;margin-left:-.045em} .f-slate .lead{margin-top:28px}
-  .f-freeseries h2{font-size:15.4vw}
-  .rest .row{grid-template-columns:minmax(0,1fr)}
-  .rest .st{margin-top:8px}
+.hero .plane{justify-self:end;width:100%;max-width:32vh;height:auto}
+.things{list-style:none}
+.thing{background:var(--k);color:var(--stock);display:grid;grid-template-columns:minmax(0,34%) minmax(0,1fr) auto clamp(26px,2.6vw,42px);gap:0 3vw;align-items:center;
+  padding:clamp(10px,1.25vh,22px) var(--side);text-decoration:none}
+.thing b{font-stretch:112%;font-weight:720;font-size:clamp(40px,min(5vw,8vh),92px);letter-spacing:-.05em;line-height:1.04;margin-left:-.04em}
+.thing .what{font-size:clamp(20px,1.65vw,28px);line-height:1.25;font-weight:550;text-wrap:balance}
+.thing .where{font-size:17px;font-weight:480;line-height:1.4;width:14.5rem}
+.thing .where i{font-style:normal}
+.thing .s{display:flex;align-items:center;gap:9px;font-weight:650}
+.go{width:100%;height:auto;stroke-width:1.9;transition:transform var(--snap)}
+.thing:hover .go,.thing:focus-visible .go{transform:translate(5px,-5px)}
+.thing:hover .what{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.2em}
+.thing:focus-visible{outline-offset:-7px;border-radius:0}
+.rest{padding-block:clamp(56px,7vw,100px) clamp(48px,6vw,84px)}
+.rest h2{font-size:clamp(28px,2.6vw,40px)}
+.rest ul{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 3vw;margin-top:30px}
+.rest a{display:block;text-decoration:none}
+.rest a:hover b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.16em}
+.rest b{font-stretch:112%;font-weight:650;font-size:26px;letter-spacing:-.03em}
+.rest .st{display:flex;align-items:center;gap:10px;font-size:17px;color:var(--ink-3);margin:4px 0 10px}
+.rest .d{display:block;color:var(--ink-2);max-width:30ch}
+@media(max-width:1000px){.rest ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){
+  .first{min-height:0}
+  .hero h1{font-size:min(11.6vw,120px)}
+  .hero-main{grid-template-columns:minmax(0,1fr)} .hero .plane{max-width:none;width:min(62vw,30svh);margin-top:26px}
+  .thing{grid-template-columns:minmax(0,1fr) 26px;gap:4px 20px;padding-block:20px 22px}
+  .thing b{font-size:clamp(46px,13vw,84px);line-height:.96} .thing .go{grid-row:1;grid-column:2}
+  .thing .what,.thing .where{grid-column:1/-1;width:auto} .thing .what{margin-top:4px}
+  .thing .where{display:flex;flex-wrap:wrap;gap:0 12px;margin-top:6px}
 }
-@media(max-width:640px){
-  .hero-side{font-size:18px}
-  .pad{padding:14px 0 18px;text-align:center} .pad:first-child{padding-left:0}
-  .pad small{display:none} .pad b{font-size:min(3.9vw,19px);letter-spacing:-.03em;margin:0}
-  .f-rinai .app,.f-freeseries .app{width:calc(100% + var(--side));justify-self:start}
-  .f-freeseries .app{width:100%}
-  .f-rinai .app img{border-radius:12px 0 0 12px}
-}
+@media(max-width:480px){.rest ul{grid-template-columns:minmax(0,1fr)}}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 </style>
 </head>
 <body>
 
-<div class="hero" id="top">
+<main>
+<div class="first" id="top">
+<div class="hero">
   <header class="sheet"><div class="topbar">
     <a class="brand" href="#top"><svg class="mark" viewBox="-2 11 837 716" aria-hidden="true"><path d="M817.342 29.843 416.997 709.083V369.461Q208.383 542.273 16.652 709.083L216.826 339.85 16.652 709.083 416.997 539.272M817.342 29.843 416.997 369.461 16.652 310.235Z"/></svg>Mirako</a>
     <nav class="navlinks" aria-label="Page">
-      <a href="#rest">Everything else</a>
       <a class="gh" href="mailto:hi@mirako.computer">Contact</a>
       <a class="gh" href="https://github.com/noxire-dev">GitHub</a>
     </nav>
   </div></header>
-  <div class="sheet">
-    <div class="hero-main">
-      <div>
-        <h1><span>Agents write</span> <span>the code.</span> <span>We make</span> <span>the rest.</span></h1>
-        <p class="hero-side">Mirako is a DX studio for the agentic era. We make tools for people who work with coding agents, and one for your headphones.</p>
-      </div>
-      <svg class="mark plane" viewBox="-2 11 837 716" aria-hidden="true"><path d="M817.342 29.843 416.997 709.083V369.461Q208.383 542.273 16.652 709.083L216.826 339.85 16.652 709.083 416.997 539.272M817.342 29.843 416.997 369.461 16.652 310.235Z"/></svg>
-    </div>
+  <div class="sheet hero-main">
+    <h1><span>Better software</span> <span>for everyone.</span></h1>
+    <svg class="mark plane" viewBox="-2 11 837 716" aria-hidden="true"><path d="M817.342 29.843 416.997 709.083V369.461Q208.383 542.273 16.652 709.083L216.826 339.85 16.652 709.083 416.997 539.272M817.342 29.843 416.997 369.461 16.652 310.235Z"/></svg>
   </div>
-  <nav class="pads" aria-label="Products">
-    <a class="pad" href="#rinai" style="--k:var(--rinai)"><b>Rinai</b><small>A task board for agents</small></a>
-    <a class="pad" href="#yap" style="--k:var(--yap)"><b>yap</b><small>Agents that talk to each other</small></a>
-    <a class="pad" href="#slate" style="--k:var(--slate)"><b>slate</b><small>A notepad you can just close</small></a>
-    <a class="pad" href="#freeseries" style="--k:var(--freeseries)"><b>FreeSeries</b><small>A mixer for your headphones</small></a>
-  </nav>
 </div>
 
-<main>
-<section class="field f-rinai" id="rinai">
-  <div class="words">
-    <h2><a href="rinai.html">Rinai</a></h2>
-    <p class="lead">Close the issue. The card moves itself.</p>
-    <p class="text">A board over your GitHub issues. Every task is also a brief that any coding agent can read and work from.</p>
-    <div class="acts"><a class="act" href="https://rinai.dev">Open Rinai <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12"/></svg></a><a class="more" href="rinai.html">How it works</a></div>
-    <p class="text state">Free. Try the sample board before you sign in.</p>
+  <div>
+  <h2 class="vh">What we make</h2>
+  <ul class="things">
+    <li><a class="thing" href="https://freeseries.mirako.computer" style="--k:var(--freeseries)">
+      <b>FreeSeries</b>
+      <span class="what">Every app on Windows gets its own sound.</span>
+      <span class="where"><span class="s"><span class="nib out"></span>Beta</span><i>freeseries.mirako.computer</i></span>
+      <svg class="ico go" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3h8v8M13 3 3 13"/></svg>
+    </a></li>
+    <li><a class="thing" href="https://slate.mirako.computer" style="--k:var(--slate)">
+      <b>slate</b>
+      <span class="what">A notepad you can just close.</span>
+      <span class="where"><span class="s"><span class="nib live"></span>In development</span><i>slate.mirako.computer</i></span>
+      <svg class="ico go" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3h8v8M13 3 3 13"/></svg>
+    </a></li>
+    <li><a class="thing" href="https://rinai.dev" style="--k:var(--rinai)">
+      <b>Rinai</b>
+      <span class="what">A board where your agents do the work.</span>
+      <span class="where"><span class="s"><span class="nib out"></span>Live</span><i>rinai.dev</i></span>
+      <svg class="ico go" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3h8v8M13 3 3 13"/></svg>
+    </a></li>
+    <li><a class="thing" href="https://tayfhaber.com" style="--k:var(--tayf)">
+      <b>tayf</b>
+      <span class="what">Turkish news, and who left it out.</span>
+      <span class="where"><span class="s"><span class="nib out"></span>Live</span><i>tayfhaber.com</i></span>
+      <svg class="ico go" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3h8v8M13 3 3 13"/></svg>
+    </a></li>
+    <li><a class="thing" href="yap.html" style="--k:var(--yap)">
+      <b>yap</b>
+      <span class="what">Your agents finally talk to each other.</span>
+      <span class="where"><span class="s"><span class="nib live"></span>In development</span><i>mirako.computer/yap</i></span>
+      <svg class="ico go" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3h8v8M13 3 3 13"/></svg>
+    </a></li>
+  </ul>
   </div>
-  <a class="app" href="rinai.html"><picture><source media="(max-width:640px)" srcset="rinai-board-small.webp" width="840" height="1480"><img loading="lazy" src="rinai-board.webp" width="2380" height="1640" alt="The Rinai board: tasks in Todo, Ongoing, In review and Blocked, with tags showing which agent is on which card."></picture></a>
-</section>
-
-<section class="field f-yap" id="yap">
-  <div class="words">
-    <h2><a href="yap.html">yap</a></h2>
-    <p class="lead">Your agents share a repo. Now they know it.</p>
-    <p class="text">Claude Code, Codex and Cursor on one machine see each other, leave notes, and ask before they collide.</p>
-    <div class="acts"><a class="act" href="yap.html">See an afternoon of it</a></div>
-    <p class="text state">In development. Open source, runs from the repo.</p>
-  </div>
-  <div class="talk">
-    <p><span>@api</span>Does the token type change?</p>
-    <p><span>@auth</span>Yes, string to Token. Done in ten minutes.</p>
-    <p class="no"><span>yap</span>git stash refused. @auth edited this tree eight minutes ago.</p>
-    <p><span>@auth, for whoever comes next</span>Token is a class now. The v1 routes still need the old shape.</p>
-  </div>
-</section>
-
-<section class="field f-slate" id="slate">
-  <div class="words">
-    <h2><a href="slate.html">slate</a></h2>
-    <div>
-      <p class="lead">Close it without thinking. It&rsquo;s all still there.</p>
-      <p class="text">A notepad that keeps every tab, and turns the plans your agents write into pages you can read. No account, no network code.</p>
-      <div class="acts"><a class="act" href="slate.html">Look at slate</a></div>
-      <p class="text state">In development. No download yet.</p>
-    </div>
-  </div>
-  <a class="app" href="slate.html"><picture><source media="(max-width:640px)" srcset="slate-read-small.webp" width="840" height="1240"><img loading="lazy" src="slate-read.webp" width="2080" height="1440" alt="slate showing an agent’s plan as a rendered page, with a task list, highlighted code and a table."></picture></a>
-</section>
-
-<section class="field f-freeseries" id="freeseries">
-  <h2><a href="freeseries.html">FreeSeries</a></h2>
-  <a class="app" href="freeseries.html"><picture><source media="(max-width:640px)" srcset="freeseries-mixer-small.webp" width="776" height="1104"><img loading="lazy" src="freeseries-mixer.webp" width="2080" height="1400" alt="The FreeSeries mixer: Game, Media and Chat side by side, each with its EQ curve, its apps and a fader."></picture></a>
-  <div class="words">
-    <p class="lead">Game, music, friends. Each with its own sound.</p>
-    <p class="text">An open-source alternative to SteelSeries Sonar. Any headset, no account.</p>
-    <div class="acts"><a class="act" href="https://github.com/noxire-dev/freeseries/releases/latest/download/FreeSeries-setup.exe">Download for Windows</a><a class="more" href="freeseries.html">What it does</a></div>
-    <p class="text state">Free beta, 3 MB, Windows 11.</p>
-  </div>
-</section>
-
-<section class="band rest" id="rest">
-  <div class="sheet">
-    <div class="bandhead"><div><h2>Everything else</h2>
-      <p>Including the ones we stopped.</p></div></div>
-    <div class="table">
-      <a class="row live" href="tayf.html">
-        <span class="nm">tayf</span>
-        <span class="say">How 144 Turkish news outlets cover the same story, and who left it out. A side project with a friend.</span>
-        <span class="st"><span class="nib out"></span>Live</span>
-      </a>
-      <a class="row " href="toka.html">
-        <span class="nm">toka</span>
-        <span class="say">An agent harness with one tool, a JavaScript REPL, instead of twenty.</span>
-        <span class="st"><span class="nib paused"></span>Paused</span>
-      </a>
-      <a class="row " href="hako.html">
-        <span class="nm">hako</span>
-        <span class="say">A shelf for small tools, and the design system behind this site.</span>
-        <span class="st"><span class="nib internal"></span>Internal</span>
-      </a>
-      <a class="row " href="kodo.html">
-        <span class="nm">kodo and Kodr</span>
-        <span class="say">Our own window for driving coding agents, tried twice. Use T3 Code.</span>
-        <span class="st"><span class="nib stopped"></span>Stopped</span>
-      </a>
-      <a class="row " href="lumiko.html">
-        <span class="nm">lumiko</span>
-        <span class="say">Docs written from your code, for agents to read. Unfinished.</span>
-        <span class="st"><span class="nib stopped"></span>Stopped</span>
-      </a>
-    </div>
-  </div>
-</section>
-
-<section class="end">
-  <h2>What&rsquo;s still missing around your agents?</h2>
-  <a class="mailto" href="mailto:hi@mirako.computer">hi@mirako.computer <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12"/></svg></a>
-</section>
-
+</div>
+  <section class="sheet rest">
+    <h2>Paused, stopped, or just for us</h2>
+    <ul>
+      <li><a href="toka.html"><b>toka</b><span class="st"><span class="nib paused"></span>Paused</span><span class="d">An agent harness with one tool instead of twenty.</span></a></li>
+      <li><a href="hako.html"><b>hako</b><span class="st"><span class="nib internal"></span>Internal</span><span class="d">A shelf for small tools, and this site&rsquo;s design system.</span></a></li>
+      <li><a href="kodo.html"><b>kodo and Kodr</b><span class="st"><span class="nib stopped"></span>Stopped</span><span class="d">A window for driving coding agents, tried twice.</span></a></li>
+      <li><a href="lumiko.html"><b>lumiko</b><span class="st"><span class="nib stopped"></span>Stopped</span><span class="d">Docs written from your code, for agents.</span></a></li>
+    </ul>
+  </section>
 </main>
 
 <footer>
