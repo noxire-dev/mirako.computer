@@ -18,19 +18,20 @@
 <meta name="twitter:title" content="Rinai — a GitHub board your agents can work from">
 <meta name="twitter:description" content="A free task board over your GitHub issues, made for people who hand work to coding agents. Every task is also a brief Claude Code or Codex can work from.">
 <meta name="twitter:image" content="https://mirako.computer/og.png">
+<meta name="theme-color" content="#0D0E11">
 <link rel="icon" href="mirako-mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="mirako-mark-180.png">
+<link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Martian+Mono:wght@300;400;500&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Martian+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="mirako.css">
 <style>
-/* only what this page adds on top of the shared ledger */
-.spec pre{white-space:pre-wrap;overflow-wrap:anywhere}
+/* only what this page adds */
 @media(max-width:640px){.window{aspect-ratio:840/1480}}
 </style>
 </head>
-<body>
+<body class="p-rinai">
 
 <div class="head">
   <div class="sheet">
@@ -76,7 +77,7 @@
 
 <main>
 
-<section class="band">
+<section class="band show-band">
   <div class="sheet show">
     <div class="logbar">
       <span class="logcap">The app, on sample data</span>
@@ -133,7 +134,7 @@
       <p>Add <code>.md</code> to a task&rsquo;s address. The same task comes back as a brief, down to the commands for claiming it and moving the card.</p></div></div>
 
     <div class="spec">
-      <div class="cap"><span class="lbl">Shortened</span><a class="more" href="https://rinai.dev/sample/atlas/issues/42.md" style="padding:0">Read the whole one</a></div>
+      <div class="cap"><span class="lbl">Shortened</span><a class="more" href="https://rinai.dev/sample/atlas/issues/42.md">Read the whole one</a></div>
 <pre><span class="s"># #42 Webhook retries stop after the third attempt</span>
 
 - <span class="k">Column:</span> ongoing
@@ -164,7 +165,7 @@ and then dropped without a trace in the dashboard.
       <div class="item"><span class="nm">Your own server</span><span class="desc">Now it runs at rinai.dev. There is no self-hosted version.</span></div>
       <div class="item"><span class="nm">Its own database</span><span class="desc">Now the GitHub issue is the task. We keep the files you attach, the order of the cards, and an address for each device you want notified.</span></div>
       <div class="item"><span class="nm">An MCP server</span><span class="desc">Now a brief is a plain address, so agents without MCP can read it too.</span></div>
-      <div class="item"><span class="nm">Open source</span><span class="desc">The board&rsquo;s code isn&rsquo;t public. The command line and <a href="yap.html" style="text-decoration:underline;text-underline-offset:4px">yap</a> are.</span></div>
+      <div class="item"><span class="nm">Open source</span><span class="desc">The board&rsquo;s code isn&rsquo;t public. The command line and <a href="yap.html">yap</a> are.</span></div>
     </div>
   </div>
 </section>

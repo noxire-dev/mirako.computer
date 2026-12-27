@@ -18,24 +18,25 @@
 <meta name="twitter:title" content="lumiko — docs an agent can actually use">
 <meta name="twitter:description" content="Generates documentation from your codebase with Claude — README, architecture, API reference, and a context.json built for agents rather than people.">
 <meta name="twitter:image" content="https://mirako.computer/og.png">
+<meta name="theme-color" content="#0D0E11">
 <link rel="icon" href="mirako-mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="mirako-mark-180.png">
+<link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Martian+Mono:wght@300;400;500&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Martian+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="mirako.css">
 <style>
-.flow{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;padding:0 0 clamp(2.2rem,4.5vw,3rem);
-      font-family:var(--mono);font-size:.73rem;letter-spacing:.1em;text-transform:uppercase;
-      color:var(--ink-2)}
-.flow span{border:1px solid var(--rule);padding:.42rem .7rem;background:var(--field)}
-.flow span.out{border-color:var(--mach);color:var(--mach)}
-.flow i{width:1.5rem;height:1px;background:var(--rule);flex:none}
+/* only what this page adds */
+.flow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:19px;color:var(--ink-2);margin-bottom:36px}
+.flow span.out{color:var(--ink);font-weight:650}
+.flow i{width:36px;height:2px;background:var(--rule);flex:none}
+.spec + .spec{margin-top:24px}
 </style>
 </head>
 <body>
 
-<div class="head">
+<div class="head quiet">
   <div class="sheet">
     <div class="topbar">
       <a class="brand" href="index.html">
@@ -59,7 +60,7 @@
       </div>
       <div class="issued">
         <div><span class="lbl">Current state</span>
-          <span class="stamp"><span class="pip"></span>Stopped &middot; unfinished</span></div>
+          <span class="stamp">Stopped &middot; unfinished</span></div>
         <div><span class="lbl">Runs on</span>
           <span class="val">Claude Code, your existing subscription. No API key.</span></div>
         <div><span class="lbl">Source</span>
@@ -71,21 +72,19 @@
 
 <main>
 
-<section class="band">
-  <div class="sheet thesis thesis-grid">
-    <div class="thesis-rule"></div>
+<section class="thesis-band">
+  <div class="sheet thesis">
     <div class="thesis-body">
       <p>Every agent starts by reading docs that <em>stopped being true two refactors ago.</em></p>
       <p>Nobody updates the architecture doc. The README describes an install path that changed last spring. Then an agent reads all of it as gospel and writes something confidently wrong, and you catch it in review if you catch it at all.</p>
     </div>
-    <svg class="watermark" viewBox="-2 11 837 716" aria-hidden="true"><path d="M817.342 29.843 416.997 709.083V369.461Q208.383 542.273 16.652 709.083L216.826 339.85 16.652 709.083 416.997 539.272M817.342 29.843 416.997 369.461 16.652 310.235Z"/></svg>
   </div>
 </section>
 
 <section class="band" id="out">
   <div class="sheet">
     <div class="bandhead"><div>
-      <h2>What lands in <code style="font-family:var(--mono);font-size:.8em;color:var(--mach)">docs/</code></h2>
+      <h2>What lands in <code>docs/</code></h2>
       <p>Four files. Three of them are for you.</p>
     </div></div>
 
@@ -179,14 +178,12 @@ lumiko generate   <span class="c"># writes docs/</span></pre>
 
     <div class="rules two">
       <div class="rule">
-        <span class="lbl">What works</span>
         <h3>Small and medium repos</h3>
         <p>It runs end to end and the output is genuinely useful. The <code>context.json</code> is the part that earned its keep &mdash; it is what pointed at this whole idea of giving agents a surface to read.</p>
       </div>
       <div class="rule">
-        <span class="lbl">Why it stopped</span>
         <h3>Not finished, and not pretending</h3>
-        <p>Work moved to <a href="rinai.html" style="border-bottom:1px solid var(--mach);color:var(--mach)">Rinai</a>, which is the same idea aimed at a surface people update daily rather than one they regenerate. lumiko is stopped rather than done, and it is published in that state on purpose.</p>
+        <p>Work moved to <a href="rinai.html">Rinai</a>, which is the same idea aimed at a surface people update daily rather than one they regenerate. lumiko is stopped rather than done, and it is published in that state on purpose.</p>
       </div>
     </div>
   </div>

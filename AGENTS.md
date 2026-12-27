@@ -6,8 +6,10 @@ status. Readers are the public; the editor is the user. Open any `.html` file in
 
 ## Words
 
-- **the Ledger**: the site's design system, documented and demonstrated in `design-system.html`.
-- **the accent**: `--mach: #9391C3`, sampled from the X in the Mirako mark. It does not get nudged.
+- **the look**: a page or section belongs to one thing, and that thing's colour fills it edge to edge. Shown in
+  `design-system.html`. It replaced "the Ledger" (hairlines, one accent) in December 2026.
+- **iris**: `--iris: #9391C3`, Mirako's own colour, sampled from the X in the mark. It does not get nudged.
+- **a product's colour**: `--rinai`, `--yap`, `--slate`, `--freeseries`, `--tayf`. `body.p-<name>` sets `--c` to it.
 - **status**: `live` (usable today), `in development`, `paused`, `stopped` (plus `internal`). Each is a marker shape
   before it is a colour: `.nib out` is live, `.nib live` is in development, then `.nib paused` and `.nib stopped`.
 
@@ -18,26 +20,28 @@ status. Readers are the public; the editor is the user. Open any `.html` file in
    commands without asking.
 2. **Honest statuses.** A project's status changes only because the project's status changed. The reasons
    kodo and lumiko stopped stay on the site. A project with a private repo and no public site is not listed.
-3. **`demo.html` is a mock.** Nothing in it is real, it is `noindex`, and `robots.txt` disallows it. Don't link
-   it from anywhere that implies otherwise.
+3. **`demo.html` is a mock.** It keeps the old look through its own `demo.css`; leave both alone.
+   Nothing in it is real, it is `noindex`, and `robots.txt` disallows it. Don't link it from anywhere that implies otherwise.
 4. `.vercel/` and `.claude/settings.local.json` are local. Don't commit them.
 
 ## Hit every surface
 
-- Tokens and shared components: `mirako.css` only. The screenshot switcher is `shots.js`. A page's own `<style>` block holds what that page adds.
+- Tokens and shared components: `mirako.css` only. The screenshot switcher is `shots.js`, the plane on the front page `plane.js`. A page's own `<style>` block holds what that page adds.
   Never copy the token block into a page.
 - A new marker or token: `mirako.css` and its entry in `design-system.html`.
-- A new or renamed public page: its `<head>` (title, description, `canonical`, `og:url`, `og:image`), the row
-  in `index.html`'s work list if it is a project, `sitemap.xml`, and the Pages table in `README.md`.
-- A status change: the project's page and its row in `index.html`.
-- The accent appears only on what is moving: a live project, a machine's entry, the one primary action.
-  Never a heading or a link.
+- A new or renamed public page: its `<head>` (title, description, `canonical`, `og:url`, `og:image`), its section
+  or row in `index.html` if it is a project, `sitemap.xml`, and the Pages table in `README.md`.
+- A status change: the project's page, its section or row in `index.html`, and its colour: only live and in-development projects
+  have one. Paused, stopped and internal pages use `.head.quiet`.
+- Text on a colour is `--stock`, never white. Inside a dark section the colour marks one thing at most.
+- The front page's product strips, `og.png` and `design-system.html` repeat names and colours. Change them together.
 
 ## Checks
 
 - There are no automated checks: no tests, no linter, no build.
 - Check in a real browser instead: every changed page at phone and desktop width, contrast on text, and the
   page desaturated (each state still tells apart by shape).
+- After touching `plane.js`: throw it a dozen times at both widths. It should reach all four products.
 
 ## Finishing a change
 

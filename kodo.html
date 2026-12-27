@@ -18,42 +18,27 @@
 <meta name="twitter:title" content="kodo — the one we stopped">
 <meta name="twitter:description" content="A web GUI for driving coding agents, built on T3 Code. They shipped the same idea faster, so we stopped. What's left is the part they aren't building.">
 <meta name="twitter:image" content="https://mirako.computer/og.png">
+<meta name="theme-color" content="#0D0E11">
 <link rel="icon" href="mirako-mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="mirako-mark-180.png">
+<link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Martian+Mono:wght@300;400;500&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Martian+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="mirako.css">
 <style>
-/* a dead project gets a struck masthead, not a hopeful one */
-.head.dead{background:#22242E}
-.head.dead .lbl{color:rgba(227,231,236,.62)}
-.head.dead .blurb{color:rgba(227,231,236,.74)}
-.head.dead .val{color:rgba(227,231,236,.78)}
-.head.dead .val b{color:var(--ink)}
-.head.dead .stamp{color:rgba(227,231,236,.72)}
-.head.dead .topbar{border-bottom-color:rgba(227,231,236,.16)}
-.head.dead::after{background:rgba(227,231,236,.2)}
-.head.dead .issued{border-top-color:rgba(227,231,236,.2)}
-.head.dead .issued > div{border-bottom-color:rgba(227,231,236,.2)}
-.head.dead .navlinks a{color:rgba(227,231,236,.72)}
-.head.dead h1{text-decoration:line-through;text-decoration-thickness:3px;
-              text-decoration-color:rgba(227,231,236,.5)}
-.credit{border:1px solid var(--rule);background:var(--field);padding:1.3rem 1.4rem;
-        margin-bottom:clamp(2.2rem,4.5vw,3rem);display:grid;
-        grid-template-columns:minmax(0,1fr) auto;gap:1rem 1.6rem;align-items:center}
-.credit p{font-size:1.01rem;color:var(--ink-2);max-width:62ch}
-.credit p b{color:var(--ink);font-weight:600}
-.credit .go{display:inline-flex;align-items:center;gap:.5rem;white-space:nowrap;
-            font-family:var(--mono);font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;
-            border:1px solid var(--ink-3);padding:.6rem .85rem;transition:border-color .18s,color .18s}
-.credit .go:hover{border-color:var(--mach);color:var(--mach)}
-@media(max-width:640px){.credit{grid-template-columns:1fr}}
+/* only what this page adds */
+.credit .act{background:var(--ink);color:var(--stock)}
+.credit .act:hover{background:#fff}
+.credit{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 5vw;align-items:center;margin-bottom:clamp(44px,5vw,72px)}
+.credit p{font-size:21px;line-height:1.45;color:var(--ink-2);max-width:54ch}
+.credit p b{color:var(--ink);font-weight:650}
+@media(max-width:700px){.credit{grid-template-columns:1fr;justify-items:start}}
 </style>
 </head>
 <body>
 
-<div class="head dead">
+<div class="head quiet">
   <div class="sheet">
     <div class="topbar">
       <a class="brand" href="index.html">
@@ -77,7 +62,7 @@
       </div>
       <div class="issued">
         <div><span class="lbl">Current state</span>
-          <span class="stamp"><span class="pip"></span>Stopped</span></div>
+          <span class="stamp">Stopped</span></div>
         <div><span class="lbl">Built on</span>
           <span class="val"><b>T3 Code</b> &mdash; <code>pingdotgg/t3code</code></span></div>
         <div><span class="lbl">Our fork</span>
@@ -89,14 +74,12 @@
 
 <main>
 
-<section class="band">
-  <div class="sheet thesis thesis-grid">
-    <div class="thesis-rule"></div>
+<section class="thesis-band">
+  <div class="sheet thesis">
     <div class="thesis-body">
       <p>Racing somebody to their own idea is <em>a bad use of a small team.</em></p>
-      <p>This page exists because a shop that only shows its wins is not telling you anything. kodo is here, struck through, with the reason attached.</p>
+      <p>This page exists because a shop that only shows its wins is not telling you anything. kodo is here, stopped, with the reason attached.</p>
     </div>
-    <svg class="watermark" viewBox="-2 11 837 716" aria-hidden="true"><path d="M817.342 29.843 416.997 709.083V369.461Q208.383 542.273 16.652 709.083L216.826 339.85 16.652 709.083 416.997 539.272M817.342 29.843 416.997 369.461 16.652 310.235Z"/></svg>
   </div>
 </section>
 
@@ -108,19 +91,17 @@
     </div></div>
 
     <div class="credit">
-      <p><b>Use T3 Code instead.</b> It is the same idea, further along: a minimal web GUI for Codex and Claude, running as <code style="font-family:var(--mono);font-size:.85em;color:var(--mach)">npx t3</code> or as a desktop app on winget, Homebrew and the AUR. There is no version of this page where we pretend otherwise.</p>
-      <a class="go" href="https://github.com/pingdotgg/t3code">T3 Code
+      <p><b>Use T3 Code instead.</b> It is the same idea, further along: a minimal web GUI for Codex and Claude, running as <code>npx t3</code> or as a desktop app on winget, Homebrew and the AUR. There is no version of this page where we pretend otherwise.</p>
+      <a class="act go" href="https://github.com/pingdotgg/t3code">T3 Code
         <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12"/></svg></a>
     </div>
 
     <div class="rules two">
       <div class="rule">
-        <span class="lbl">What we had</span>
         <h3>A working fork</h3>
         <p>Codex and Claude both driving, the web GUI running locally, keybindings, an observability pass. Nothing exotic, and nothing that justified a second one of these existing.</p>
       </div>
       <div class="rule">
-        <span class="lbl">What we learned</span>
         <h3>The GUI was never the hard part</h3>
         <p>Driving an agent is the easy half. Giving it something true to read before it starts is the half nobody had done, and that is where everything else in this shop went.</p>
       </div>
@@ -142,7 +123,7 @@
       </div>
       <div class="rule">
         <h3>A layer on top of Herdr</h3>
-        <p>A chat view over Claude Code&rsquo;s own terminal, a git checkpoint after every turn, and checks the agent couldn&rsquo;t edit. <a href="https://github.com/noxire-dev/kodr-herdr" style="color:var(--ink);text-decoration:underline;text-underline-offset:4px">The code is still up</a>.</p>
+        <p>A chat view over Claude Code&rsquo;s own terminal, a git checkpoint after every turn, and checks the agent couldn&rsquo;t edit. <a href="https://github.com/noxire-dev/kodr-herdr">The code is still up</a>.</p>
       </div>
     </div>
   </div>
@@ -157,12 +138,10 @@
 
     <div class="rules two">
       <div class="rule">
-        <span class="lbl">Idea</span>
         <h3>A GUI for our own harness</h3>
-        <p>A build with first-class <b style="color:var(--ink)">pi</b> and <a href="toka.html" style="border-bottom:1px solid var(--mach);color:var(--mach)">toka</a> integration rather than another generic front end. A general GUI has to treat every harness the same; one that only has to drive two can expose what makes them different &mdash; toka&rsquo;s REPL and stashed tools, live, instead of flattened into a chat log.</p>
+        <p>A build with first-class <b style="color:var(--ink)">pi</b> and <a href="toka.html">toka</a> integration rather than another generic front end. A general GUI has to treat every harness the same; one that only has to drive two can expose what makes them different &mdash; toka&rsquo;s REPL and stashed tools, live, instead of flattened into a chat log.</p>
       </div>
       <div class="rule">
-        <span class="lbl">Condition</span>
         <h3>Only after toka is real</h3>
         <p>There is no point building a window onto a harness that is still pre-1.0. If toka gets finished and benchmarks well, this becomes worth doing. If it does not, kodo stays exactly where it is.</p>
       </div>

@@ -3,69 +3,44 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Ledger — Mirako design system</title>
-<meta name="description" content="Mirako's design system: tokens, state markers, components, and its relationship to Zen Brutalism. Self-documenting — every swatch on this page is drawn from the live stylesheet.">
+<title>Mirako design system</title>
+<meta name="description" content="How the Mirako site is built: one colour per product, filling the page edge to edge, one typeface, and status markers that work without colour.">
 <link rel="canonical" href="https://mirako.computer/design-system">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Mirako">
 <meta property="og:url" content="https://mirako.computer/design-system">
-<meta property="og:title" content="The Ledger — Mirako design system">
-<meta property="og:description" content="Mirako's design system: tokens, state markers, components, and its relationship to Zen Brutalism. Self-documenting — every swatch on this page is drawn from the live stylesheet.">
+<meta property="og:title" content="Mirako design system">
+<meta property="og:description" content="How the Mirako site is built: one colour per product, filling the page edge to edge, one typeface, and status markers that work without colour.">
 <meta property="og:image" content="https://mirako.computer/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="The Ledger — Mirako design system">
-<meta name="twitter:description" content="Mirako's design system: tokens, state markers, components, and its relationship to Zen Brutalism. Self-documenting — every swatch on this page is drawn from the live stylesheet.">
+<meta name="twitter:title" content="Mirako design system">
+<meta name="twitter:description" content="How the Mirako site is built: one colour per product, filling the page edge to edge, one typeface, and status markers that work without colour.">
 <meta name="twitter:image" content="https://mirako.computer/og.png">
+<meta name="theme-color" content="#0D0E11">
 <link rel="icon" href="mirako-mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="mirako-mark-180.png">
+<link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Martian+Mono:wght@300;400;500&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Martian+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="mirako.css">
 <style>
-.swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5rem,1fr));gap:1px;
-          background:var(--rule);border:1px solid var(--rule);margin-bottom:clamp(2rem,4vw,3rem)}
-.sw{background:var(--field);padding:.85rem .9rem}
-.sw i{display:block;height:3rem;margin-bottom:.65rem;border:1px solid rgba(227,231,236,.14)}
-.sw code{display:block;font-family:var(--mono);font-size:.7rem;letter-spacing:-.01em;color:var(--ink-2)}
-.sw .lbl{display:block;margin-bottom:.3rem}
-.sw small{display:block;font-size:.7rem;color:var(--ink-3);margin-top:.35rem;line-height:1.45}
-
-.scale{border-top:1px solid var(--ink);margin-bottom:clamp(2rem,4vw,3rem)}
-.sr{display:grid;grid-template-columns:var(--ruler) minmax(0,1fr);border-bottom:1px solid var(--rule-2);
-    align-items:baseline}
-.sr .k{padding:1rem .9rem 1rem 0;border-right:1px solid var(--rule);font-family:var(--mono);
-       font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
-.sr .v{padding:1rem 0 1rem 1.1rem;min-width:0;overflow:hidden}
-
-.markers{display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:1px;
-         background:var(--rule);border:1px solid var(--rule);margin-bottom:clamp(2rem,4vw,3rem)}
-.mk{background:var(--field);padding:1rem .95rem;display:flex;flex-direction:column;gap:.5rem}
-.mk .shape{height:2rem;display:flex;align-items:center}
-.mk b{font-size:.86rem;font-weight:600;color:var(--ink)}
-.mk small{font-size:.74rem;color:var(--ink-3);line-height:1.5}
-
-/* the bridge table: what the two systems share and where they part */
-.bridge{border-top:1px solid var(--ink);margin-bottom:clamp(2rem,4vw,3rem)}
-.br{display:grid;grid-template-columns:9rem minmax(0,1fr) minmax(0,1fr);gap:0 clamp(1rem,2.5vw,2rem);
-    border-bottom:1px solid var(--rule-2);padding:.9rem 0}
-.br .axis{font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;
-          color:var(--ink-3);padding-top:.15rem}
-.br .zb,.br .lg{font-size:.94rem;color:var(--ink-2);min-width:0}
-.br .zb b,.br .lg b{display:block;font-family:var(--mono);font-size:.72rem;letter-spacing:.13em;
-                    text-transform:uppercase;color:var(--ink-3);margin-bottom:.3rem;font-weight:400}
-.br.same .lg{color:var(--mach)}
-.br.same .axis{color:var(--mach)}
-@media(max-width:760px){.br{grid-template-columns:1fr;gap:.6rem}}
-
-.callout{border:1px solid var(--mach);background:rgba(147,145,195,.07);padding:1.1rem 1.2rem;
-         margin-bottom:clamp(2rem,4vw,3rem)}
-.callout p{font-size:.99rem;color:var(--ink-2);max-width:64ch}
-.callout p b{color:var(--ink);font-weight:600}
-.callout .lbl{display:block;margin-bottom:.5rem;color:var(--mach)}
-.callout p + p{margin-top:.7rem}
+/* only what this page adds */
+h1{font-size:clamp(64px,13vw,220px)}
+.paints{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+.paint{color:var(--stock);min-height:clamp(260px,30vw,460px);padding:24px clamp(14px,1.5vw,26px);display:flex;flex-direction:column;justify-content:space-between;font-size:17px;line-height:1.4;font-weight:550}
+.paint b{font-stretch:112%;font-weight:700;font-size:clamp(20px,2.1vw,36px);letter-spacing:-.04em;line-height:1}
+.sw{display:flex;align-items:center;gap:18px}
+.sw i{width:44px;height:44px;border-radius:8px;box-shadow:inset 0 0 0 1px #ffffff2e;flex:none}
+.sw u{width:24px;display:grid;place-items:center;text-decoration:none;flex:none}
+.item:has(.sw){align-items:center}
+.face{border-top:1px solid var(--rule);padding:32px 0 40px}
+.face .big{font-stretch:112%;font-weight:720;font-size:clamp(76px,17.5vw,300px);letter-spacing:-.05em;line-height:.9;margin-left:-.05em}
+.face .code{font-family:var(--mono);font-size:clamp(20px,3.6vw,58px);letter-spacing:-.05em;line-height:1.2;overflow-wrap:anywhere}
+.face p{font-size:19px;color:var(--ink-2);max-width:60ch;margin-top:22px}
+@media(max-width:860px){.paints{grid-template-columns:repeat(2,minmax(0,1fr))}.paint{min-height:190px}}
 </style>
 </head>
 <body>
@@ -73,31 +48,24 @@
 <div class="head">
   <div class="sheet">
     <div class="topbar">
-      <a class="brand" href="index.html">
-        <svg class="mark" viewBox="-2 11 837 716" aria-hidden="true"><path d="M817.342 29.843 416.997 709.083V369.461Q208.383 542.273 16.652 709.083L216.826 339.85 16.652 709.083 416.997 539.272M817.342 29.843 416.997 369.461 16.652 310.235Z"/></svg>
-        Mirako
-      </a>
+      <a class="brand" href="index.html"><svg class="mark" viewBox="-2 11 837 716" aria-hidden="true"><path d="M817.342 29.843 416.997 709.083V369.461Q208.383 542.273 16.652 709.083L216.826 339.85 16.652 709.083 416.997 539.272M817.342 29.843 416.997 369.461 16.652 310.235Z"/></svg>Mirako</a>
       <nav class="navlinks">
-        <a href="#tokens">Tokens</a>
-        <a href="#markers">State</a>
-        <a href="#chrome">Neutral chrome</a>
-        <a href="#zb">Zen Brutalism</a>
+        <a href="#colour">Colour</a>
+        <a href="#type">Type</a>
+        <a href="#status">Status</a>
+        <a href="#use">Using it</a>
       </nav>
     </div>
-
     <div class="masthead" id="top">
       <div>
-        <h1>The Ledger</h1>
-        <p class="strap">Mirako&rsquo;s design system, and the only one.</p>
-        <p class="blurb">Every page on this site links one stylesheet. This page is drawn from that same stylesheet, so if a swatch here is wrong the site is wrong with it.</p>
+        <h1>Design</h1>
+        <p class="strap">One thing, one colour, edge to edge.</p>
+        <p class="blurb">How this site is put together. The page links the same stylesheet as every other page here, so the samples are the real thing.</p>
       </div>
       <div class="issued">
-        <div><span class="lbl">Source of truth</span>
-          <span class="val"><code>mirako.css</code></span></div>
-        <div><span class="lbl">Accent</span>
-          <span class="val">Iris <code>#9391C3</code>, sampled from the mark</span></div>
-        <div><span class="lbl">Corners</span>
-          <span class="val">90&deg;. No radius anywhere in the system.</span></div>
+        <div><span class="lbl">Stylesheet</span><span class="val"><a href="mirako.css">mirako.css</a></span></div>
+        <div><span class="lbl">Typeface</span><span class="val">Archivo</span></div>
+        <div><span class="lbl">Mirako&rsquo;s own colour</span><span class="val">Iris, taken from the logo</span></div>
       </div>
     </div>
   </div>
@@ -105,195 +73,80 @@
 
 <main>
 
-<section class="band">
-  <div class="sheet thesis thesis-grid">
-    <div class="thesis-rule"></div>
-    <div class="thesis-body">
-      <p>A printed sheet, not a screen. <em>Hairlines instead of cards.</em></p>
-      <p>Everything here follows from that one idea. Rules divide, they don&rsquo;t enclose. There is no elevation, because paper has none. Colour is spent on what is moving and nothing else, and every state that matters is drawn as a shape first so it survives losing its hue entirely.</p>
-    </div>
-    <svg class="watermark" viewBox="-2 11 837 716" aria-hidden="true"><path d="M817.342 29.843 416.997 709.083V369.461Q208.383 542.273 16.652 709.083L216.826 339.85 16.652 709.083 416.997 539.272M817.342 29.843 416.997 369.461 16.652 310.235Z"/></svg>
-  </div>
-</section>
-
-<section class="band" id="tokens">
-  <div class="sheet">
-    <div class="bandhead"><div>
-      <h2>Colour</h2>
-      <p>Six surfaces, three inks, one accent. The ground is cool slate rather than neutral black &mdash; a slight blue cast reads better on a screen than true grey, and it keeps the paper metaphor from going warm and editorial.</p>
-    </div></div>
-
-    <div class="swatches">
-      <div class="sw"><i style="background:#12151B"></i><span class="lbl">Stock</span><code>#12151B</code><small>The page.</small></div>
-      <div class="sw"><i style="background:#171B23"></i><span class="lbl">Field</span><code>#171B23</code><small>Insets, panels, specimens.</small></div>
-      <div class="sw"><i style="background:#212734"></i><span class="lbl">Rule 2</span><code>#212734</code><small>Rows within a block.</small></div>
-      <div class="sw"><i style="background:#2B3140"></i><span class="lbl">Rule</span><code>#2B3140</code><small>Structure. Also the watermark.</small></div>
-      <div class="sw"><i style="background:#3B3A63"></i><span class="lbl">Flat</span><code>#3B3A63</code><small>The masthead. One per page.</small></div>
-      <div class="sw"><i style="background:#9391C3"></i><span class="lbl">Iris</span><code>#9391C3</code><small>The accent. Sampled from the mark, not chosen. Reserved.</small></div>
-      <div class="sw"><i style="background:#8C95A3"></i><span class="lbl">Ink 3</span><code>#8C95A3</code><small>Labels, meta. 6:1.</small></div>
-      <div class="sw"><i style="background:#ABB4C2"></i><span class="lbl">Ink 2</span><code>#ABB4C2</code><small>Body copy. 8.7:1.</small></div>
-      <div class="sw"><i style="background:#E3E7EC"></i><span class="lbl">Ink</span><code>#E3E7EC</code><small>Headings, the human hand. 14.9:1.</small></div>
-    </div>
-
-    <div class="callout">
-      <span class="lbl">The rule that does the most work</span>
-      <p><b>Colour is reserved for what is moving.</b> The accent marks a live project, something a machine did, or the one primary action on a surface. It never marks a heading, a link, or a section just to make the page look designed.</p>
-      <p>If two accented things are visible at rest in one block, one of them is decoration and gets demoted.</p>
-    </div>
+<section class="band" id="colour">
+  <div class="sheet"><div class="bandhead"><div><h2>Every product owns a colour</h2><p>It fills the top of its page and its part of the front page. Text on it is always black.</p></div></div></div>
+  <div class="paints">
+    <div class="paint" style="background:var(--iris)"><b>Mirako</b><span>#9391C3<br>6.5:1 under ink</span></div>
+    <div class="paint" style="background:var(--rinai)"><b>Rinai</b><span>#5FDB8E<br>11:1 under ink</span></div>
+    <div class="paint" style="background:var(--yap)"><b>yap</b><span>#FFD13F<br>13.2:1 under ink</span></div>
+    <div class="paint" style="background:var(--slate)"><b>slate</b><span>#EDEDEE<br>16.4:1 under ink</span></div>
+    <div class="paint" style="background:var(--freeseries)"><b>FreeSeries</b><span>#FF6A3D<br>6.7:1 under ink</span></div>
+    <div class="paint" style="background:var(--tayf)"><b>tayf</b><span>#6FC6FF<br>10.2:1 under ink</span></div>
   </div>
 </section>
 
 <section class="band">
   <div class="sheet">
-    <div class="bandhead"><div>
-      <h2>Type</h2>
-      <p>Three roles and no more. Mono is for data, identifiers and measurement &mdash; never as costume for &ldquo;technical&rdquo;.</p>
-    </div></div>
-
-    <div class="scale">
-      <div class="sr"><span class="k">Display</span><div class="v">
-        <div style="font-family:var(--disp);font-weight:700;font-size:clamp(2.4rem,6vw,3.6rem);line-height:.95;letter-spacing:-.035em">Familjen Grotesk</div>
-        <small style="font-family:var(--mono);font-size:.72rem;color:var(--ink-3);display:block;margin-top:.5rem">700 &middot; page titles &middot; tracking &minus;.035em</small></div></div>
-      <div class="sr"><span class="k">Headings</span><div class="v">
-        <div style="font-family:var(--disp);font-weight:600;font-size:1.6rem;letter-spacing:-.025em">Section headings, 600</div>
-        <small style="font-family:var(--mono);font-size:.72rem;color:var(--ink-3);display:block;margin-top:.4rem">clamp(1.35rem, 2.6vw, 1.75rem)</small></div></div>
-      <div class="sr"><span class="k">Body</span><div class="v">
-        <p style="font-size:.97rem;color:var(--ink-2);max-width:62ch">Onest, 400. Set at 16.5px on marketing pages and 14px in product chrome, because a surface you read once and a surface you stare at all day want different densities. Measure stays between 58 and 66ch.</p></div></div>
-      <div class="sr"><span class="k">Mono</span><div class="v">
-        <div style="font-family:var(--mono);font-size:.8rem;color:var(--ink-2)">Martian Mono &mdash; PL&#8209;7 &middot; 09:04 &middot; !41</div>
-        <small style="font-family:var(--mono);font-size:.72rem;color:var(--ink-3);display:block;margin-top:.4rem">tabular-nums always on for anything that lines up in a column</small></div></div>
-      <div class="sr"><span class="k">Label</span><div class="v">
-        <span class="lbl">Uppercase mono, tracking .1em</span>
-        <small style="font-family:var(--mono);font-size:.72rem;color:var(--ink-3);display:block;margin-top:.4rem">.7rem &middot; the chrome voice</small></div></div>
+    <div class="bandhead"><div><h2>Everything else is graphite</h2><p>Colour means you can use it or we&rsquo;re building it. Paused, stopped and internal projects don&rsquo;t get one.</p></div></div>
+    <div class="table">
+      <div class="item"><span class="nm sw"><i style="background:var(--stock)"></i>--stock</span><span class="desc">The page, and the text on every colour.</span><span class="state">#0D0E11</span></div>
+      <div class="item"><span class="nm sw"><i style="background:var(--field)"></i>--field</span><span class="desc">Panels, and the top of a paused or stopped project.</span><span class="state">#17181C</span></div>
+      <div class="item"><span class="nm sw"><i style="background:var(--rule)"></i>--rule</span><span class="desc">The line that opens a list.</span><span class="state">#33363D</span></div>
+      <div class="item"><span class="nm sw"><i style="background:var(--rule-2)"></i>--rule-2</span><span class="desc">The lines inside it.</span><span class="state">#26282E</span></div>
+      <div class="item"><span class="nm sw"><i style="background:var(--ink)"></i>--ink</span><span class="desc">Headings and names. 16.6:1 on the page.</span><span class="state">#EEEEF1</span></div>
+      <div class="item"><span class="nm sw"><i style="background:var(--ink-2)"></i>--ink-2</span><span class="desc">Reading text. 9.8:1.</span><span class="state">#B7B9C1</span></div>
+      <div class="item"><span class="nm sw"><i style="background:var(--ink-3)"></i>--ink-3</span><span class="desc">Dates and captions. 6.7:1.</span><span class="state">#9698A1</span></div>
     </div>
   </div>
 </section>
 
-<section class="band" id="markers">
+<section class="band" id="type">
   <div class="sheet">
-    <div class="bandhead"><div>
-      <h2>State markers</h2>
-      <p>The load-bearing idea. Every state is a <b style="color:var(--ink);font-weight:600">shape</b> before it is a colour, so the whole system can be desaturated without losing a single distinction. That is what makes the neutral chrome below possible at all.</p>
-    </div></div>
+    <div class="bandhead"><div><h2>One typeface, set wide</h2><p>Size does the work. Names are huge, reading text is 18 to 21 pixels, and nothing is smaller than 15 except code on a phone.</p></div></div>
+    <div class="face"><div class="big">Archivo</div><p>Everything you read. Names and headings use its 112% width and tight spacing. It is served from this site, under the Open Font License.</p></div>
+    <div class="face"><div class="code">yap claim src/auth</div><p>Martian Mono, for commands, file paths and what an agent reads. Never as decoration.</p></div>
+  </div>
+</section>
 
-    <div class="markers">
-      <div class="mk"><span class="shape"><span class="nib out"></span></span>
-        <b>Live</b><small>Ringed diamond, accent. You can use it today.</small></div>
-      <div class="mk"><span class="shape"><span class="nib live"></span></span>
-        <b>In development &middot; machine</b><small>Filled diamond, accent. Being built, or an entry a machine wrote.</small></div>
-      <div class="mk"><span class="shape"><span class="nib paused"></span></span>
-        <b>Paused</b><small>Hollow square. Work that stopped but could resume.</small></div>
-      <div class="mk"><span class="shape"><span class="nib stopped"></span></span>
-        <b>Stopped</b><small>Struck bar. Dead, and labelled with the reason.</small></div>
-      <div class="mk"><span class="shape"><span class="nib internal"></span></span>
-        <b>Internal</b><small>Hollow diamond. Exists, not published.</small></div>
-      <div class="mk"><span class="shape"><span class="nib nib-h" style="width:9px;height:9px"></span></span>
-        <b>Person</b><small>Filled square, full ink. The human hand in any log.</small></div>
-    </div>
-
-    <div class="callout">
-      <span class="lbl">Why it matters</span>
-      <p>A person and a machine writing into the same record is the thing Mirako is actually about. In the log it reads as <b>filled square versus filled diamond</b> &mdash; two shapes, two values, no hue required.</p>
-      <p>Test for any new marker: <b>print it in greyscale.</b> If you can still tell it apart, it is a real marker. If you cannot, it was a colour swatch pretending to be one.</p>
+<section class="band" id="status">
+  <div class="sheet">
+    <div class="bandhead"><div><h2>Status is a shape first</h2><p>Take the colour away and you can still tell them apart.</p></div></div>
+    <div class="table">
+      <div class="item"><span class="nm sw"><u><span class="nib out"></span></u>Live</span><span class="desc">You can use it today.</span></div>
+      <div class="item"><span class="nm sw"><u><span class="nib live"></span></u>In development</span><span class="desc">Being built. Also an entry an agent wrote in a log.</span></div>
+      <div class="item"><span class="nm sw"><u><span class="nib paused"></span></u>Paused</span><span class="desc">It stopped, and could resume.</span></div>
+      <div class="item"><span class="nm sw"><u><span class="nib stopped"></span></u>Stopped</span><span class="desc">Dead, and the page says why when we can.</span></div>
+      <div class="item"><span class="nm sw"><u><span class="nib internal"></span></u>Internal</span><span class="desc">It exists, but isn&rsquo;t published.</span></div>
+      <div class="item"><span class="nm sw"><u><span class="nib nib-h"></span></u>A person</span><span class="desc">An entry a human wrote in a log.</span></div>
     </div>
   </div>
 </section>
 
-<section class="band" id="chrome">
+<section class="band" id="use">
   <div class="sheet">
-    <div class="bandhead"><div>
-      <h2>Neutral chrome</h2>
-      <p>Brand colour is a marketing instrument. A surface somebody stares at for eight hours needs its colour budget for meaning &mdash; destructive, error, degraded &mdash; not for identity.</p>
-    </div></div>
-
-    <div class="spec">
-      <div class="cap"><span class="lbl">One class, whole surface</span><span class="lbl">mirako.css</span></div>
-<pre><span class="c">/* marketing keeps the iris. apps get this. */</span>
-<span class="k">.chrome-neutral</span>{
-  <span class="k">--mach</span>:#A8B2BF;   <span class="c">/* the machine hand, desaturated */</span>
-  <span class="k">--mach-flat</span>:#232A36;
-  <span class="k">--lift</span>:rgba(227,231,236,.07);       <span class="c">/* selection */</span>
-  <span class="k">--lift-soft</span>:rgba(227,231,236,.04);  <span class="c">/* hover */</span>
-}</pre>
-      <p class="note">Put it on <b>&lt;body&gt;</b> and the surface desaturates in one line. Nothing breaks, because hue was always the second cue. Cloudflare&rsquo;s brand is orange and their dashboard is black and white; same reasoning.</p>
-    </div>
-  </div>
-</section>
-
-<section class="band" id="zb">
-  <div class="sheet">
-    <div class="bandhead"><div>
-      <h2>Against Zen Brutalism</h2>
-      <p>Sina&rsquo;s other system, running on <code style="font-family:var(--mono);font-size:.85em;color:var(--mach)">sinadilek.com</code>. The two are close relatives, not the same language. Rows in accent are where they now agree exactly.</p>
-    </div></div>
-
-    <div class="bridge">
-      <div class="br same"><span class="axis">Accent</span>
-        <span class="zb"><b>Zen Brutalism</b>Iris <code style="font-family:var(--mono);font-size:.9em">#8F90C2</code>, exactly one</span>
-        <span class="lg"><b>The Ledger</b>Iris <code style="font-family:var(--mono);font-size:.9em">#9391C3</code>, exactly one. The same colour &mdash; ZB&rsquo;s value is it, rounded. Both trace to the mark below.</span></div>
-      <div class="br same"><span class="axis">Corners</span>
-        <span class="zb"><b>Zen Brutalism</b>90&deg; only, never a radius</span>
-        <span class="lg"><b>The Ledger</b>90&deg; only. The last rounded thing, a status dot, became a hollow diamond to hold this.</span></div>
-      <div class="br same"><span class="axis">Easing</span>
-        <span class="zb"><b>Zen Brutalism</b><code style="font-family:var(--mono);font-size:.85em">--snap</code> .13s cubic-bezier(.2,0,0,1). Mechanical only.</span>
-        <span class="lg"><b>The Ledger</b>The same curve, adopted over a softer expo-out.</span></div>
-      <div class="br same"><span class="axis">Lists</span>
-        <span class="zb"><b>Zen Brutalism</b>Register rows over card grids</span>
-        <span class="lg"><b>The Ledger</b>Register rows throughout. No cards anywhere.</span></div>
-      <div class="br same"><span class="axis">Chrome voice</span>
-        <span class="zb"><b>Zen Brutalism</b>Mono for all labels and data, wide tracking, uppercase</span>
-        <span class="lg"><b>The Ledger</b>Identical.</span></div>
-
-      <div class="br"><span class="axis">Ground</span>
-        <span class="zb"><b>Zen Brutalism</b>Warm concrete <code style="font-family:var(--mono);font-size:.85em">#0C0C0D</code>, paper <code style="font-family:var(--mono);font-size:.85em">#ECECE4</code></span>
-        <span class="lg"><b>The Ledger</b>Cool slate <code style="font-family:var(--mono);font-size:.85em">#12151B</code>, ink <code style="font-family:var(--mono);font-size:.85em">#E3E7EC</code>. Concrete and steel there; paper and print here.</span></div>
-      <div class="br"><span class="axis">Type</span>
-        <span class="zb"><b>Zen Brutalism</b>Archivo Expanded &middot; Plus Jakarta &middot; IBM Plex Mono</span>
-        <span class="lg"><b>The Ledger</b>Familjen Grotesk &middot; Onest &middot; Martian Mono. Industrial signage versus a printed record.</span></div>
-      <div class="br"><span class="axis">Elevation</span>
-        <span class="zb"><b>Zen Brutalism</b>Hard non-blurring shadows that shift 4px on hover. The signature.</span>
-        <span class="lg"><b>The Ledger</b>None at all. A sheet of paper has no elevation, and adding one would break the metaphor the rest of the system rests on.</span></div>
-      <div class="br"><span class="axis">Borders</span>
-        <span class="zb"><b>Zen Brutalism</b>2px on content blocks, 1px architectural frame</span>
-        <span class="lg"><b>The Ledger</b>1px hairlines throughout. Rules divide rather than enclose.</span></div>
-      <div class="br"><span class="axis">Emphasis</span>
-        <span class="zb"><b>Zen Brutalism</b>Highlighter &mdash; a solid accent block with dark text on top</span>
-        <span class="lg"><b>The Ledger</b>Accent-coloured text. <b style="color:var(--ink)">An open conflict:</b> Zen Brutalism lists coloured-text emphasis as a mistake. Not yet resolved.</span></div>
-      <div class="br"><span class="axis">Signatures</span>
-        <span class="zb"><b>Zen Brutalism</b>Bilingual kanji labels, plate numbering, raw square cursor, ≤5% noise</span>
-        <span class="lg"><b>The Ledger</b>None of these. The ledger&rsquo;s own signature is the gutter and the two-hand ink.</span></div>
-    </div>
-
-    <div class="callout">
-      <span class="lbl">One decision still open</span>
-      <p>Zen Brutalism says emphasis is a <b>highlighter block</b> &mdash; solid accent, dark text on top &mdash; and explicitly names accent-coloured text as a mistake. The ledger currently uses coloured text, including on the line above every thesis on this site.</p>
-      <p>Adopting the highlighter would tighten the two systems further, but it changes the look of every marketing page. Left as-is until that is a deliberate call rather than a side effect.</p>
+    <div class="bandhead"><div><h2>Using it</h2><p>Four rules cover most pages.</p></div></div>
+    <div class="rules two">
+      <div class="rule"><h3>Fill it or leave it</h3><p>A colour covers a whole section. Inside a dark section it marks one thing, like an agent&rsquo;s entry in a log.</p></div>
+      <div class="rule"><h3>Show the real app</h3><p>A product gets its own window, large, on its own colour. No drawings of software.</p></div>
+      <div class="rule"><h3>Lines, not cards</h3><p>Lists are rows with a line between them. The only panels are app windows and text a machine reads.</p></div>
+      <div class="rule"><h3>Nothing moves by itself</h3><p>Things move when you point, press or throw.</p></div>
     </div>
   </div>
 </section>
 
 <section>
   <div class="sheet close">
-    <div>
-      <h2>Using it</h2>
-      <p>Link <code>mirako.css</code>, then put only what your page genuinely adds in its own <code>&lt;style&gt;</code>. Do not copy the token block &mdash; if it appears twice, one copy is already wrong.</p>
-      <p>Product surfaces add <code>class="chrome-neutral"</code> to the body. Marketing surfaces keep the iris.</p>
-    </div>
-    <div class="mailbox">
-      <h3>Superseded</h3>
-      <p><code>hako/mirako-design-system.html</code> documents an older dual-palette system defaulting to sakura pink. It disagrees with this page. This one is live and that one is not.</p>
-      <a class="mailto" href="index.html">Back to Mirako
-        <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12"/></svg></a>
-    </div>
+    <div><h2>One stylesheet</h2><p>Link mirako.css, set the page&rsquo;s colour on the body, and keep only what the page adds in its own styles.</p></div>
+    <div class="mailbox"><h3>It lives in hako</h3><p>With the other things too small for a domain.</p>
+      <a class="mailto" href="hako.html">Open hako <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12"/></svg></a></div>
   </div>
 </section>
-
 </main>
 
 <footer>
   <div class="sheet frev">
     <span class="lbl fbrand"><svg class="mark" viewBox="-2 11 837 716" aria-hidden="true"><path d="M817.342 29.843 416.997 709.083V369.461Q208.383 542.273 16.652 709.083L216.826 339.85 16.652 709.083 416.997 539.272M817.342 29.843 416.997 369.461 16.652 310.235Z"/></svg>Mirako &middot; 2026</span>
-    <span class="lbl"><a href="index.html">all tools</a> &middot; <a href="demo.html">app demo</a> &middot; <a href="mirako.css">mirako.css</a></span>
+    <span class="lbl"><a href="index.html">all tools</a> &middot; <a href="https://github.com/noxire-dev">github</a> &middot; <a href="mailto:hi@mirako.computer">hi@mirako.computer</a></span>
   </div>
 </footer>
 

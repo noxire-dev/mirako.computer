@@ -17,8 +17,8 @@ and it works.
 | `kodo.html` | **kodo** — stopped, and so is Kodr, its second try. |
 | `hako.html` | **hako** — the shelf. |
 | `tayf.html` | **tayf** — Turkish news bias analysis, at tayfhaber.com. A live side project. |
-| `design-system.html` | The Ledger. Tokens, state markers, and how it relates to Zen Brutalism. |
-| `demo.html` | A mock of the issues app from August, before it became Rinai. `noindex`, and nothing in it is real. |
+| `design-system.html` | The look: colours, type, status markers, rules. |
+| `demo.html` | A mock of the issues app from August, before it became Rinai. `noindex`, nothing in it is real, and it keeps the old look in `demo.css`. |
 
 ## The stylesheet
 
@@ -28,18 +28,19 @@ appears twice, one copy is already wrong.
 
 The system is documented, and demonstrated, at `design-system.html`.
 
-Two rules worth knowing before editing:
+Rules worth knowing before editing:
 
-- **Colour is reserved for what is moving.** The accent marks a live project, something a machine
-  did, or the one primary action on a surface. Never a heading or a link.
-- **Every state is a shape before it is a colour.** Print a new marker in greyscale; if you can
-  still tell it apart, it is a real marker.
+- **A colour fills a whole section.** Each product owns one, and it covers the top of its page and its part of the
+  front page. Paused, stopped and internal projects sit on graphite.
+- **Every state is a shape before it is a colour.** Look at a new marker in greyscale; if you can still tell it
+  apart, it is a real marker.
+- **Iris, `#9391C3`, is Mirako's.** It is the flat fill of the X in the mark. It does not get nudged.
 
-### The accent
+Archivo is served from here (`archivo.woff2`, licence in `archivo-OFL.txt`). Martian Mono, for code, comes from Google.
 
-`--mach: #9391C3`. It was measured, not chosen — it is the flat fill of the X in the Mirako mark,
-the modal pixel value in the shape. It does not get nudged. Zen Brutalism's `#8F90C2` is this
-same colour, rounded.
+### The plane
+
+`plane.js` runs the paper plane on the front page: drag it or press Throw it, and it glides onto one of the products.
 
 ### Screenshots
 

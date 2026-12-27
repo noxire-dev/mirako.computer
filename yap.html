@@ -18,48 +18,20 @@
 <meta name="twitter:title" content="yap — agent sessions that can see each other">
 <meta name="twitter:description" content="Run three coding agents on one repo and they step on each other. yap lets the sessions on your machine see each other, warn before they collide, and talk.">
 <meta name="twitter:image" content="https://mirako.computer/og.png">
+<meta name="theme-color" content="#0D0E11">
 <link rel="icon" href="mirako-mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="mirako-mark-180.png">
+<link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Martian+Mono:wght@300;400;500&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Martian+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="mirako.css">
 <style>
-/* only what this page adds on top of the shared ledger */
-*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
-:focus-visible{outline:2px solid var(--mach);outline-offset:3px}
-button{font:inherit;color:inherit}
-@media(max-width:660px){.navlinks a:not(.gh){display:none}}
-.keeper{display:block;font-size:.97rem;color:rgba(239,237,247,.8)}
-.port{display:block;font-family:var(--mono);font-size:clamp(.78rem,1.6vw,.92rem);color:#FFFFFF;
-      border-bottom:1.5px solid rgba(239,237,247,.42);padding-bottom:.45rem}
-.row.m .entry .say code,.row.h .entry .say code{font-family:var(--mono);font-size:.82em;letter-spacing:-.02em}
-.row.m .entry .say code{color:var(--mach)}
-.ctx{margin-top:clamp(1.6rem,3vw,2.2rem)}
-.ctx pre{white-space:pre-wrap;overflow-wrap:anywhere}
-.rule code{font-family:var(--mono);font-size:.85em;letter-spacing:-.02em}
-/* ── works with ────────────────────────────────────────────── */
-.with{border-top:1px solid var(--ink);margin-bottom:clamp(2.4rem,5vw,3.4rem)}
-.item{display:grid;grid-template-columns:var(--ruler) minmax(0,1fr) auto;gap:0 1.1rem;
-      align-items:baseline;padding:1rem 0;border-bottom:1px solid var(--rule-2)}
-.item .nm{font-family:var(--disp);font-weight:600;font-size:1.05rem;letter-spacing:-.015em;
-          padding-right:.9rem;border-right:1px solid var(--rule);align-self:stretch;display:flex;align-items:center}
-.item .desc{font-size:.97rem;color:var(--ink-2);max-width:60ch;padding-left:1.1rem}
-.item .desc code{font-family:var(--mono);font-size:.85em;letter-spacing:-.02em;color:var(--ink)}
-.item .state{font-family:var(--mono);font-size:.7rem;letter-spacing:.13em;text-transform:uppercase;
-             color:var(--ink-3);white-space:nowrap}
-@media(max-width:640px){
-  .item{grid-template-columns:minmax(0,1fr) auto;gap:.35rem .9rem}
-  .item .nm{border-right:0;padding-right:0}
-  .item .desc{grid-column:1/-1;padding-left:0}
-}
-@media(max-width:860px){:root{--ruler:6.4rem}}
-@media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
-}
+/* only what this page adds */
+.ctx{margin-top:clamp(40px,5vw,72px)}
 </style>
 </head>
-<body>
+<body class="p-yap">
 
 <div class="head">
   <div class="sheet">
@@ -92,7 +64,7 @@ button{font:inherit;color:inherit}
         </div>
         <div>
           <span class="lbl">Current state</span>
-          <span class="stamp"><span class="pip"></span>In development</span>
+          <span class="stamp">In development</span>
         </div>
         <div>
           <span class="lbl">Made by</span>
@@ -112,7 +84,6 @@ button{font:inherit;color:inherit}
         <h2>One afternoon, two sessions</h2>
         <p>Two Claude Code sessions in Herdr panes on the same checkout. One is moving auth to a new store, the other is on the API routes. Nobody is watching either of them.</p>
       </div>
-        <svg class="watermark" viewBox="-2 11 837 716" aria-hidden="true"><path d="M817.342 29.843 416.997 709.083V369.461Q208.383 542.273 16.652 709.083L216.826 339.85 16.652 709.083 416.997 539.272M817.342 29.843 416.997 369.461 16.652 310.235Z"/></svg>
     </div>
 
     <div class="logbar">
@@ -205,22 +176,22 @@ button{font:inherit;color:inherit}
     </div>
 
     <div class="rules">
-      <div class="rule"><span class="lbl">See</span>
+      <div class="rule">
         <h3>Who is in the repo</h3>
         <p>Every session knows the others, what each says it is doing, and which files each edited. Worktrees count as the same repo.</p></div>
-      <div class="rule"><span class="lbl">Warn</span>
+      <div class="rule">
         <h3>Before the collision</h3>
         <p>An edit to a file a peer changed in the last thirty minutes is preceded by who and why, and a reminder to re-read it.</p></div>
-      <div class="rule"><span class="lbl">Guard</span>
+      <div class="rule">
         <h3>Git that wipes work</h3>
         <p><code>checkout</code>, <code>stash</code>, <code>reset --hard</code>, <code>clean</code> and the rest are refused while a peer is working in the same tree.</p></div>
-      <div class="rule"><span class="lbl">Talk</span>
+      <div class="rule">
         <h3>Ask, don&rsquo;t guess</h3>
         <p><code>yap say</code> reaches one session or all of them. One idle in a Herdr pane is woken to answer. A question for you waits in <code>yap inbox</code>.</p></div>
-      <div class="rule"><span class="lbl">Claim</span>
-        <h3>Call a directory</h3>
+      <div class="rule">
+        <h3>Claim a directory</h3>
         <p>Before a multi-file change, a claim warns every other session away from it until twenty minutes after the last edit there.</p></div>
-      <div class="rule"><span class="lbl">Board</span>
+      <div class="rule">
         <h3>Notes that outlive the session</h3>
         <p>Decisions and handoffs pinned to the repo. Every session that starts there reads them first, and old ones are marked as possibly stale.</p></div>
     </div>
@@ -255,7 +226,7 @@ button{font:inherit;color:inherit}
       </div>
       <div class="item">
         <span class="nm">Rinai</span>
-        <span class="desc">Run <code>yap pair</code> and <a href="rinai.html" style="text-decoration:underline;text-underline-offset:4px">Rinai</a> can start Claude Code on a task from the board. It runs here, in its own branch.</span>
+        <span class="desc">Run <code>yap pair</code> and <a href="rinai.html">Rinai</a> can start Claude Code on a task from the board. It runs here, in its own branch.</span>
         <span class="state">Relay</span>
       </div>
       <div class="item">
@@ -304,7 +275,7 @@ button{font:inherit;color:inherit}
   <div class="sheet close">
     <div>
       <h2>Why we built it</h2>
-      <p style="margin-top:.8rem">We run four or five agents at a time, in Herdr panes, across a handful of repos. The failure was never a bad diff. It was two good ones that didn&rsquo;t know about each other.</p>
+      <p>We run four or five agents at a time, in Herdr panes, across a handful of repos. The failure was never a bad diff. It was two good ones that didn&rsquo;t know about each other.</p>
       <p>So <b>yap</b> doesn&rsquo;t make an agent smarter. It tells it it isn&rsquo;t alone.</p>
     </div>
     <div class="mailbox">

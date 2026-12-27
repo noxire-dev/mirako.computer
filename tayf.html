@@ -18,38 +18,33 @@
 <meta name="twitter:title" content="tayf — the same story, different worlds">
 <meta name="twitter:description" content="A Turkish news bias analyser. It ingests 144 outlets across the political spectrum, clusters the ones covering the same story, and shows how each side frames it.">
 <meta name="twitter:image" content="https://mirako.computer/og.png">
+<meta name="theme-color" content="#0D0E11">
 <link rel="icon" href="mirako-mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="mirako-mark-180.png">
+<link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Martian+Mono:wght@300;400;500&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Martian+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="mirako.css">
 <style>
-/* The spectrum. Coverage is graded neutrals; the accent is reserved for the
-   blindspot, because the gap is the product's actual finding. */
-.spectrum{border:1px solid var(--rule);background:var(--field);
-          margin-bottom:clamp(2.2rem,4.5vw,3rem)}
-.spectrum .cap{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;
-               padding:.65rem .95rem;border-bottom:1px solid var(--rule)}
-.bar{display:flex;height:3.4rem;margin:1.1rem .95rem 0}
-.bar span{position:relative;border-right:1px solid var(--stock)}
-.bar span:last-child{border-right:0}
-.bar .gap{background:repeating-linear-gradient(135deg,rgba(147,145,195,.34) 0 5px,transparent 5px 10px);
-          outline:1px solid var(--mach);outline-offset:-1px}
-.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5rem,1fr));gap:.55rem 1.1rem;
-      padding:.9rem .95rem 1.1rem}
-.key{display:flex;align-items:baseline;gap:.5rem;font-size:.78rem;color:var(--ink-2);min-width:0}
-.key i{width:9px;height:9px;flex:none;translate:0 -1px}
-.key b{font-family:var(--mono);font-size:.72rem;color:var(--ink-3);font-variant-numeric:tabular-nums;
-       margin-left:auto;flex:none}
-.key.blind{color:var(--mach)}
-.key.blind b{color:var(--mach)}
-.stack{display:flex;flex-wrap:wrap;gap:.4rem .5rem;margin:1.1rem 0 clamp(2.4rem,5vw,3.4rem)}
-.stack span{font-family:var(--mono);font-size:.72rem;letter-spacing:.04em;color:var(--ink-2);
-            border:1px solid var(--rule);padding:.28rem .55rem}
+/* only what this page adds */
+.spectrum{background:var(--field);border-radius:12px;overflow:hidden}
+.spectrum .cap{display:flex;justify-content:space-between;gap:20px;padding:20px clamp(18px,2.4vw,34px) 0;color:var(--ink-2)}
+.bar{display:flex;height:clamp(72px,9vw,132px);margin:18px clamp(18px,2.4vw,34px) 0}
+.bar span{border-right:2px solid var(--field)}
+.bar .gap{border:0;background:repeating-linear-gradient(135deg,var(--c) 0 4px,transparent 4px 12px);outline:2px solid var(--c);outline-offset:-2px}
+.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(12.5rem,1fr));gap:10px 32px;padding:24px clamp(18px,2.4vw,34px) 28px}
+.key{display:flex;align-items:center;gap:10px;font-size:17px;color:var(--ink-2)}
+.key i{width:12px;height:12px;flex:none}
+.key b{margin-left:auto;font-weight:650;font-variant-numeric:tabular-nums;color:var(--ink)}
+.key.blind,.key.blind b{color:var(--c)}
+.spectrum .note{border-top:1px solid var(--rule-2);padding:18px clamp(18px,2.4vw,34px) 22px;color:var(--ink-2)}
+.spectrum .note b{color:var(--ink)}
+#how .lbl{display:block;margin-top:clamp(40px,4vw,60px);color:var(--ink);font-weight:650;font-size:21px}
+.stack{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:10px;color:var(--ink-2);font-size:18px;max-width:60rem}
 </style>
 </head>
-<body>
+<body class="p-tayf">
 
 <div class="head">
   <div class="sheet">
@@ -76,11 +71,11 @@
       </div>
       <div class="issued">
         <div><span class="lbl">Current state</span>
-          <span class="stamp"><span class="pip"></span>Side project &middot; live</span></div>
+          <span class="stamp">Side project &middot; live</span></div>
         <div><span class="lbl">Built with</span>
           <span class="val">A friend, on the side. Two of us.</span></div>
         <div><span class="lbl">Not an agent tool</span>
-          <span class="val">A different problem entirely &mdash; it is here because we are building it, not because it fits</span></div>
+          <span class="val">It&rsquo;s here because we build it</span></div>
       </div>
     </div>
   </div>
@@ -88,14 +83,12 @@
 
 <main>
 
-<section class="band">
-  <div class="sheet thesis thesis-grid">
-    <div class="thesis-rule"></div>
+<section class="thesis-band">
+  <div class="sheet thesis">
     <div class="thesis-body">
       <p>144 outlets. One event. <em>Seven incompatible accounts of it.</em></p>
       <p>Turkish media splits cleanly along known lines, and everyone already knows which paper they trust. The interesting question is not who is biased — it is which stories a whole side of the spectrum simply did not run.</p>
     </div>
-    <svg class="watermark" viewBox="-2 11 837 716" aria-hidden="true"><path d="M817.342 29.843 416.997 709.083V369.461Q208.383 542.273 16.652 709.083L216.826 339.85 16.652 709.083 416.997 539.272M817.342 29.843 416.997 369.461 16.652 310.235Z"/></svg>
   </div>
 </section>
 
@@ -124,9 +117,9 @@
         <span class="key"><i style="background:#39404C"></i>Islamist-cons.<b>12%</b></span>
         <span class="key"><i style="background:#323844"></i>International<b>15%</b></span>
         <span class="key"><i style="background:#2A303B"></i>Opposition<b>10%</b></span>
-        <span class="key blind"><i style="background:rgba(147,145,195,.5);outline:1px solid var(--mach)"></i>Kurdish outlets<b>0%</b></span>
+        <span class="key blind"><i style="background:var(--c)"></i>Kurdish outlets<b>0%</b></span>
       </div>
-      <p class="note" style="padding:.85rem .95rem;border-top:1px solid var(--rule);font-size:.87rem;color:var(--ink-2)"><b style="color:var(--ink)">That empty slot is a blindspot.</b> A story carried by six buckets and ignored by the seventh, surfaced on the card instead of buried in a filter nobody opens.</p>
+      <p class="note"><b>That empty slot is a blindspot.</b> A story carried by six buckets and ignored by the seventh, surfaced on the card instead of buried in a filter nobody opens.</p>
     </div>
   </div>
 </section>
@@ -140,17 +133,14 @@
 
     <div class="rules">
       <div class="rule">
-        <span class="lbl">Ingest</span>
         <h3>144 feeds, always on</h3>
         <p>RSS from outlets spanning the full spectrum, pulled on a schedule rather than on demand, so the archive is there before anyone asks a question of it.</p>
       </div>
       <div class="rule">
-        <span class="lbl">Cluster</span>
         <h3>Three methods, not one</h3>
         <p>An ensemble decides which articles are covering the same story. One method alone either splits a story into five or welds two unrelated ones together.</p>
       </div>
       <div class="rule">
-        <span class="lbl">Surface</span>
         <h3>Blindspots and surprises</h3>
         <p>Two flags: stories only one side ran, and the more interesting case &mdash; an outlet breaking ranks with the bucket it normally sits in.</p>
       </div>
@@ -174,12 +164,10 @@
 
     <div class="rules two">
       <div class="rule">
-        <span class="lbl">Not a verdict</span>
         <h3>It doesn&rsquo;t tell you who&rsquo;s right</h3>
         <p>Bias buckets describe where an outlet sits, not whether a given article is true. The tool shows you the spread and the gaps; the reading is still yours.</p>
       </div>
       <div class="rule">
-        <span class="lbl">Not a Mirako tool</span>
         <h3>A side project, with someone else</h3>
         <p>It has nothing to do with coding agents and it is built with a friend rather than by the studio. It is listed here because it is real and it is ours, and leaving it off would be the tidier kind of dishonest.</p>
       </div>

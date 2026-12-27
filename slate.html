@@ -18,19 +18,16 @@
 <meta name="twitter:title" content="slate — a notepad you can just close">
 <meta name="twitter:description" content="A notepad for Windows, macOS and Linux that keeps every tab without asking and renders the markdown your coding agents write. No account, no AI, no telemetry, no network code.">
 <meta name="twitter:image" content="https://mirako.computer/og.png">
+<meta name="theme-color" content="#0D0E11">
 <link rel="icon" href="mirako-mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="mirako-mark-180.png">
+<link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Martian+Mono:wght@300;400;500&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Martian+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="mirako.css">
-<style>
-/* only what this page adds on top of the shared ledger */
-.val.wide{color:#FFFFFF}
-.spec pre{white-space:pre-wrap;overflow-wrap:anywhere}
-</style>
 </head>
-<body>
+<body class="p-slate">
 
 <div class="head">
   <div class="sheet">
@@ -63,7 +60,7 @@
         </div>
         <div>
           <span class="lbl">Current state</span>
-          <span class="stamp"><span class="pip"></span>In development</span>
+          <span class="stamp">In development</span>
         </div>
         <div>
           <span class="lbl">Made by</span>
@@ -76,7 +73,7 @@
 
 <main>
 
-<section class="band">
+<section class="band show-band">
   <div class="sheet show">
     <div class="logbar">
       <span class="logcap">One file, an agent&rsquo;s plan</span>
@@ -105,22 +102,22 @@
       <p>Six things. Ctrl+Shift+P lists every command it has.</p></div></div>
 
     <div class="rules">
-      <div class="rule"><span class="lbl">Keep</span>
+      <div class="rule">
         <h3>No &ldquo;save changes?&rdquo;</h3>
         <p>Text is on disk about 400&nbsp;ms after you type it. Every tab is back at the next launch, saved to a file or not.</p></div>
-      <div class="rule"><span class="lbl">Read</span>
+      <div class="rule">
         <h3>Markdown as a page</h3>
         <p>Highlighted code, tables, task lists, an outline and find. A 2&nbsp;MB report opened in about a tenth of a second on our machine.</p></div>
-      <div class="rule"><span class="lbl">Follow</span>
+      <div class="rule">
         <h3>Files that change under you</h3>
         <p>When an agent rewrites an open file, the tab reloads. If you had unsaved edits, they stay, and saving asks first.</p></div>
-      <div class="rule"><span class="lbl">Vim</span>
-        <h3>Built in, off by default</h3>
+      <div class="rule">
+        <h3>Vim, off by default</h3>
         <p>Turn it on in Settings or with <code>:vim</code>. Mappings live in a vimrc, and yanks go to the system clipboard.</p></div>
-      <div class="rule"><span class="lbl">Projects</span>
+      <div class="rule">
         <h3>A tab set per repo</h3>
         <p><code>slate -w</code> opens the tabs of the repository you&rsquo;re in. Without it, everything lands in the set on screen.</p></div>
-      <div class="rule"><span class="lbl">Undo</span>
+      <div class="rule">
         <h3>Closed one by mistake?</h3>
         <p>Ctrl+Shift+T brings the tab back, with its text, until you quit.</p></div>
     </div>
