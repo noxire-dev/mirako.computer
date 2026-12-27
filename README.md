@@ -10,6 +10,7 @@ and it works.
 | `index.html` | Homepage. The thesis, what we work on, the shop. |
 | `issues.html` | **issues** — self-hosted tracking with an MCP. The lead product. |
 | `yap.html` | **yap** — agent sessions on one machine that see each other. In development. |
+| `slate.html` | **slate** — a notepad that keeps every tab and reads agents' markdown. In development. |
 | `toka.html` | **toka** — one tool instead of twenty. |
 | `lumiko.html` | **lumiko** — docs an agent can use. Stopped. |
 | `kodo.html` | **kodo** — the one we stopped, and why. |
@@ -43,7 +44,10 @@ same colour, rounded.
 
 Point any static host at the repo root. There is nothing to build.
 
-`robots.txt` disallows `demo.html`; `sitemap.xml` lists the eight real pages.
+`robots.txt` disallows `demo.html`; `sitemap.xml` lists the ten real pages.
+
+`vercel.json` turns on clean URLs: `slate.html` is served at `/slate`, and `/slate.html` redirects there. Links between
+pages keep the `.html`, so they also work from disk. `canonical`, `og:url` and `sitemap.xml` use the clean form.
 
 ## Honesty
 

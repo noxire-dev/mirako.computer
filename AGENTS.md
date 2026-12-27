@@ -1,7 +1,7 @@
 # Working on mirako.computer
 
 The Mirako studio site at https://mirako.computer: static HTML pages and one stylesheet, no build step, no
-package.json. It describes the studio and each project (issues, toka, lumiko, kodo, hako, tayf) with its real
+package.json. It describes the studio and each project (issues, yap, slate, toka, lumiko, kodo, hako, tayf) with its real
 status. Readers are the public; the editor is the user. Open any `.html` file in a browser and it works.
 
 ## Words

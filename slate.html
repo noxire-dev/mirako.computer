@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>slate — a notepad you can just close | Mirako</title>
+<meta name="description" content="A notepad for Windows, macOS and Linux that keeps every tab without asking and renders the markdown your coding agents write. No account, no AI, no telemetry, no network code.">
+<link rel="canonical" href="https://mirako.computer/slate">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mirako">
+<meta property="og:url" content="https://mirako.computer/slate">
+<meta property="og:title" content="slate — a notepad you can just close">
+<meta property="og:description" content="A notepad for Windows, macOS and Linux that keeps every tab without asking and renders the markdown your coding agents write. No account, no AI, no telemetry, no network code.">
+<meta property="og:image" content="https://mirako.computer/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="slate — a notepad you can just close">
+<meta name="twitter:description" content="A notepad for Windows, macOS and Linux that keeps every tab without asking and renders the markdown your coding agents write. No account, no AI, no telemetry, no network code.">
+<meta name="twitter:image" content="https://mirako.computer/og.png">
+<link rel="icon" href="mirako-mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="mirako-mark-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Martian+Mono:wght@300;400;500&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="mirako.css">
+<style>
+/* only what this page adds on top of the shared ledger */
+.val.wide{color:#FFFFFF}
+/* ── the window itself, switched between its real states ───── */
+.show{padding-block:clamp(1.8rem,4vw,2.8rem) clamp(2.4rem,5vw,3.4rem)}
+.show .logbar{margin-top:0}
+.window{display:grid;border:1px solid var(--rule);background:#121212;aspect-ratio:1040/720;overflow:hidden}
+.window picture{grid-area:1/1;min-height:0}
+.window img{display:block;width:100%;height:100%;opacity:0;visibility:hidden;
+            transition:opacity var(--snap),visibility var(--snap)}
+.window img.on{opacity:1;visibility:visible}
+.saying{font-size:.95rem;color:var(--ink-2);margin-top:.95rem;display:grid;max-width:70ch}
+.saying span{grid-area:1/1;visibility:hidden}
+.saying span.on{visibility:visible}
+.saying code,.bandhead code{font-family:var(--mono);font-size:.85em;letter-spacing:-.02em;color:var(--ink)}
+/* ── commands, and where things are kept ───────────────────── */
+.table{border-top:1px solid var(--ink);margin-bottom:clamp(2rem,4vw,2.8rem)}
+.item{display:grid;grid-template-columns:minmax(0,17rem) minmax(0,1fr);gap:0 1.6rem;align-items:baseline;
+      padding:.95rem 0;border-bottom:1px solid var(--rule-2)}
+.item .cmd{font-family:var(--mono);font-size:.76rem;letter-spacing:-.02em;color:var(--ink);overflow-wrap:anywhere}
+.item .nm{font-family:var(--disp);font-weight:600;font-size:1.05rem;letter-spacing:-.015em}
+.item .desc{font-size:.92rem;color:var(--ink-2);max-width:64ch}
+.item .desc code{font-family:var(--mono);font-size:.85em;letter-spacing:-.02em;color:var(--ink);overflow-wrap:anywhere}
+.spec pre{white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:640px){
+  .item{grid-template-columns:minmax(0,1fr);gap:.3rem}
+  .show .filters{width:100%}
+  .show .filters button{flex:1;justify-content:center;padding:.8rem .4rem}
+  .window{aspect-ratio:420/620}  /* the small shots, taken in a window this narrow */
+}
+</style>
+</head>
+<body>
+
+<div class="head">
+  <div class="sheet">
+    <div class="topbar">
+      <a class="brand" href="index.html">
+        <svg class="mark" viewBox="-2 11 837 716" aria-hidden="true"><path d="M817.342 29.843 416.997 709.083V369.461Q208.383 542.273 16.652 709.083L216.826 339.85 16.652 709.083 416.997 539.272M817.342 29.843 416.997 369.461 16.652 310.235Z"/></svg>
+        Mirako
+      </a>
+      <nav class="navlinks">
+        <a href="#does">What it does</a>
+        <a href="#agents">With an agent</a>
+        <a href="#private">What it keeps</a>
+        <a href="#get">Get it</a>
+        <a class="gh" href="https://github.com/noxire-dev/slate">GitHub
+          <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12"/></svg>
+        </a>
+      </nav>
+    </div>
+
+    <div class="masthead" id="top">
+      <div>
+        <h1>slate</h1>
+        <p class="strap">Close it without thinking.<br><b>It&rsquo;s all still there.</b></p>
+        <p class="blurb">A notepad for people who work beside coding agents. It keeps every tab without asking, and it turns the plans and reports your agents write into something you can read.</p>
+      </div>
+      <div class="issued">
+        <div>
+          <span class="lbl">Runs on</span>
+          <span class="val wide">Windows, macOS, Linux</span>
+        </div>
+        <div>
+          <span class="lbl">Current state</span>
+          <span class="stamp"><span class="pip"></span>In development</span>
+        </div>
+        <div>
+          <span class="lbl">Made by</span>
+          <span class="val">Mirako, a DX studio &middot; MIT</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main>
+
+<section class="band">
+  <div class="sheet show">
+    <div class="logbar">
+      <span class="logcap">One file, an agent&rsquo;s plan</span>
+      <div class="filters" role="group" aria-label="Show the window in another state">
+        <button type="button" data-shot="read" aria-pressed="true">Read</button>
+        <button type="button" data-shot="write" aria-pressed="false">Write</button>
+        <button type="button" data-shot="light" aria-pressed="false">Light</button>
+      </div>
+    </div>
+    <div class="window">
+      <picture><source media="(max-width:640px)" srcset="slate-read-small.webp" width="840" height="1240"><img class="on" data-shot="read" src="slate-read.webp" width="2080" height="1440" alt="slate showing PLAN.md as a rendered page: a heading, a task list with two of four done, highlighted code and a table. A dot marks review.md as not looked at yet."></picture>
+      <picture><source media="(max-width:640px)" srcset="slate-write-small.webp" width="840" height="1240"><img data-shot="write" src="slate-write.webp" width="2080" height="1440" alt="The same PLAN.md as plain markdown in the editor, with line numbers."></picture>
+      <picture><source media="(max-width:640px)" srcset="slate-light-small.webp" width="840" height="1240"><img data-shot="light" src="slate-light.webp" width="2080" height="1440" alt="The rendered PLAN.md in the light theme."></picture>
+    </div>
+    <p class="saying" aria-live="polite">
+      <span class="on" data-shot="read">Read. <code>src/auth/session.ts:42</code> is a link: it opens that file at that line.</span>
+      <span data-shot="write">Write. The same tab, one Ctrl+E away.</span>
+      <span data-shot="light">Light, dark, or whatever your system is set to.</span>
+    </p>
+  </div>
+</section>
+
+<section class="band" id="does">
+  <div class="sheet">
+    <div class="bandhead"><div><h2>What it does, all of it</h2>
+      <p>Six things. Ctrl+Shift+P lists every command it has.</p></div></div>
+
+    <div class="rules">
+      <div class="rule"><span class="lbl">Keep</span>
+        <h3>No &ldquo;save changes?&rdquo;</h3>
+        <p>Text is on disk about 400&nbsp;ms after you type it. Every tab is back at the next launch, saved to a file or not.</p></div>
+      <div class="rule"><span class="lbl">Read</span>
+        <h3>Markdown as a page</h3>
+        <p>Highlighted code, tables, task lists, an outline and find. A 2&nbsp;MB report opened in about a tenth of a second on our machine.</p></div>
+      <div class="rule"><span class="lbl">Follow</span>
+        <h3>Files that change under you</h3>
+        <p>When an agent rewrites an open file, the tab reloads. If you had unsaved edits, they stay, and saving asks first.</p></div>
+      <div class="rule"><span class="lbl">Vim</span>
+        <h3>Built in, off by default</h3>
+        <p>Turn it on in Settings or with <code>:vim</code>. Mappings live in a vimrc, and yanks go to the system clipboard.</p></div>
+      <div class="rule"><span class="lbl">Projects</span>
+        <h3>A tab set per repo</h3>
+        <p><code>slate -w</code> opens the tabs of the repository you&rsquo;re in. Without it, everything lands in the set on screen.</p></div>
+      <div class="rule"><span class="lbl">Undo</span>
+        <h3>Closed one by mistake?</h3>
+        <p>Ctrl+Shift+T brings the tab back, with its text, until you quit.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="agents">
+  <div class="sheet">
+    <div class="bandhead"><div><h2>Give your agent somewhere to put it</h2>
+      <p>The command line is the whole API. No plugin and no server.</p></div></div>
+
+    <div class="table">
+      <div class="item"><span class="cmd">slate add --read plan.md</span><span class="desc">Queues the file, rendered, without taking your focus. The tab waits with a dot on it until you look.</span></div>
+      <div class="item"><span class="cmd">slate plan.md</span><span class="desc">Opens the file and brings slate to the front.</span></div>
+      <div class="item"><span class="cmd">slate add --scratch notes.md</span><span class="desc">Copies the text into a note slate keeps. The file itself isn&rsquo;t opened.</span></div>
+      <div class="item"><span class="cmd">slate -w plan.md</span><span class="desc">Uses this project&rsquo;s own tab set. Works with <code>add</code> too.</span></div>
+    </div>
+
+    <div class="spec">
+      <div class="cap"><span class="lbl">One line is enough</span><span class="lbl">CLAUDE.md</span></div>
+<pre><span class="s">After writing a plan, report or review file, run `slate add --read &lt;file&gt;`.</span></pre>
+      <p class="note"><b>It works when slate is closed.</b> The tab is filed and waiting at the next launch.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="private">
+  <div class="sheet">
+    <div class="bandhead"><div><h2>What it keeps, and where</h2>
+      <p>No network code: no account, no update check, no telemetry. The only thing that leaves is a link you click, which opens in your browser. Unsaved text is encrypted on disk.</p></div></div>
+
+    <div class="table">
+      <div class="item"><span class="nm">Windows</span><span class="desc">Locked with DPAPI, tied to your Windows account.</span></div>
+      <div class="item"><span class="nm">macOS</span><span class="desc">Locked with a key in your login Keychain.</span></div>
+      <div class="item"><span class="nm">Linux</span><span class="desc">Locked with a key in your keyring. Without a keyring, the key is a file only you can read, in the same folder as the notes.</span></div>
+      <div class="item"><span class="nm">Not covered</span><span class="desc">Software running as you can still read your notes, because slate has to. It&rsquo;s a notepad, not a password manager.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="get">
+  <div class="sheet">
+    <div class="bandhead"><div><h2>Get it</h2>
+      <p>No downloads yet. The installers build and pass their tests on all three systems, but they aren&rsquo;t code-signed. Until there is a release, build it yourself with Bun and Rust.</p></div></div>
+
+    <div class="spec">
+      <div class="cap"><span class="lbl">Build</span><a class="lbl" href="https://github.com/noxire-dev/slate">noxire-dev/slate</a></div>
+<pre><span class="s">git clone https://github.com/noxire-dev/slate &amp;&amp; cd slate</span>
+<span class="s">bun install</span>
+<span class="s">bun run tauri build</span>   <span class="c"># installer in src-tauri/target/release/bundle/</span></pre>
+      <p class="note"><b>Needs</b> Windows, macOS 14.5 or later, or a Linux with WebKitGTK 2.44 (Ubuntu 24.04, Fedora 40). Linux also needs <b>Tauri&rsquo;s system packages</b>, linked in the README.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sheet close">
+    <div>
+      <h2>Why we built it</h2>
+      <p>Agents write a lot of markdown, and it piles up in editors made for code. Notes pile up in a notepad that wants a decision every time you close it.</p>
+      <p><b>slate</b> is one window for both. It has no AI in it, on purpose: your agents already have a place to talk.</p>
+    </div>
+    <div class="mailbox">
+      <h3>Something it should do?</h3>
+      <p>Or something it lost, which we want to hear about first. We answer.</p>
+      <a class="mailto" href="mailto:hi@mirako.computer">hi@mirako.computer
+        <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12"/></svg></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="sheet frev">
+    <span class="lbl fbrand"><svg class="mark" viewBox="-2 11 837 716" aria-hidden="true"><path d="M817.342 29.843 416.997 709.083V369.461Q208.383 542.273 16.652 709.083L216.826 339.85 16.652 709.083 416.997 539.272M817.342 29.843 416.997 369.461 16.652 310.235Z"/></svg>Mirako &middot; 2026</span>
+    <span class="lbl"><a href="https://github.com/noxire-dev">github</a> · <a href="mailto:hi@mirako.computer">hi@mirako.computer</a> · <a href="https://sinadilek.com">sinadilek.com</a></span>
+  </div>
+</footer>
+
+<script>
+// One window, three states of it.
+var shots = document.querySelectorAll('.show [data-shot]');
+var picks = document.querySelectorAll('.show .filters button');
+for (var i = 0; i < picks.length; i++) {
+  picks[i].addEventListener('click', function (e) {
+    var want = e.currentTarget.dataset.shot;
+    for (var j = 0; j < picks.length; j++)
+      picks[j].setAttribute('aria-pressed', picks[j].dataset.shot === want);
+    for (var k = 0; k < shots.length; k++)
+      if (shots[k].tagName !== 'BUTTON') shots[k].classList.toggle('on', shots[k].dataset.shot === want);
+  });
+}
+</script>
+</body>
+</html>
