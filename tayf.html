@@ -40,12 +40,12 @@
       padding:.9rem .95rem 1.1rem}
 .key{display:flex;align-items:baseline;gap:.5rem;font-size:.78rem;color:var(--ink-2);min-width:0}
 .key i{width:9px;height:9px;flex:none;translate:0 -1px}
-.key b{font-family:var(--mono);font-size:.62rem;color:var(--ink-3);font-variant-numeric:tabular-nums;
+.key b{font-family:var(--mono);font-size:.72rem;color:var(--ink-3);font-variant-numeric:tabular-nums;
        margin-left:auto;flex:none}
 .key.blind{color:var(--mach)}
 .key.blind b{color:var(--mach)}
-.stack{display:flex;flex-wrap:wrap;gap:.4rem .5rem;margin-top:1.1rem}
-.stack span{font-family:var(--mono);font-size:.62rem;letter-spacing:.04em;color:var(--ink-2);
+.stack{display:flex;flex-wrap:wrap;gap:.4rem .5rem;margin:1.1rem 0 clamp(2.4rem,5vw,3.4rem)}
+.stack span{font-family:var(--mono);font-size:.72rem;letter-spacing:.04em;color:var(--ink-2);
             border:1px solid var(--rule);padding:.28rem .55rem}
 </style>
 </head>
@@ -62,6 +62,8 @@
         <a href="#spectrum">The spectrum</a>
         <a href="#how">How it works</a>
         <a href="#what">What it isn&rsquo;t</a>
+        <a class="gh" href="https://tayfhaber.com">tayfhaber.com
+          <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12"/></svg></a>
       </nav>
     </div>
 
@@ -70,10 +72,11 @@
         <h1>tayf</h1>
         <p class="strap" lang="tr">Aynı haber, farklı dünyalar.</p>
         <p class="blurb">The same story, different worlds. A Turkish news bias analyser that ingests 144 outlets across the political spectrum, clusters the ones covering the same event, and shows you how each side framed it.</p>
+        <div class="acts"><a class="act" href="https://tayfhaber.com">Open tayf</a></div>
       </div>
       <div class="issued">
         <div><span class="lbl">Current state</span>
-          <span class="stamp"><span class="pip"></span>Side project &middot; in dev</span></div>
+          <span class="stamp"><span class="pip"></span>Side project &middot; live</span></div>
         <div><span class="lbl">Built with</span>
           <span class="val">A friend, on the side. Two of us.</span></div>
         <div><span class="lbl">Not an agent tool</span>
@@ -178,7 +181,7 @@
       <div class="rule">
         <span class="lbl">Not a Mirako tool</span>
         <h3>A side project, with someone else</h3>
-        <p>It has nothing to do with coding agents and it is built with a friend rather than by the studio. It is listed here because it is real and we are building it, and leaving it off would be the tidier kind of dishonest.</p>
+        <p>It has nothing to do with coding agents and it is built with a friend rather than by the studio. It is listed here because it is real and it is ours, and leaving it off would be the tidier kind of dishonest.</p>
       </div>
     </div>
   </div>
@@ -188,7 +191,7 @@
   <div class="sheet close">
     <div>
       <h2>Where it&rsquo;s at</h2>
-      <p>In development, on the side, at the pace two people manage around everything else. The ingest and clustering run; the reading experience is the part still moving.</p>
+      <p>Live at tayfhaber.com, in Turkish. We work on it on the side, at the pace two people manage around everything else.</p>
       <p>Ground News exists and is good. This one is for a media landscape that one does not cover, in a language it does not read.</p>
     </div>
     <div class="mailbox">

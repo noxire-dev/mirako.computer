@@ -30,7 +30,7 @@
 :focus-visible{outline:2px solid var(--mach);outline-offset:3px}
 button{font:inherit;color:inherit}
 @media(max-width:660px){.navlinks a:not(.gh){display:none}}
-.keeper{display:block;font-size:.9rem;color:rgba(239,237,247,.8)}
+.keeper{display:block;font-size:.97rem;color:rgba(239,237,247,.8)}
 .port{display:block;font-family:var(--mono);font-size:clamp(.78rem,1.6vw,.92rem);color:#FFFFFF;
       border-bottom:1.5px solid rgba(239,237,247,.42);padding-bottom:.45rem}
 .row.m .entry .say code,.row.h .entry .say code{font-family:var(--mono);font-size:.82em;letter-spacing:-.02em}
@@ -44,16 +44,16 @@ button{font:inherit;color:inherit}
       align-items:baseline;padding:1rem 0;border-bottom:1px solid var(--rule-2)}
 .item .nm{font-family:var(--disp);font-weight:600;font-size:1.05rem;letter-spacing:-.015em;
           padding-right:.9rem;border-right:1px solid var(--rule);align-self:stretch;display:flex;align-items:center}
-.item .desc{font-size:.9rem;color:var(--ink-2);max-width:60ch;padding-left:1.1rem}
+.item .desc{font-size:.97rem;color:var(--ink-2);max-width:60ch;padding-left:1.1rem}
 .item .desc code{font-family:var(--mono);font-size:.85em;letter-spacing:-.02em;color:var(--ink)}
-.item .state{font-family:var(--mono);font-size:.6rem;letter-spacing:.13em;text-transform:uppercase;
+.item .state{font-family:var(--mono);font-size:.7rem;letter-spacing:.13em;text-transform:uppercase;
              color:var(--ink-3);white-space:nowrap}
 @media(max-width:640px){
   .item{grid-template-columns:minmax(0,1fr) auto;gap:.35rem .9rem}
   .item .nm{border-right:0;padding-right:0}
   .item .desc{grid-column:1/-1;padding-left:0}
 }
-@media(max-width:860px){:root{--ruler:5.6rem}}
+@media(max-width:860px){:root{--ruler:6.4rem}}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
 }
@@ -252,6 +252,11 @@ button{font:inherit;color:inherit}
         <span class="nm">Herdr</span>
         <span class="desc">An idle agent in a Herdr pane or the Herdr app is woken when a message arrives, unless you&rsquo;re typing in that pane.</span>
         <span class="state">Wake</span>
+      </div>
+      <div class="item">
+        <span class="nm">Rinai</span>
+        <span class="desc">Run <code>yap pair</code> and <a href="rinai.html" style="text-decoration:underline;text-underline-offset:4px">Rinai</a> can start Claude Code on a task from the board. It runs here, in its own branch.</span>
+        <span class="state">Relay</span>
       </div>
       <div class="item">
         <span class="nm">Your harness</span>

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FreeSeries — an open-source Sonar alternative | Mirako</title>
+<meta name="description" content="A free, open-source alternative to SteelSeries Sonar for Windows. Game, music and chat each get their own volume and EQ, on any headphones, with no account.">
+<link rel="canonical" href="https://mirako.computer/freeseries">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mirako">
+<meta property="og:url" content="https://mirako.computer/freeseries">
+<meta property="og:title" content="FreeSeries — an open-source Sonar alternative">
+<meta property="og:description" content="A free, open-source alternative to SteelSeries Sonar for Windows. Game, music and chat each get their own volume and EQ, on any headphones, with no account.">
+<meta property="og:image" content="https://mirako.computer/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="FreeSeries — an open-source Sonar alternative">
+<meta name="twitter:description" content="A free, open-source alternative to SteelSeries Sonar for Windows. Game, music and chat each get their own volume and EQ, on any headphones, with no account.">
+<meta name="twitter:image" content="https://mirako.computer/og.png">
+<link rel="icon" href="mirako-mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="mirako-mark-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Martian+Mono:wght@300;400;500&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="mirako.css">
+<style>
+/* only what this page adds on top of the shared ledger */
+.window{aspect-ratio:2080/1400}
+@media(max-width:640px){.window{aspect-ratio:776/1104}}
+</style>
+</head>
+<body>
+
+<div class="head">
+  <div class="sheet">
+    <div class="topbar">
+      <a class="brand" href="index.html">
+        <svg class="mark" viewBox="-2 11 837 716" aria-hidden="true"><path d="M817.342 29.843 416.997 709.083V369.461Q208.383 542.273 16.652 709.083L216.826 339.85 16.652 709.083 416.997 539.272M817.342 29.843 416.997 369.461 16.652 310.235Z"/></svg>
+        Mirako
+      </a>
+      <nav class="navlinks">
+        <a href="#does">What it does</a>
+        <a href="#agent">With an agent</a>
+        <a href="#install">Installing</a>
+        <a class="gh" href="https://github.com/noxire-dev/freeseries">GitHub
+          <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12"/></svg>
+        </a>
+      </nav>
+    </div>
+
+    <div class="masthead" id="top">
+      <div>
+        <h1>FreeSeries</h1>
+        <p class="strap">Game, music, friends.<br><b>Each with its own sound.</b></p>
+        <p class="blurb">A free alternative to SteelSeries Sonar. Everything you hear gets its own volume and EQ, on any headphones, with no account.</p>
+        <div class="acts"><a class="act" href="https://github.com/noxire-dev/freeseries/releases/latest/download/FreeSeries-setup.exe">Download for Windows</a></div>
+      </div>
+      <div class="issued">
+        <div>
+          <span class="lbl">Current state</span>
+          <span class="stamp"><span class="pip"></span>Live &middot; beta</span>
+        </div>
+        <div>
+          <span class="lbl">Runs on</span>
+          <span class="val">Windows 11. The installer is 3 MB.</span>
+        </div>
+        <div>
+          <span class="lbl">Licence</span>
+          <span class="val">AGPL-3.0</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main>
+
+<section class="band">
+  <div class="sheet show">
+    <div class="logbar">
+      <span class="logcap">The app</span>
+      <div class="filters" role="group" aria-label="Show another screen">
+        <button type="button" data-shot="mixer" aria-pressed="true">Mixer</button>
+        <button type="button" data-shot="eq" aria-pressed="false">EQ</button>
+        <button type="button" data-shot="mic" aria-pressed="false">Mic</button>
+      </div>
+    </div>
+    <div class="window">
+      <picture><source media="(max-width:640px)" srcset="freeseries-mixer-small.webp" width="776" height="1104"><img class="on" data-shot="mixer" src="freeseries-mixer.webp" width="2080" height="1400" alt="The mixer: Game, Media and Chat side by side, each with its EQ curve, its apps and a fader."></picture>
+      <picture><source media="(max-width:640px)" srcset="freeseries-eq-small.webp" width="776" height="1104"><img data-shot="eq" src="freeseries-eq.webp" width="2080" height="1400" alt="The Game page: a Footsteps preset drawn as a curve over the live spectrum."></picture>
+      <picture><source media="(max-width:640px)" srcset="freeseries-mic-small.webp" width="776" height="1104"><img data-shot="mic" src="freeseries-mic.webp" width="2080" height="1400" alt="The microphone page: two microphones in order of preference and a noise removal slider."></picture>
+    </div>
+    <p class="saying" aria-live="polite">
+      <span class="on" data-shot="mixer">Drag Spotify onto Media and Discord onto Chat. They stay there, also after a restart.</span>
+      <span data-shot="eq">Tie a preset to a game. It loads when the game opens and goes away when it closes.</span>
+      <span data-shot="mic">Your mics in order. Switch the headset off and the next one takes over.</span>
+    </p>
+  </div>
+</section>
+
+<section class="band" id="does">
+  <div class="sheet">
+    <div class="bandhead"><div><h2>What it does</h2>
+      <p>It is only the sound. No lighting, no clips, no login.</p></div></div>
+
+    <div class="rules">
+      <div class="rule">
+        <h3>Three channels</h3>
+        <p>Game, Media and Chat each have their own volume and EQ.</p></div>
+      <div class="rule">
+        <h3>Quieter friends</h3>
+        <p>It takes the noise out of other people&rsquo;s voices on your side. They install nothing.</p></div>
+      <div class="rule">
+        <h3>A cleaner mic</h3>
+        <p>Discord gets your voice without the keyboard. This part needs VB-CABLE, which is free.</p></div>
+      <div class="rule">
+        <h3>Keeps your Atmos</h3>
+        <p>The EQ sits after Dolby Atmos or DTS, so you can leave them on.</p></div>
+      <div class="rule">
+        <h3>Headphone correction</h3>
+        <p>Pick your model and it loads a correction from the AutoEq database.</p></div>
+      <div class="rule">
+        <h3>Blind test</h3>
+        <p>Two presets in a random order at the same loudness, so you pick with your ears.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="agent">
+  <div class="sheet">
+    <div class="bandhead" style="padding-bottom:clamp(2.4rem,5vw,3.4rem)"><div><h2>Your agent can tune it</h2>
+      <p class="tighten">Turn on the local MCP endpoint in Settings and Claude Code can read the spectrum, set the EQ with you and run a blind test. It is off by default.</p></div></div>
+  </div>
+</section>
+
+<section class="band" id="install">
+  <div class="sheet">
+    <div class="bandhead"><div><h2>What Windows will ask</h2>
+      <p>It is a beta: used every day on one PC, so expect rough edges on yours.</p></div></div>
+
+    <div class="table">
+      <div class="item"><span class="nm">A blue warning</span><span class="desc">The installer isn&rsquo;t code-signed yet. Choose More info, then Run anyway. The checksum is on the <a href="https://github.com/noxire-dev/freeseries/releases/latest" style="text-decoration:underline;text-underline-offset:4px">release page</a>.</span></div>
+      <div class="item"><span class="nm">One permission</span><span class="desc">Setup adds a virtual audio device, and Windows asks about it once.</span></div>
+      <div class="item"><span class="nm">Later, updates</span><span class="desc">It asks GitHub once a day if there is a new version. Nothing installs until you say so, and you can turn that off.</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sheet close">
+    <div>
+      <h2>Why it&rsquo;s here</h2>
+      <p>It isn&rsquo;t a coding tool. Sonar only comes inside SteelSeries GG, with its lighting, its clips and its login. FreeSeries is the sound without the rest.</p>
+    </div>
+    <div class="mailbox">
+      <h3>Something sounds wrong?</h3>
+      <p>Tell us the headset and what you heard.</p>
+      <a class="mailto" href="mailto:hi@mirako.computer">hi@mirako.computer
+        <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12"/></svg></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="sheet frev">
+    <span class="lbl fbrand"><svg class="mark" viewBox="-2 11 837 716" aria-hidden="true"><path d="M817.342 29.843 416.997 709.083V369.461Q208.383 542.273 16.652 709.083L216.826 339.85 16.652 709.083 416.997 539.272M817.342 29.843 416.997 369.461 16.652 310.235Z"/></svg>Mirako &middot; 2026</span>
+    <span class="lbl"><a href="https://github.com/noxire-dev">github</a> &middot; <a href="mailto:hi@mirako.computer">hi@mirako.computer</a> &middot; <a href="https://sinadilek.com">sinadilek.com</a></span>
+  </div>
+</footer>
+
+<script src="shots.js"></script>
+
+</body>
+</html>

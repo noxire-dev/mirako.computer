@@ -42,10 +42,10 @@
 .credit{border:1px solid var(--rule);background:var(--field);padding:1.3rem 1.4rem;
         margin-bottom:clamp(2.2rem,4.5vw,3rem);display:grid;
         grid-template-columns:minmax(0,1fr) auto;gap:1rem 1.6rem;align-items:center}
-.credit p{font-size:.94rem;color:var(--ink-2);max-width:62ch}
+.credit p{font-size:1.01rem;color:var(--ink-2);max-width:62ch}
 .credit p b{color:var(--ink);font-weight:600}
 .credit .go{display:inline-flex;align-items:center;gap:.5rem;white-space:nowrap;
-            font-family:var(--mono);font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;
+            font-family:var(--mono);font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;
             border:1px solid var(--ink-3);padding:.6rem .85rem;transition:border-color .18s,color .18s}
 .credit .go:hover{border-color:var(--mach);color:var(--mach)}
 @media(max-width:640px){.credit{grid-template-columns:1fr}}
@@ -62,6 +62,7 @@
       </a>
       <nav class="navlinks">
         <a href="#why">Why we stopped</a>
+        <a href="#kodr">Kodr</a>
         <a href="#back">The way back</a>
         <a class="gh" href="https://github.com/noxire-dev/kodo">GitHub
           <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12"/></svg></a>
@@ -71,7 +72,7 @@
     <div class="masthead" id="top">
       <div>
         <h1>kodo</h1>
-        <p class="strap">The one we stopped.</p>
+        <p class="strap">Stopped, tried again as Kodr, stopped again.</p>
         <p class="blurb">A minimal web GUI for driving coding agents, built on top of T3 Code. Somebody else shipped the same idea faster and better, so we put it down instead of racing them.</p>
       </div>
       <div class="issued">
@@ -127,11 +128,31 @@
   </div>
 </section>
 
+<section class="band" id="kodr">
+  <div class="sheet">
+    <div class="bandhead"><div>
+      <h2>Then we tried again, as Kodr</h2>
+      <p>In November we went back to it under a new name, and built it two ways in two months. Both are stopped as of December 2026.</p>
+    </div></div>
+
+    <div class="rules two">
+      <div class="rule">
+        <h3>Another fork of T3 Code</h3>
+        <p>Many agents side by side: split panes, tabs per project, and a home screen for whatever needed an answer from you.</p>
+      </div>
+      <div class="rule">
+        <h3>A layer on top of Herdr</h3>
+        <p>A chat view over Claude Code&rsquo;s own terminal, a git checkpoint after every turn, and checks the agent couldn&rsquo;t edit. <a href="https://github.com/noxire-dev/kodr-herdr" style="color:var(--ink);text-decoration:underline;text-underline-offset:4px">The code is still up</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="band" id="back">
   <div class="sheet">
     <div class="bandhead"><div>
       <h2>The one way back</h2>
-      <p>Not planned, and not on a roadmap. Written down because it is the only version of kodo that would be worth restarting.</p>
+      <p>Not planned, and not on a roadmap. Kodr didn&rsquo;t try it either. Written down because it is the only version of kodo that would be worth restarting.</p>
     </div></div>
 
     <div class="rules two">
@@ -153,7 +174,7 @@
   <div class="sheet close">
     <div>
       <h2>Left up on purpose</h2>
-      <p>The repo stays public and the label stays <b>stopped</b>. Dead projects with the reason written on them are more useful to read than a shop window with the failures quietly removed.</p>
+      <p>The repo stays public and the label stays <b>stopped</b>, on kodo and on Kodr. Dead projects with the reason written on them are more useful to read than a shop window with the failures quietly removed.</p>
       <p>If you want the thing kodo was trying to be, the link above is the honest answer.</p>
     </div>
     <div class="mailbox">

@@ -27,33 +27,7 @@
 <style>
 /* only what this page adds on top of the shared ledger */
 .val.wide{color:#FFFFFF}
-/* ── the window itself, switched between its real states ───── */
-.show{padding-block:clamp(1.8rem,4vw,2.8rem) clamp(2.4rem,5vw,3.4rem)}
-.show .logbar{margin-top:0}
-.window{display:grid;border:1px solid var(--rule);background:#121212;aspect-ratio:1040/720;overflow:hidden}
-.window picture{grid-area:1/1;min-height:0}
-.window img{display:block;width:100%;height:100%;opacity:0;visibility:hidden;
-            transition:opacity var(--snap),visibility var(--snap)}
-.window img.on{opacity:1;visibility:visible}
-.saying{font-size:.95rem;color:var(--ink-2);margin-top:.95rem;display:grid;max-width:70ch}
-.saying span{grid-area:1/1;visibility:hidden}
-.saying span.on{visibility:visible}
-.saying code,.bandhead code{font-family:var(--mono);font-size:.85em;letter-spacing:-.02em;color:var(--ink)}
-/* ── commands, and where things are kept ───────────────────── */
-.table{border-top:1px solid var(--ink);margin-bottom:clamp(2rem,4vw,2.8rem)}
-.item{display:grid;grid-template-columns:minmax(0,17rem) minmax(0,1fr);gap:0 1.6rem;align-items:baseline;
-      padding:.95rem 0;border-bottom:1px solid var(--rule-2)}
-.item .cmd{font-family:var(--mono);font-size:.76rem;letter-spacing:-.02em;color:var(--ink);overflow-wrap:anywhere}
-.item .nm{font-family:var(--disp);font-weight:600;font-size:1.05rem;letter-spacing:-.015em}
-.item .desc{font-size:.92rem;color:var(--ink-2);max-width:64ch}
-.item .desc code{font-family:var(--mono);font-size:.85em;letter-spacing:-.02em;color:var(--ink);overflow-wrap:anywhere}
 .spec pre{white-space:pre-wrap;overflow-wrap:anywhere}
-@media(max-width:640px){
-  .item{grid-template-columns:minmax(0,1fr);gap:.3rem}
-  .show .filters{width:100%}
-  .show .filters button{flex:1;justify-content:center;padding:.8rem .4rem}
-  .window{aspect-ratio:420/620}  /* the small shots, taken in a window this narrow */
-}
 </style>
 </head>
 <body>
@@ -227,19 +201,6 @@
   </div>
 </footer>
 
-<script>
-// One window, three states of it.
-var shots = document.querySelectorAll('.show [data-shot]');
-var picks = document.querySelectorAll('.show .filters button');
-for (var i = 0; i < picks.length; i++) {
-  picks[i].addEventListener('click', function (e) {
-    var want = e.currentTarget.dataset.shot;
-    for (var j = 0; j < picks.length; j++)
-      picks[j].setAttribute('aria-pressed', picks[j].dataset.shot === want);
-    for (var k = 0; k < shots.length; k++)
-      if (shots[k].tagName !== 'BUTTON') shots[k].classList.toggle('on', shots[k].dataset.shot === want);
-  });
-}
-</script>
+<script src="shots.js"></script>
 </body>
 </html>
