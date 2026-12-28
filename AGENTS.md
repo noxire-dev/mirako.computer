@@ -14,8 +14,8 @@ it has a page here. toka, lumiko, kodo and hako have pages too, but the front pa
   (`<span class="mark">m</span>`), because Chrome leaves svg diagonals jagged. The large paper plane on the front page is the one exception:
   it uses the mark's corners, drawn in the shader in `index.html`.
 - **a product's colour**: `--rinai`, `--yap`, `--slate`, `--freeseries`, `--tayf`. It matches the product's own site where there is one.
-  The softer versions in `index.html` (`data-k`) tint the plane on hover; the full ones were too strong there.
-- **status**: `live` (usable today), `in development`, `paused`, `stopped` (plus `internal`). Each is a marker shape
+  The softer versions in `index.html` (`data-k`) tint the plane and the name on hover (on phones the names, always); the full ones were too strong there.
+- **status**: `live` (usable today; the front page says "out now", because "live" reads as streaming), `early version` (you can install it, it is rough), `in development` (no release yet), `paused`, `stopped` (plus `internal`). Each is a marker shape
   before it is a colour: `.nib out` is live, `.nib live` is in development, then `.nib paused` and `.nib stopped`.
 
 ## Ways to hurt yourself
@@ -36,8 +36,8 @@ it has a page here. toka, lumiko, kodo and hako have pages too, but the front pa
 - A new marker or token: `mirako.css` and its entry in `design-system.html`.
 - A new or renamed public page: its `<head>` (title, description, `canonical`, `og:url`, `og:image`), its sentence
   in `index.html` if it is an active product, `sitemap.xml`, and the Pages table in `README.md`.
-- A status change: the project's page and its sentence in `index.html`. Live products carry no label there; the others say
-  `(beta)` or `(in development)`. Paused and stopped ones come off the front page.
+- A status change: the project's page and its sentence in `index.html`. Every product carries its status
+  there, in one column. Paused and stopped ones come off the front page.
 - Text on a colour is `--stock`, never white. A colour marks one thing at a time.
 - A product that gets its own site loses its page here: change its link in `index.html` and add a redirect in `vercel.json`.
 - The front page's sentences, `og.png` and `design-system.html` repeat names and colours. Change them together.

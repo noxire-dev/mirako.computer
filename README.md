@@ -8,7 +8,7 @@ and it works.
 | File | What it is |
 |---|---|
 | `index.html` | The index: one sentence each for FreeSeries, slate, Rinai, tayf and yap, linking to their own sites, and the logo folded out of paper (a small WebGL shader). |
-| `yap.html` | **yap** — agent sessions on one machine that see each other. In development. |
+| `yap.html` | **yap** — agent sessions on one machine that see each other. Early version. |
 | `toka.html` | **toka** — one tool instead of twenty. |
 | `lumiko.html` | **lumiko** — docs an agent can use. Stopped. |
 | `kodo.html` | **kodo** — stopped, and so is Kodr, its second try. |
@@ -27,7 +27,7 @@ The system is documented, and demonstrated, at `design-system.html`.
 Rules worth knowing before editing:
 
 - **Black page, white on top.** Each product owns a colour, but it marks one thing at a time. On the front page a
-  softer version (`data-k` in `index.html`) colours the plane while you point at that product.
+  softer version (`data-k` in `index.html`) colours the plane and the name while you point at that product. Phones have no pointer, so there the names keep their colour.
 - **The logo in a page is a font.** `mirako-mark.woff2` has one glyph, `m`, traced from `mirako-mark.svg`: Chrome leaves
   svg diagonals jagged on ordinary screens and smooths text properly. Use `<span class="mark" aria-hidden="true">m</span>`.
 - **Every state is a shape before it is a colour.** Look at a new marker in greyscale; if you can still tell it
@@ -48,6 +48,6 @@ pages keep the `.html`, so they also work from disk. `canonical`, `og:url` and `
 
 ## Honesty
 
-Project statuses on this site are accurate on purpose — `live`, `in development`, `paused`, `stopped` —
+Project statuses on this site are accurate on purpose — `live` (the front page says "out now"), `early version`, `in development`, `paused`, `stopped` —
 including the reasons things died. If you change a status here, change it because the status
 changed.
