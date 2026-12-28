@@ -2,7 +2,7 @@
    The rule of the look: black page, white on top. A product's colour marks one thing at a time. */
 
 @font-face{font-family:Archivo;src:url(archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
-/* The mark as a one-glyph font ("m"), traced from mirako-mark.svg. Chrome draws svg edges with
+/* The mark as a font ("m" the bright faces, "d" the dark ones), traced from mirako-mark.svg. Chrome draws svg edges with
    five shades on ordinary screens, which leaves every diagonal jagged; text gets the smooth path. */
 @font-face{font-family:Mark;src:url(mirako-mark.woff2) format("woff2")}
 
@@ -43,6 +43,7 @@ code{font-family:var(--mono);font-size:.82em;letter-spacing:-.03em}
 .topbar{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px 0}
 .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-stretch:112%;font-size:21px;letter-spacing:-.02em;text-decoration:none}
 .mark{font:400 31px/.716 Mark;letter-spacing:0;font-stretch:100%;display:block;flex:none;will-change:transform;user-select:none}
+.mark::before{content:"d";position:absolute;opacity:.42}
 .navlinks{display:flex;gap:28px;align-items:center;font-size:17px}
 .navlinks a{text-decoration:none;padding:8px 0;display:flex;align-items:center;gap:6px;font-weight:500}
 .navlinks a:hover{text-decoration:underline;text-decoration-thickness:2px}

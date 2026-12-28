@@ -3,13 +3,13 @@
        with it or it vanishes on one of the two: white would disappear on a light
        tab bar, dark ink on a dark one. SVG favicons honour this media query.
 
-       These are the three bright faces of the paper plane on the front page, same
-       corners, with the dark faces left open. Outlining those too clogs up at 16px. -->
+       It is the paper plane from the front page: bright faces solid, dark faces at .42. -->
   <style>
     path { fill: #12151B; }
     @media (prefers-color-scheme: dark) {
       path { fill: #FFFFFF; }
     }
   </style>
-  <path d="M12 301L8 305L7 311L9 317L15 320L406 378L404 388L386 385L380 388L10 701L7 708L10 716L15 719L21 718L407 554L407 710L412 718L421 718L426 714L818 48L819 41L825 35L826 27L821 21L814 21ZM748 102L427 510L427 374Z"/>
+  <path opacity=".42" d="M212 330L9 705L8 712L12 717L21 717L408 389L408 565L824 35L825 26L820 22L812 22L414 360Z"/>
+  <path d="M394 376L10 701L7 708L9 715L14 719L21 718L407 554L407 710L409 715L414 719L420 719L424 716L826 35L827 29L825 23L820 20L814 21L13 301L9 303L7 308L9 316L15 320ZM748 102L427 510L427 374Z"/>
 </svg>

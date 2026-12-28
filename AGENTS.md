@@ -9,9 +9,8 @@ it has a page here. toka, lumiko, kodo and hako have pages too, but the front pa
 - **the look**: black page, white on top, calm sentences, a headline that says why ("We got annoyed, so we built these."), one drawing: the logo folded out of paper. Shown in
   `design-system.html`. The user's reference is imput.net. It replaced full-bleed colour stripes in December 2026.
 - **iris**: `--iris: #9391C3`, sampled from the X in the mark. Pages are black and white and no longer use it as a ground. It does not get nudged.
-- **the mark**: the three bright faces of the paper plane, in `mirako-mark.svg`: the front fold, the right side and the tail, all solid.
-  The dark faces stay open. Until 28 Dec 2026 they were outlined, which clogged up at 16px. Same corners as always: never
-  move them, outline it or fill its parts separately. In pages it is the one-glyph font `mirako-mark.woff2`
+- **the mark**: the paper plane, in `mirako-mark.svg`: front fold, right side and tail solid, the two dark faces at 42%.
+  Same corners as always: never move them, outline it or drop a face (a version without the back was tried and rejected). In pages it is the font `mirako-mark.woff2`: `m` is the bright faces, and `mirako.css` lays `d`, the dark ones, under it
   (`<span class="mark">m</span>`), because Chrome leaves svg diagonals jagged. The large paper plane on the front page is the one exception:
   it uses the mark's corners, drawn in the shader in `index.html`.
 - **a product's colour**: `--rinai`, `--yap`, `--slate`, `--freeseries`, `--tayf`. It matches the product's own site where there is one.

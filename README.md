@@ -28,7 +28,7 @@ Rules worth knowing before editing:
 
 - **Black page, white on top.** Each product owns a colour, but it marks one thing at a time. On the front page a
   softer version (`data-k` in `index.html`) colours the plane and the name while you point at that product. Phones have no pointer, so there the names keep their colour.
-- **The logo in a page is a font.** `mirako-mark.woff2` has one glyph, `m`, traced from `mirako-mark.svg`: Chrome leaves
+- **The logo in a page is a font.** `mirako-mark.woff2` has two glyphs, `m` (bright faces) and `d` (dark faces, added by `mirako.css`), traced from `mirako-mark.svg`: Chrome leaves
   svg diagonals jagged on ordinary screens and smooths text properly. Use `<span class="mark" aria-hidden="true">m</span>`.
 - **Every state is a shape before it is a colour.** Look at a new marker in greyscale; if you can still tell it
   apart, it is a real marker.
