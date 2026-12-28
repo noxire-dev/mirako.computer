@@ -34,7 +34,7 @@ Rules worth knowing before editing:
   apart, it is a real marker.
 - **Iris, `#9391C3`, is Mirako's.** It is the flat fill of the X in the mark. It does not get nudged.
 
-Archivo is served from here (`archivo.woff2`, licence in `archivo-OFL.txt`). Martian Mono, for code, comes from Google.
+Archivo is served from here (`archivo.woff2`, licence in `archivo-OFL.txt`; cut down to Latin plus the Turkish letters). Martian Mono, for code, comes from Google.
 
 ## Deploying
 

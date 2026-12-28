@@ -4,19 +4,19 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mirako: we got annoyed, so we built these</title>
-<meta name="description" content="Software for things that annoyed us. FreeSeries turns down the game without turning down your friends, slate is a notepad you can close without saving, Rinai is a board where AI agents pick up GitHub issues.">
+<meta name="description" content="Software for things that annoyed us. FreeSeries turns down the game without turning down your friends, slate is a notepad you can close without saving, Rinai hands your GitHub issues to AI agents.">
 <link rel="canonical" href="https://mirako.computer/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Mirako">
 <meta property="og:url" content="https://mirako.computer/">
 <meta property="og:title" content="Mirako: we got annoyed, so we built these">
-<meta property="og:description" content="Software for things that annoyed us. FreeSeries turns down the game without turning down your friends, slate is a notepad you can close without saving, Rinai is a board where AI agents pick up GitHub issues.">
+<meta property="og:description" content="Software for things that annoyed us. FreeSeries turns down the game without turning down your friends, slate is a notepad you can close without saving, Rinai hands your GitHub issues to AI agents.">
 <meta property="og:image" content="https://mirako.computer/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Mirako: we got annoyed, so we built these">
-<meta name="twitter:description" content="Software for things that annoyed us. FreeSeries turns down the game without turning down your friends, slate is a notepad you can close without saving, Rinai is a board where AI agents pick up GitHub issues.">
+<meta name="twitter:description" content="Software for things that annoyed us. FreeSeries turns down the game without turning down your friends, slate is a notepad you can close without saving, Rinai hands your GitHub issues to AI agents.">
 <meta name="twitter:image" content="https://mirako.computer/og.png">
 <meta name="theme-color" content="#0A0A0B">
 <link rel="icon" href="mirako-mark.svg" type="image/svg+xml">
@@ -32,7 +32,7 @@ body{background:none;position:relative;font:480 clamp(19px,1.5vw,26px)/1.35 var(
 canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
 .home{display:flex;align-items:center;gap:.5em;width:max-content;font-weight:680;font-size:clamp(23px,1.75vw,31px);letter-spacing:-.03em}
 .home .mark{font-size:clamp(50px,3.9vw,70px)}
-h1{font-weight:660;font-stretch:100%;font-size:clamp(44px,5.2vw,96px);line-height:.98;letter-spacing:-.04em;word-spacing:.06em;margin:0 0 .56em;padding:0}
+h1{font-weight:660;font-stretch:100%;font-size:clamp(44px,5.9vw,108px);line-height:.98;letter-spacing:-.04em;word-spacing:.06em;margin:0 0 .56em;padding:0}
 main ul{list-style:none;width:max-content;max-width:100%;display:grid;grid-template-columns:minmax(0,max-content) max-content;column-gap:1.1em}
 main li{position:relative;display:grid;grid-column:1/-1;grid-template-columns:subgrid;align-items:baseline;padding:.38em 0;text-wrap:pretty}
 main li a{font-weight:680} main li a::after{content:"";position:absolute;inset:0 -.5em;border-radius:6px}
@@ -47,19 +47,20 @@ footer{display:flex;flex-wrap:wrap;gap:.3em 1.5em;font-size:max(17px,.82em)}
 @media(min-width:561px) and (max-width:960px) and (min-height:700px){body{font-size:clamp(17px,2.6vw,25px)}h1{font-size:7.6vw}}
 /* phones: the name gets its own line, so there is something to tap */
 @media(max-width:560px){body{gap:16px}main{margin-top:min(38vw,19svh)}h1{font-size:min(11.6vw,52px);margin-bottom:.4em}main ul{width:auto}main ul{display:block}main li{grid-template-columns:max-content 1fr;align-items:baseline;padding:.33em 0;line-height:1.3}main li p{display:contents}main li a{color:var(--k);font-size:1.32em;line-height:1.2;letter-spacing:-.025em}main li span{grid-column:1/-1;grid-row:2;margin-top:.12em;font-size:17px;letter-spacing:-.018em;color:#D6D6DA}main i{grid-column:2;grid-row:1;justify-self:end}}
+main i b{font-weight:inherit}@media(max-width:389px){main i b{display:none}}@media(max-width:345px){main i{font-size:12.5px}}
 </style>
 </head>
 <body>
 <canvas aria-hidden="true"></canvas>
 <header class="home"><span class="mark" aria-hidden="true">m</span>Mirako</header>
 <main><h1>We got annoyed,<br>so we built these.</h1><ul>
-  <li style="--k:#FFD1BD"><p><a href="https://freeseries.mirako.computer" data-k="#FFD1BD">FreeSeries</a> <span>turns down the game, not your friends.</span></p><i class="out">free Windows beta</i></li>
+  <li style="--k:#FFD1BD"><p><a href="https://freeseries.mirako.computer" data-k="#FFD1BD">FreeSeries</a> <span>turns down the game, not your friends.</span></p><i class="out">free Windows <b>audio </b>mixer, beta</i></li>
   <li style="--k:#B6E7FF"><p><a href="https://tayfhaber.com" data-k="#B6E7FF">tayf</a> <span>shows Turkish news, and which outlets left it out.</span></p><i class="out">out now</i></li>
-  <li style="--k:#BCEECC"><p><a href="https://rinai.dev" data-k="#BCEECC">Rinai</a> <span>is a board where AI agents pick up GitHub issues.</span></p><i class="out">out now</i></li>
+  <li style="--k:#BCEECC"><p><a href="https://rinai.dev" data-k="#BCEECC">Rinai</a> <span>hands your GitHub issues to AI agents.</span></p><i class="out">out now</i></li>
   <li style="--k:#FFCDE4"><p><a href="yap.html" data-k="#FFCDE4">yap</a> <span>stops AI agents colliding in the same repo.</span></p><i class="out">early version</i></li>
   <li style="--k:#FDF2B0"><p><a href="https://slate.mirako.computer" data-k="#FDF2B0">slate</a> <span>is a notepad you can close without saving.</span></p><i>in development</i></li>
 </ul></main>
-<footer><a href="mailto:hi@mirako.computer">hi@mirako.computer</a><a href="https://github.com/noxire-dev">GitHub</a><span>Made by <a href="https://sinadilek.com">Sina Dilek</a></span></footer>
+<footer><a href="mailto:hi@mirako.computer">hi@mirako.computer</a><a href="https://github.com/noxire-dev">GitHub</a><span>Made by <a href="https://sinadilek.com">Sina Dilek</a> and <a href="https://fatihhekimoglu.com">Fatih Hekimoğlu</a></span></footer>
 <script>
 /* The mark, folded out of paper. Same corners as mirako-mark.svg. The pointer is the lamp; nothing is drawn while it rests. */
 (function(){
