@@ -3,15 +3,13 @@
        with it or it vanishes on one of the two: white would disappear on a light
        tab bar, dark ink on a dark one. SVG favicons honour this media query.
 
-       The 32.564 round-joined stroke is not optional — it is what rounds the thin
-       spikes into a solid plane. Fill alone renders as spindles at 16px.
-       viewBox is padded to square around the stroked bounds so nothing clips. -->
+       These are the three bright faces of the paper plane on the front page, same
+       corners, with the dark faces left open. Outlining those too clogs up at 16px. -->
   <style>
-    path { fill: #12151B; stroke: #12151B; }
+    path { fill: #12151B; }
     @media (prefers-color-scheme: dark) {
-      path { fill: #FFFFFF; stroke: #FFFFFF; }
+      path { fill: #FFFFFF; }
     }
   </style>
-  <path d="M817.342 29.843 416.997 709.083V369.461Q208.383 542.273 16.652 709.083L216.826 339.85 16.652 709.083 416.997 539.272M817.342 29.843 416.997 369.461 16.652 310.235Z"
-        stroke-width="32.564" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M12 301L8 305L7 311L9 317L15 320L406 378L404 388L386 385L380 388L10 701L7 708L10 716L15 719L21 718L407 554L407 710L412 718L421 718L426 714L818 48L819 41L825 35L826 27L821 21L814 21ZM748 102L427 510L427 374Z"/>
 </svg>
